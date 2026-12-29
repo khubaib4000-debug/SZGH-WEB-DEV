@@ -2246,7 +2246,7 @@ export default function App() {
               </div>
 
               {/* Hero Main Stage */}
-              <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-14">
+              <div className="relative z-10 w-full max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-14">
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -2260,7 +2260,7 @@ export default function App() {
                     </span>
                   </div>
 
-                  <h1 className="font-display text-3xl sm:text-4xl lg:text-[52px] font-bold tracking-[-0.03em] text-[#0D1117] dark:text-white leading-[1.08] text-balance">
+                  <h1 className="font-display text-3xl sm:text-4xl lg:text-[54px] font-bold tracking-[-0.03em] text-[#0D1117] dark:text-white leading-[1.08] text-balance">
                     Precision CNC Automation &amp;{' '}
                     <span className="text-[#0052A3] dark:text-[#3B8BFF]">
                       Industrial Robotics
@@ -2290,8 +2290,8 @@ export default function App() {
                   </div>
                 </motion.div>
 
-                {/* 6-Family Precision Hardware Showcase Grid */}
-                <div className="mt-8 sm:mt-11 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                {/* 6-Family Precision Hardware Showcase Grid — Full Wide-Screen Span */}
+                <div className="mt-9 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4 sm:gap-5">
                   {HERO_CATEGORIES.map((cat, idx) => (
                     <motion.button
                       key={cat.id}
@@ -2306,35 +2306,35 @@ export default function App() {
                       onClick={() => handleOpenCategorySubpage(cat.id)}
                       title={`Open ${cat.title} Store Page`}
                       aria-label={`Open ${cat.title} Store Page`}
-                      className="group relative flex flex-col justify-between rounded-xl bg-white dark:bg-[#11161F] border border-slate-200/90 dark:border-slate-800/90 hover:border-[#0052A3]/70 dark:hover:border-[#3B8BFF]/70 cnc-card-surface overflow-hidden text-left transition-all duration-200 hover:-translate-y-1 cursor-pointer focus:outline-none"
+                      className="group relative flex flex-col justify-between rounded-xl bg-white dark:bg-[#11161F] border border-slate-200/90 dark:border-slate-800/90 hover:border-[#0052A3]/75 dark:hover:border-[#3B8BFF]/75 cnc-card-surface overflow-hidden text-left transition-all duration-200 hover:-translate-y-1 cursor-pointer focus:outline-none"
                     >
                       {/* Top hairline accent on hover */}
-                      <span className="absolute top-0 inset-x-0 h-[2px] bg-[#0052A3] dark:bg-[#3B8BFF] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+                      <span className="pointer-events-none absolute top-0 inset-x-0 z-10 h-[2px] bg-[#0052A3] dark:bg-[#3B8BFF] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
 
                       {/* Hardware Stage */}
-                      <div className="relative w-full aspect-4/3 bg-gradient-to-b from-[#F4F6F9] to-white dark:from-[#0C1017] dark:to-[#11161F] p-3 flex items-center justify-center overflow-hidden border-b border-slate-100 dark:border-slate-800/80">
-                        <span className="absolute top-2 left-2.5 font-mono-tabular text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 group-hover:text-[#C86D1F] dark:group-hover:text-[#D9822B] transition-colors">
+                      <div className="relative w-full aspect-16/11 bg-white p-2 sm:p-2.5 flex items-center justify-center overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
+                        <span className="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded bg-[#0D121B]/85 border border-white/15 font-mono-tabular text-[10px] font-bold tracking-wider text-slate-200 group-hover:bg-[#0052A3] group-hover:text-white transition-colors">
                           {cat.number}
                         </span>
                         <img
                           src={cat.image}
                           alt={cat.title}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-106"
+                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
 
                       {/* Technical Label Bar */}
-                      <div className="w-full px-3 py-2.5 bg-white dark:bg-[#11161F] flex items-center justify-between gap-1.5">
+                      <div className="w-full px-4 py-3.5 bg-white dark:bg-[#11161F] flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-display text-xs sm:text-[13px] font-bold text-[#0D1117] dark:text-white group-hover:text-[#0052A3] dark:group-hover:text-[#3B8BFF] transition-colors truncate">
+                          <div className="font-display text-sm sm:text-[15px] font-bold text-[#0D1117] dark:text-white group-hover:text-[#0052A3] dark:group-hover:text-[#3B8BFF] transition-colors truncate">
                             {cat.title}
                           </div>
-                          <div className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                          <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
                             {cat.shortSubtitle}
                           </div>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#C86D1F] dark:group-hover:text-[#D9822B] group-hover:translate-x-0.5 transition-all shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#C86D1F] dark:group-hover:text-[#D9822B] group-hover:translate-x-0.5 transition-all shrink-0" />
                       </div>
                     </motion.button>
                   ))}
