@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import {
   X,
   ShoppingCart,
@@ -486,26 +487,32 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-slate-950/80 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#070A0F]/80 backdrop-blur-sm overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-product-title"
       onClick={onClose}
     >
-      <div
-        className="relative w-full max-w-5xl bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-lg shadow-2xl overflow-hidden sm:my-8 max-h-[92dvh] sm:max-h-none flex flex-col"
+      <motion.div
+        initial={{ opacity: 0, scale: 0.97, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        className="relative w-full max-w-5xl bg-white dark:bg-[#11161F] border-t sm:border border-slate-200/90 dark:border-slate-800/90 rounded-t-2xl sm:rounded-xl shadow-2xl overflow-hidden sm:my-8 max-h-[92dvh] sm:max-h-none flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Top 2px Precision Cobalt-to-Copper Hairline */}
+        <div className="h-[2px] w-full cnc-precision-bar shrink-0" />
+
         {/* Top Modal Header */}
-        <div className="flex items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 shrink-0">
+        <div className="flex items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4 border-b border-slate-200/90 dark:border-slate-800/90 bg-[#F4F5F7] dark:bg-[#0B0F16] shrink-0">
           <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-slate-600 dark:text-slate-400 min-w-0 truncate pr-2">
-            <span className="font-semibold text-slate-900 dark:text-white shrink-0">
+            <span className="font-display font-bold text-[#0D1117] dark:text-white shrink-0">
               {effectiveProduct.category}
             </span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="text-slate-400">/</span>
             <span className="truncate hidden sm:inline">{effectiveProduct.subcategory}</span>
-            <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <span className="font-mono-tabular text-[#1E2985] dark:text-emerald-400 font-semibold truncate">
+            <span aria-hidden="true" className="hidden sm:inline text-slate-400">/</span>
+            <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold truncate">
               {effectiveModelNumber}
             </span>
           </div>
@@ -513,7 +520,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close product detail view"
-            className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-md text-slate-500 hover:text-[#0D1117] dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -530,7 +537,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 onMouseEnter={handleImageMouseMove}
                 onMouseMove={handleImageMouseMove}
                 onMouseLeave={handleImageMouseLeave}
-                className={`relative aspect-4/3 w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 select-none ${
+                className={`relative aspect-4/3 w-full rounded-xl overflow-hidden bg-gradient-to-b from-[#F4F6F9] to-white dark:from-[#0C1017] dark:to-[#11161F] border border-slate-200/90 dark:border-slate-800/90 select-none ${
                   hasActiveImage ? 'cursor-crosshair' : ''
                 }`}
               >
@@ -554,54 +561,58 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 {hasActiveImage && (
                   <div
                     ref={lensRef}
-                    className={`absolute top-0 left-0 w-[40%] h-[40%] rounded border-2 border-[#1E2985] dark:border-emerald-400 bg-[#1E2985]/15 dark:bg-emerald-400/15 shadow-sm pointer-events-none will-change-transform ${
+                    className={`absolute top-0 left-0 w-[40%] h-[40%] rounded border-2 border-[#0052A3] dark:border-[#3B8BFF] bg-[#0052A3]/12 dark:bg-[#3B8BFF]/15 shadow-sm pointer-events-none will-change-transform ${
                       isZooming ? 'opacity-100' : 'opacity-0 hidden'
                     }`}
                   />
                 )}
 
                 {/* Prev / Next Navigation Arrows */}
-                <button
-                  type="button"
-                  onClick={handlePrevImage}
-                  onMouseEnter={() => setIsZooming(false)}
-                  onMouseMove={(e) => e.stopPropagation()}
-                  aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white border border-slate-700 transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextImage}
-                  onMouseEnter={() => setIsZooming(false)}
-                  onMouseMove={(e) => e.stopPropagation()}
-                  aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white border border-slate-700 transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                {validIndices.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handlePrevImage}
+                      onMouseEnter={() => setIsZooming(false)}
+                      onMouseMove={(e) => e.stopPropagation()}
+                      aria-label="Previous image"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-[#0D121B]/85 hover:bg-[#0052A3] text-white border border-white/15 transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextImage}
+                      onMouseEnter={() => setIsZooming(false)}
+                      onMouseMove={(e) => e.stopPropagation()}
+                      aria-label="Next image"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-[#0D121B]/85 hover:bg-[#0052A3] text-white border border-white/15 transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </>
+                )}
 
                 {/* Current View Caption & Hover Zoom Hint */}
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                  <div className="px-3 py-1 rounded bg-slate-950/90 border border-slate-700 text-xs font-mono-tabular text-slate-200 truncate">
-                    View {activeImageIdx + 1}/{effectiveImages.length || 4}:{' '}
+                  <div className="px-2.5 py-1 rounded-md bg-[#0D121B]/88 border border-white/15 text-[11px] font-mono-tabular text-slate-200 truncate">
+                    View {activeImageIdx + 1}/{effectiveImages.length || 1}:{' '}
                     {effectiveImageLabels[activeImageIdx] || `View ${activeImageIdx + 1}`}
                   </div>
                   {hasActiveImage && !isZooming && (
-                    <div className="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-950/85 border border-slate-700 text-[11px] font-medium text-slate-200 shrink-0">
-                      <ZoomIn className="w-3.5 h-3.5 text-emerald-400" />
+                    <div className="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0D121B]/88 border border-white/15 text-[11px] font-medium text-slate-200 shrink-0">
+                      <ZoomIn className="w-3.5 h-3.5 text-[#D9822B]" />
                       <span>Hover to Zoom</span>
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* Right-Side Synchronized High-Resolution Zoom View Panel (SZGH Auto Style) */}
+              {/* Right-Side Synchronized High-Resolution Zoom View Panel */}
               {hasActiveImage && (
                 <div
                   aria-hidden={!isZooming}
-                  className={`hidden md:block absolute top-0 left-[calc(100%+1.5rem)] lg:left-[calc(100%+2rem)] w-full aspect-4/3 z-40 rounded-lg overflow-hidden bg-white dark:bg-slate-950 border-2 border-[#1E2985] dark:border-emerald-500 shadow-2xl pointer-events-none transition-opacity duration-100 ${
+                  className={`hidden md:block absolute top-0 left-[calc(100%+1.5rem)] lg:left-[calc(100%+2rem)] w-full aspect-4/3 z-40 rounded-xl overflow-hidden bg-white dark:bg-[#0B0F16] border-2 border-[#0052A3] dark:border-[#3B8BFF] shadow-2xl pointer-events-none transition-opacity duration-100 ${
                     isZooming ? 'opacity-100 visible' : 'opacity-0 invisible'
                   }`}
                 >
@@ -617,9 +628,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       className="w-full h-full object-contain p-3"
                     />
                   </div>
-                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-slate-950/85 border border-slate-700 text-[11px] font-mono-tabular text-white flex items-center gap-1.5">
-                    <ZoomIn className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>{effectiveImageLabels[activeImageIdx] || `View ${activeImageIdx + 1}`} (2.5× Zoom)</span>
+                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#0D121B]/90 border border-white/15 text-[11px] font-mono-tabular text-white flex items-center gap-1.5">
+                    <ZoomIn className="w-3.5 h-3.5 text-[#D9822B]" />
+                    <span>{effectiveImageLabels[activeImageIdx] || `View ${activeImageIdx + 1}`} (2.5×)</span>
                   </div>
                 </div>
               )}
@@ -645,15 +656,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     type="button"
                     disabled={!hasImg}
                     onClick={() => hasImg && handleThumbnailSelect(index, slotLabel)}
-                    className={`flex flex-col rounded-md overflow-hidden border text-left transition-all ${
+                    className={`flex flex-col rounded-lg overflow-hidden border text-left transition-all ${
                       !hasImg
-                        ? 'border-dashed border-slate-200 dark:border-slate-800 opacity-40 cursor-default bg-white dark:bg-slate-950'
+                        ? 'border-dashed border-slate-200 dark:border-slate-800 opacity-40 cursor-default bg-white dark:bg-[#0B0F16]'
                         : isActive
-                        ? 'border-[#1E2985] dark:border-emerald-400 ring-2 ring-[#1E2985]/30 dark:ring-emerald-400/30 bg-slate-50 dark:bg-slate-800 cursor-pointer'
-                        : 'border-slate-200 dark:border-slate-800 opacity-75 hover:opacity-100 bg-white dark:bg-slate-950 cursor-pointer'
+                        ? 'border-[#0052A3] dark:border-[#3B8BFF] ring-2 ring-[#0052A3]/25 dark:ring-[#3B8BFF]/25 bg-[#F4F5F7] dark:bg-[#161C26] cursor-pointer'
+                        : 'border-slate-200 dark:border-slate-800 opacity-75 hover:opacity-100 bg-white dark:bg-[#0B0F16] cursor-pointer'
                     }`}
                   >
-                    <div className="relative aspect-4/3 w-full bg-slate-100 dark:bg-slate-950 overflow-hidden flex items-center justify-center">
+                    <div className="relative aspect-4/3 w-full bg-[#F4F6F9] dark:bg-[#0C1017] overflow-hidden flex items-center justify-center">
                       {hasImg ? (
                         <img
                           src={imgUrl}
@@ -662,10 +673,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           className="w-full h-full object-contain"
                         />
                       ) : (
-                        <span className="text-[10px] text-slate-400">#{index + 1}</span>
+                        <span className="text-[10px] font-mono-tabular text-slate-400">#{index + 1}</span>
                       )}
                       {hasImg && isPanelTag && (
-                        <span className="absolute bottom-0 inset-x-0 bg-[#1E2985]/90 text-white text-[9px] font-extrabold leading-tight py-0.5 text-center truncate">
+                        <span className="absolute bottom-0 inset-x-0 bg-[#0052A3]/90 text-white text-[9px] font-mono-tabular font-bold leading-tight py-0.5 text-center truncate">
                           {slotLabel}
                         </span>
                       )}
@@ -680,9 +691,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             )}
 
             {/* Detailed Product Features Section */}
-            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                Key Product Features &amp; Capabilities
+            <div className="p-4 rounded-xl bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-2.5">
+              <h3 className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-[#0052A3] dark:text-[#3B8BFF]">
+                Key Features &amp; Capabilities
               </h3>
               <ul className="space-y-2">
                 {effectiveProduct.features.map((feat, idx) => (
@@ -690,7 +701,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     key={idx}
                     className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300 leading-relaxed"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#0D5C2B] dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                     <span>{stripPanelInfoFromText(feat)}</span>
                   </li>
                 ))}
@@ -702,49 +713,49 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div className="md:col-span-6 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div>
-                <div className="font-mono-tabular text-xs font-bold text-[#1E2985] dark:text-sky-400 flex flex-wrap items-center gap-2">
+                <div className="font-mono-tabular text-xs font-bold text-[#0052A3] dark:text-[#3B8BFF] flex flex-wrap items-center gap-2">
                   <span>
                     {product?.seriesClubName
                       ? `${product.seriesClubName} · MODEL: ${effectiveModelNumber}`
                       : `MODEL NO: ${effectiveModelNumber}`}
                   </span>
                   {activeAxisVariant && (
-                    <span className="px-2 py-0.5 rounded bg-[#1E2985]/10 dark:bg-emerald-500/15 text-[#1E2985] dark:text-emerald-300 text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-[#0052A3]/10 dark:bg-[#3B8BFF]/15 text-[#0052A3] dark:text-[#3B8BFF] text-[10px]">
                       {activeAxisVariant.axisLabel}
                     </span>
                   )}
                   {hasPanelOptions && activePanelOption && (
-                    <span className="px-2 py-0.5 rounded bg-[#0068AD]/10 dark:bg-sky-500/15 text-[#0068AD] dark:text-sky-300 text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-[#C86D1F]/12 dark:bg-[#D9822B]/15 text-[#A95915] dark:text-[#E59B49] text-[10px]">
                       {activePanelOption.label}
                     </span>
                   )}
                 </div>
                 <h2
                   id="modal-product-title"
-                  className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1 leading-tight"
+                  className="font-display text-xl sm:text-2xl font-bold text-[#0D1117] dark:text-white mt-1.5 leading-tight tracking-[-0.02em]"
                 >
                   {effectiveTitle}
                 </h2>
               </div>
 
               {/* Price & 1 Year Warranty Block */}
-              <div className="p-4 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 rounded-xl bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block">
+                  <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">
                     Unit Price (PKR){hasPanelOptions && activePanelOption ? ` — ${activePanelOption.label}` : ''}
                   </span>
-                  <span className="text-2xl font-extrabold font-mono-tabular text-slate-900 dark:text-white">
+                  <span className="text-2xl font-bold font-mono-tabular tracking-tight text-[#0D1117] dark:text-white">
                     {unitPricePKR > 0
                       ? `PKR ${unitPricePKR.toLocaleString()}`
                       : 'Call for Price'}
                   </span>
                 </div>
                 <div className="text-right">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D5C2B] dark:text-emerald-400">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                     <ShieldCheck className="w-4 h-4" />
                     <span>1 Year Official Warranty</span>
                   </div>
-                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block mt-0.5">
+                  <span className="font-mono-tabular text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mt-0.5">
                     {effectiveStockStatus} ({effectiveStockCount} available)
                   </span>
                 </div>
@@ -752,8 +763,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               {/* Detailed Product Description */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-                  Detailed Product Description
+                <h3 className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-1">
+                  Technical Overview
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {effectiveDescription}
@@ -779,12 +790,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   : voltageFiltered;
 
                 return (
-                  <div className="p-4 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                  <div className="p-4 rounded-xl bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-3">
                     {voltageOptions.length > 1 && (
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs font-medium text-slate-900 dark:text-white">
+                        <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200">
                           <span>Select Voltage:</span>
-                          <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                          <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold">
                             {activeVoltage}
                           </span>
                         </div>
@@ -802,10 +813,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                     ) || seriesVariants.find((v) => v.voltageOption === volt);
                                   if (match) setSelectedSeriesVariantId(match.id);
                                 }}
-                                className={`py-2 px-3 rounded-[5px] text-xs font-mono-tabular font-semibold transition-colors cursor-pointer select-none ${
+                                className={`py-2 px-3 rounded-md text-xs font-mono-tabular font-semibold transition-colors cursor-pointer select-none ${
                                   isActiveV
-                                    ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                                    ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                                    : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                                 }`}
                               >
                                 {volt}
@@ -818,9 +829,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                     {mountingOptions.length > 1 && (
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs font-medium text-slate-900 dark:text-white">
+                        <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200">
                           <span>Select Mounting:</span>
-                          <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                          <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold">
                             {activeMounting}
                           </span>
                         </div>
@@ -835,10 +846,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                   const match = voltageFiltered.find((v) => v.mountingOption === mnt);
                                   if (match) setSelectedSeriesVariantId(match.id);
                                 }}
-                                className={`py-2 px-2 rounded-[5px] text-xs font-mono-tabular font-semibold whitespace-nowrap transition-colors cursor-pointer select-none ${
+                                className={`py-2 px-2 rounded-md text-xs font-mono-tabular font-semibold whitespace-nowrap transition-colors cursor-pointer select-none ${
                                   isActiveM
-                                    ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                                    ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                                    : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                                 }`}
                               >
                                 {mnt}
@@ -850,12 +861,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     )}
 
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-900 dark:text-white">
+                      <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
                         <span className="flex items-center gap-2 shrink-0">
-                          <Cpu className="w-4 h-4 text-[#0068AD] dark:text-sky-400" />
+                          <Cpu className="w-4 h-4 text-[#0052A3] dark:text-[#3B8BFF]" />
                           <span>Select Model ({visibleVariants.length}):</span>
                         </span>
-                        <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold truncate">
+                        <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold truncate">
                           {activeSeriesVariant?.modelNumber}
                         </span>
                       </div>
@@ -864,11 +875,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           aria-label="Select model in series"
                           value={activeSeriesVariant?.id || visibleVariants[0]?.id || ''}
                           onChange={(e) => setSelectedSeriesVariantId(e.target.value)}
-                          className="w-full py-2.5 px-3 rounded-[5px] text-xs font-mono-tabular font-semibold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-[#0068AD] dark:focus:border-sky-400 cursor-pointer"
+                          className="w-full py-2.5 px-3 rounded-md text-xs font-mono-tabular font-semibold bg-white dark:bg-[#11161F] text-slate-800 dark:text-slate-100 border border-slate-300/90 dark:border-slate-700 focus:outline-none focus:border-[#0052A3] dark:focus:border-[#3B8BFF] cursor-pointer"
                         >
                           {visibleVariants.map((sv) => (
                             <option key={sv.id} value={sv.id}>
-                              {sv.modelButtonLabel} — PKR {sv.price.toLocaleString()}
+                              {sv.modelButtonLabel} — {sv.price > 0 ? `PKR ${sv.price.toLocaleString()}` : 'Call for Price'}
                             </option>
                           ))}
                         </select>
@@ -887,10 +898,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 role="tab"
                                 aria-selected={isSelected}
                                 onClick={() => setSelectedSeriesVariantId(sv.id)}
-                                className={`py-2 px-3 rounded-[5px] text-xs font-mono-tabular font-semibold transition-colors duration-150 cursor-pointer select-none ${
+                                className={`py-2 px-3 rounded-md text-xs font-mono-tabular font-semibold transition-colors duration-150 cursor-pointer select-none ${
                                   isSelected
-                                    ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                                    ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                                    : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                                 }`}
                               >
                                 {sv.modelButtonLabel}
@@ -904,22 +915,22 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 );
               })()}
 
-              {/* Axes Selection Tabs — Clean Flat Screenshot Button Style */}
+              {/* Axes Selection Tabs */}
               {hasAxisTabs && effectiveProduct.axisVariants && (
-                <div className="p-4 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-900 dark:text-white">
+                <div className="p-4 rounded-xl bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200">
                     <span className="flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-[#0068AD] dark:text-sky-400" />
+                      <Layers className="w-4 h-4 text-[#0052A3] dark:text-[#3B8BFF]" />
                       <span>Select Axes:</span>
                     </span>
-                    <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                    <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold">
                       {activeAxisVariant?.axisLabel}
                     </span>
                   </div>
                   <div
                     role="tablist"
                     aria-label="Select controller axes configuration"
-                    className="grid grid-cols-3 sm:grid-cols-4 gap-2.5"
+                    className="grid grid-cols-3 sm:grid-cols-4 gap-2"
                   >
                     {effectiveProduct.axisVariants.map((variant) => {
                       const isSelected = activeAxisVariant?.id === variant.id;
@@ -930,10 +941,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           role="tab"
                           aria-selected={isSelected}
                           onClick={() => setSelectedAxisId(variant.id)}
-                          className={`py-2 px-3 rounded-[5px] text-xs font-medium transition-colors duration-150 cursor-pointer select-none ${
+                          className={`py-2 px-3 rounded-md text-xs font-mono-tabular font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${
                             isSelected
-                              ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                              ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                              : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                           }`}
                         >
                           {variant.axisLabel}
@@ -944,27 +955,27 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
               )}
 
-              {/* Panel Selection Tabs (A Panel, B Panel, C Panel, E Panel) — Styled Identically to Axis Selection Buttons */}
+              {/* Panel Selection Tabs (A Panel, B Panel, C Panel, E Panel) */}
               {hasPanelOptions && (
                 <div
-                  className={`p-4 rounded-[5px] border space-y-3 transition-colors ${
+                  className={`p-4 rounded-xl border space-y-3 transition-colors ${
                     panelSelectionError
                       ? 'bg-red-50/90 dark:bg-red-950/30 border-red-500 dark:border-red-500 ring-1 ring-red-500/40'
-                      : 'bg-slate-100/90 dark:bg-slate-950 border-slate-200 dark:border-slate-800'
+                      : 'bg-[#F4F5F7] dark:bg-[#0B0F16] border-slate-200/90 dark:border-slate-800/90'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-900 dark:text-white">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200">
                     <span className="flex items-center gap-2">
-                      <LayoutGrid className="w-4 h-4 text-[#0068AD] dark:text-sky-400" />
+                      <LayoutGrid className="w-4 h-4 text-[#0052A3] dark:text-[#3B8BFF]" />
                       <span>Select Panel: <span className="text-red-500">*</span></span>
                     </span>
                     <span
-                      className={`font-mono-tabular font-semibold ${
+                      className={`font-mono-tabular font-bold ${
                         activePanelOption
-                          ? 'text-[#0068AD] dark:text-sky-400'
+                          ? 'text-[#0052A3] dark:text-[#3B8BFF]'
                           : panelSelectionError
                           ? 'text-red-600 dark:text-red-400'
-                          : 'text-amber-600 dark:text-amber-400'
+                          : 'text-[#C86D1F] dark:text-[#D9822B]'
                       }`}
                     >
                       {activePanelOption
@@ -990,10 +1001,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           role="tab"
                           aria-selected={isActivePanel}
                           onClick={() => handleSelectPanel(panelOpt)}
-                          className={`py-2 px-3 rounded-[5px] text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${
+                          className={`py-2 px-3 rounded-md text-xs font-mono-tabular font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${
                             isActivePanel
-                              ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                              ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                              : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                           }`}
                         >
                           {panelOpt.shortLabel}
@@ -1010,15 +1021,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
               )}
 
-              {/* I/O Board 2-Tab Selector — Clean Flat Screenshot Button Style */}
+              {/* I/O Board 2-Tab Selector */}
               {isController && (
-                <div className="p-4 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-900 dark:text-white">
+                <div className="p-4 rounded-xl bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200">
                     <span className="flex items-center gap-2">
-                      <Cpu className="w-4 h-4 text-[#0068AD] dark:text-sky-400" />
+                      <Cpu className="w-4 h-4 text-[#0052A3] dark:text-[#3B8BFF]" />
                       <span>I/O Board Configuration:</span>
                     </span>
-                    <span className="font-mono-tabular text-[#E77817] font-semibold">
+                    <span className="font-mono-tabular text-[#C86D1F] dark:text-[#D9822B] font-bold">
                       {activeIOBoard && activeIOBoard.priceDelta > 0
                         ? `+PKR ${activeIOBoard.priceDelta.toLocaleString()}`
                         : 'Standard Included'}
@@ -1027,7 +1038,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <div
                     role="tablist"
                     aria-label="Select I/O Board configuration"
-                    className="grid grid-cols-2 gap-2.5"
+                    className="grid grid-cols-2 gap-2"
                   >
                     {CONTROLLER_IO_BOARD_OPTIONS.map((opt) => {
                       const isActiveTab = selectedIOBoardId === opt.id;
@@ -1038,10 +1049,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           role="tab"
                           aria-selected={isActiveTab}
                           onClick={() => setSelectedIOBoardId(opt.id)}
-                          className={`py-2 px-3 rounded-[5px] text-xs font-medium transition-colors duration-150 cursor-pointer select-none ${
+                          className={`py-2 px-3 rounded-md text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${
                             isActiveTab
-                              ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                              ? 'bg-[#0052A3] text-white border border-[#0052A3] font-semibold shadow-2xs'
+                              : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                           }`}
                         >
                           {opt.shortLabel}
@@ -1054,14 +1065,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               {/* Servo Motor 3-Tab Configuration Selector (Base / With Brake / Absolute) */}
               {servoConfigOptions.length > 0 && (
-                <div className="p-4 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-900 dark:text-white">
+                <div className="p-4 rounded-xl bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200">
                     <span className="flex items-center gap-2">
-                      <Cpu className="w-4 h-4 text-[#0068AD] dark:text-sky-400" />
+                      <Cpu className="w-4 h-4 text-[#0052A3] dark:text-[#3B8BFF]" />
                       <span>Select Motor Configuration:</span>
                     </span>
                     {activeServoConfig && (
-                      <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                      <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold">
                         {activeServoConfig.shortLabel} — PKR{' '}
                         {activeServoConfig.price.toLocaleString()}
                       </span>
@@ -1070,7 +1081,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <div
                     role="tablist"
                     aria-label="Select Servo Motor configuration"
-                    className="grid grid-cols-3 gap-2.5"
+                    className="grid grid-cols-3 gap-2"
                   >
                     {servoConfigOptions.map((opt) => {
                       const isActiveTab =
@@ -1082,10 +1093,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           role="tab"
                           aria-selected={isActiveTab}
                           onClick={() => setSelectedServoConfigId(opt.id)}
-                          className={`py-2 px-3 rounded-[5px] text-xs font-medium transition-colors duration-150 cursor-pointer select-none ${
+                          className={`py-2 px-3 rounded-md text-xs font-medium transition-colors duration-150 cursor-pointer select-none ${
                             isActiveTab
-                              ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                              ? 'bg-[#0052A3] text-white border border-[#0052A3] font-semibold shadow-2xs'
+                              : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                           }`}
                         >
                           {opt.shortLabel}
@@ -1098,19 +1109,23 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               {/* Technical Specifications Table */}
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                <h3 className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-2">
                   Technical Specifications
                 </h3>
-                <div className="border border-slate-200 dark:border-slate-800 rounded-[5px] divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+                <div className="border border-slate-200/90 dark:border-slate-800/90 rounded-xl overflow-hidden divide-y divide-slate-200/80 dark:divide-slate-800/80 text-xs">
                   {effectiveProduct.specs.map((spec, idx) => (
                     <div
                       key={idx}
-                      className="grid grid-cols-12 px-3 py-2 bg-white dark:bg-slate-900/60"
+                      className={`grid grid-cols-12 px-3.5 py-2.5 ${
+                        idx % 2 === 0
+                          ? 'bg-white dark:bg-[#11161F]'
+                          : 'bg-[#F4F5F7]/70 dark:bg-[#0B0F16]/80'
+                      }`}
                     >
                       <span className="col-span-5 text-slate-500 dark:text-slate-400 font-medium">
                         {spec.label}
                       </span>
-                      <span className="col-span-7 font-mono-tabular text-slate-900 dark:text-slate-100 font-semibold text-right">
+                      <span className="col-span-7 font-mono-tabular text-[#0D1117] dark:text-slate-100 font-semibold text-right">
                         {spec.label === 'Model Number'
                           ? effectiveModelNumber
                           : stripPanelInfoFromText(spec.value)}
@@ -1121,26 +1136,26 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
             </div>
 
-            {/* Quantity Stepper & Primary Add to Cart CTA (Screenshot Flat Button Style) */}
-            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+            {/* Quantity Stepper & Primary Add to Cart CTA */}
+            <div className="pt-4 border-t border-slate-200/90 dark:border-slate-800/90 space-y-3">
               <div className="flex items-center gap-3">
-                <div className="flex items-center border border-slate-300 dark:border-slate-700 rounded-[5px] bg-white dark:bg-slate-900">
+                <div className="flex items-center border border-slate-300/90 dark:border-slate-700 rounded-md bg-white dark:bg-[#0B0F16] overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
-                    className="p-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="p-2.5 text-slate-700 dark:text-slate-200 hover:bg-[#ECEFF3] dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="px-4 py-2 font-mono-tabular text-sm font-semibold text-slate-900 dark:text-white">
+                  <span className="px-4 py-2 font-mono-tabular text-sm font-bold text-[#0D1117] dark:text-white">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
                     aria-label="Increase quantity"
-                    className="p-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="p-2.5 text-slate-700 dark:text-slate-200 hover:bg-[#ECEFF3] dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -1149,10 +1164,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={handleAdd}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-5 rounded-[5px] text-sm font-normal text-white transition-colors duration-150 cursor-pointer select-none ${
+                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-5 rounded-md text-sm font-semibold tracking-wide text-white transition-colors duration-150 cursor-pointer select-none shadow-sm ${
                     addedFeedback
-                      ? 'bg-[#0D5C2B]'
-                      : 'bg-[#E77817] hover:bg-[#d1680f]'
+                      ? 'bg-emerald-700'
+                      : 'bg-[#C86D1F] hover:bg-[#A95915]'
                   }`}
                 >
                   {addedFeedback ? (
@@ -1176,7 +1191,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

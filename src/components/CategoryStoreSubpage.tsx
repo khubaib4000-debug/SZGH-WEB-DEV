@@ -268,36 +268,37 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
   };
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-slate-50 dark:bg-slate-950 pb-20">
+    <div className="min-h-[calc(100vh-5rem)] bg-[#F4F5F7] dark:bg-[#0A0D12] pb-20">
       {/* Sub-Page Top Bar & Direct Search Header */}
-      <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-5">
+      <div className="relative bg-white dark:bg-[#0E131C] border-b border-slate-200/90 dark:border-slate-800/90 overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 cnc-blueprint-grid opacity-55" />
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-4 sm:space-y-5">
           {/* Top Row: Back Button + Category Tabs */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={onBackToMain}
-              className="self-start inline-flex items-center gap-2 px-4 py-2 rounded-[5px] bg-[#0068AD] hover:bg-[#00558F] text-white text-xs sm:text-sm font-normal transition-colors cursor-pointer"
+              className="self-start inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#0052A3] hover:bg-[#003F80] text-white text-xs sm:text-[13px] font-semibold tracking-wide transition-colors cursor-pointer shadow-2xs"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" />
-              <span>Back to Home Page</span>
+              <span>Back to Home</span>
             </button>
 
             {/* Quick Category Switcher (Touch-Scrollable on Mobile) */}
-            <div className="w-full sm:w-auto flex items-center gap-1.5 p-1 rounded-[5px] bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar">
+            <div className="w-full sm:w-auto flex items-center gap-1.5 p-1 rounded-lg bg-[#ECEFF3] dark:bg-[#0A0D12] border border-slate-200/90 dark:border-slate-800 overflow-x-auto no-scrollbar">
               <button
                 type="button"
                 onClick={() => {
                   handleSelectSubcategory(null, 'All', null);
                   setSearchQuery('');
                 }}
-                className={`px-3.5 py-1.5 rounded-[5px] text-xs font-normal transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   category === 'All' && !activeSubcat && !selectedGroupId
-                    ? 'bg-[#0068AD] text-white'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
+                    ? 'bg-[#0052A3] text-white shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-[#0D1117] dark:hover:text-white'
                 }`}
               >
-                All Equipment ({products.length})
+                All Equipment <span className="font-mono-tabular opacity-85">({products.length})</span>
               </button>
               {HERO_CATEGORIES.map((cat) => {
                 const isActive = cat.id === category;
@@ -312,13 +313,13 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                       handleSelectSubcategory(null, cat.id, null);
                       setSearchQuery('');
                     }}
-                    className={`px-3.5 py-1.5 rounded-[5px] text-xs font-normal transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
-                        ? 'bg-[#0068AD] text-white'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
+                        ? 'bg-[#0052A3] text-white shadow-2xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-[#0D1117] dark:hover:text-white'
                     }`}
                   >
-                    {cat.title} ({catCount})
+                    {cat.title} <span className="font-mono-tabular opacity-85">({catCount})</span>
                   </button>
                 );
               })}
@@ -326,23 +327,23 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
           </div>
 
           {/* Category Banner Title & Warranty Guarantee */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-            <div className="flex items-start sm:items-center gap-3 sm:gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 pt-3 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div className="flex items-start sm:items-center gap-3.5 sm:gap-4">
               <img
                 src={currentCategoryMeta.image}
                 alt={currentCategoryMeta.title}
                 referrerPolicy="no-referrer"
-                className="w-16 h-14 sm:w-24 sm:h-20 rounded-md object-contain bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-1.5 shrink-0"
+                className="w-16 h-14 sm:w-24 sm:h-20 rounded-lg object-contain bg-[#F4F5F7] dark:bg-[#0A0D12] border border-slate-200/90 dark:border-slate-800 p-1.5 shrink-0 shadow-2xs"
               />
               <div className="min-w-0">
-                <div className="text-[11px] sm:text-xs font-mono-tabular font-bold text-[#0D5C2B] dark:text-emerald-400">
+                <div className="text-[11px] font-mono-tabular font-bold uppercase tracking-[0.12em] text-[#0052A3] dark:text-[#3B8BFF]">
                   SZGH PAKISTAN · {currentCategoryMeta.number}.{' '}
                   {currentCategoryMeta.title.toUpperCase()}
                   {activeGroupObj ? ` · ${activeGroupObj.groupTitle.toUpperCase()}` : ''}
                   {activeSubcat ? ` · ${activeSubcat.toUpperCase()}` : ''} · PAGE{' '}
                   {safeCurrentPage} OF {totalPages}
                 </div>
-                <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                <h1 className="font-display text-xl sm:text-3xl font-bold text-[#0D1117] dark:text-white tracking-[-0.025em] mt-0.5">
                   {activeSubcat
                     ? activeSubcat
                     : activeGroupObj
@@ -357,25 +358,25 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#0D5C2B] dark:text-emerald-400 shrink-0">
-              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-              <span>All Products Include 1 Year Official Warranty</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-semibold text-emerald-800 dark:text-emerald-400 shrink-0 self-start lg:self-center">
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <span>1 Year Official SZGH Warranty</span>
             </div>
           </div>
 
           {/* Prominent Top Search Bar for Model No. or Subcategory */}
-          <div className="p-3 sm:p-4 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+          <div className="p-3 sm:p-3.5 rounded-xl bg-[#ECEFF3]/90 dark:bg-[#0A0D12] border border-slate-200/90 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={`Search ${
                   activeSubcat || currentCategoryMeta.title
-                } by Model No. (e.g., SZGH-880TC, SZGH-CNC1000MDb, SD2026)...`}
+                } by Model No. (e.g., SZGH-880TC, SZGH-CNC1000MDb, T600, VMC850)...`}
                 aria-label="Search desired products by model number or description"
-                className="w-full pl-10 sm:pl-11 pr-10 py-2.5 sm:py-3 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#1E2985] dark:focus:border-emerald-400 shadow-2xs"
+                className="w-full pl-10 sm:pl-11 pr-10 py-2.5 rounded-lg border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-[#11161F] text-xs sm:text-sm text-[#0D1117] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0052A3] dark:focus:border-[#3B8BFF] shadow-2xs"
               />
               {searchQuery && (
                 <button
@@ -399,7 +400,7 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                   )
                 }
                 aria-label="Sort products by price"
-                className="w-full sm:w-auto px-3.5 py-2.5 sm:py-3 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto px-3.5 py-2.5 rounded-lg border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-[#11161F] text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0052A3] dark:focus:border-[#3B8BFF] cursor-pointer"
               >
                 <option value="default">Sort: Default Order</option>
                 <option value="price-asc">Price: Low to High (PKR)</option>
@@ -409,18 +410,18 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
           </div>
 
           {/* User-Friendly Subcategory Pills Bar for Active Category (Touch-Scrollable on Mobile) */}
-          <div className="pt-1 flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1 sm:pb-0">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1 mr-1 shrink-0">
-              <FolderTree className="w-3.5 h-3.5 text-amber-500" />
+          <div className="pt-0.5 flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1 sm:pb-0">
+            <span className="font-mono-tabular text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mr-1 shrink-0">
+              <FolderTree className="w-3.5 h-3.5 text-[#C86D1F] dark:text-[#D9822B]" />
               <span>Subcategories:</span>
             </span>
             <button
               type="button"
               onClick={() => handleSelectSubcategory(null, category, null)}
-              className={`px-3.5 py-1.5 rounded-[5px] text-xs font-normal border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 !activeSubcat && !selectedGroupId
-                  ? 'bg-[#E77817] border-[#E77817] text-white'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-[#0068AD]'
+                  ? 'bg-[#C86D1F] border-[#C86D1F] text-white'
+                  : 'bg-white dark:bg-[#11161F] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-[#0052A3] dark:hover:border-[#3B8BFF]'
               }`}
             >
               All in {category === 'All' ? 'Catalog' : currentCategoryMeta.title}
@@ -442,18 +443,18 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                         group.id
                       )
                     }
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[5px] text-xs font-normal border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       isSelected
-                        ? 'bg-[#0068AD] border-[#0068AD] text-white'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                        ? 'bg-[#0052A3] border-[#0052A3] text-white font-semibold'
+                        : 'bg-white dark:bg-[#11161F] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                     }`}
                   >
                     <span>{subcat}</span>
                     <span
-                      className={`px-1.5 py-0.2 rounded-[3px] text-[10px] font-mono-tabular font-semibold ${
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-mono-tabular font-semibold ${
                         isSelected
                           ? 'bg-white/20 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                          : 'bg-[#ECEFF3] dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       {count}
@@ -467,23 +468,23 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
       </div>
 
       {/* Main Content Area: Left Official Subcategory Directory Tree + Right Product Grid */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         {/* Mobile Collapsible Directory Toggle Button (< lg) */}
         <div className="lg:hidden mb-4">
           <button
             type="button"
             onClick={() => setMobileTreeOpen((prev) => !prev)}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-slate-900 text-white text-xs font-extrabold uppercase tracking-wider shadow-xs cursor-pointer"
+            className="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-[#0D121B] text-white text-xs font-bold uppercase tracking-wider shadow-xs cursor-pointer"
           >
             <span className="flex items-center gap-2">
-              <FolderTree className="w-4 h-4 text-amber-400" />
+              <FolderTree className="w-4 h-4 text-[#D9822B]" />
               <span>
                 {mobileTreeOpen
                   ? 'Hide Category & Subcategory Directory'
                   : 'Browse All Categories & Subcategories'}
               </span>
             </span>
-            <span className="px-2 py-0.5 rounded bg-white/15 text-[11px] font-mono-tabular">
+            <span className="px-2 py-0.5 rounded bg-white/10 text-[11px] font-mono-tabular">
               {mobileTreeOpen ? 'Close ▲' : 'Open ▼'}
             </span>
           </button>
@@ -494,12 +495,12 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
           <aside
             className={`${
               mobileTreeOpen ? 'block' : 'hidden'
-            } lg:block lg:col-span-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden lg:sticky lg:top-24`}
+            } lg:block lg:col-span-3 bg-white dark:bg-[#11161F] rounded-xl border border-slate-200/90 dark:border-slate-800/90 cnc-card-surface overflow-hidden lg:sticky lg:top-24`}
           >
-            <div className="px-4 py-3.5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+            <div className="px-4 py-3.5 bg-[#0D121B] text-white flex items-center justify-between border-b border-slate-800">
               <div className="flex items-center gap-2">
-                <FolderTree className="w-4 h-4 text-amber-400" />
-                <span className="text-xs font-extrabold uppercase tracking-wider">
+                <FolderTree className="w-4 h-4 text-[#D9822B]" />
+                <span className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em]">
                   Product Categories
                 </span>
               </div>
@@ -507,9 +508,9 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSelectSubcategory(null, 'All', null)}
-                  className="text-[11px] font-bold text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                  className="text-[11px] font-mono-tabular font-semibold text-[#3B8BFF] hover:text-sky-300 cursor-pointer"
                 >
-                  Reset All
+                  Reset
                 </button>
               )}
             </div>
@@ -528,29 +529,27 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                 );
 
                 return (
-                  <div key={group.id} className="pt-2 first:pt-0">
-                    {/* Parent Category Header with Orange Corner Icon (↳) from Screenshots */}
+                  <div key={group.id} className="pt-2.5 first:pt-0">
                     <button
                       type="button"
                       onClick={() => handleSelectSubcategoryGroup(group)}
                       className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
                         isGroupSelected && !activeSubcat
-                          ? 'bg-amber-500/10 text-slate-950 dark:text-white font-extrabold'
-                          : 'text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/60 font-bold'
+                          ? 'bg-[#C86D1F]/10 text-[#0D1117] dark:text-white font-bold'
+                          : 'text-slate-900 dark:text-slate-100 hover:bg-[#F4F5F7] dark:hover:bg-slate-800/60 font-semibold'
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <CornerDownRight className="w-4 h-4 text-amber-500 shrink-0 stroke-[2.5]" />
-                        <span className="text-xs sm:text-[13px] leading-snug">
+                        <CornerDownRight className="w-3.5 h-3.5 text-[#C86D1F] dark:text-[#D9822B] shrink-0 stroke-[2.5]" />
+                        <span className="font-display text-xs sm:text-[13px] leading-snug">
                           {group.groupTitle}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono-tabular px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold shrink-0">
+                      <span className="text-[10px] font-mono-tabular px-1.5 py-0.5 rounded bg-[#ECEFF3] dark:bg-[#0A0D12] text-slate-600 dark:text-slate-400 font-bold shrink-0">
                         {groupTotal}
                       </span>
                     </button>
 
-                    {/* Subcategory List with > Chevron matching Screenshots */}
                     <div className="mt-1 ml-3 pl-2.5 border-l border-slate-200 dark:border-slate-800 space-y-1">
                       {group.subcategories.map((subcat) => {
                         const isSubActive =
@@ -570,8 +569,8 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                             }
                             className={`w-full group flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-left text-xs transition-colors cursor-pointer ${
                               isSubActive
-                                ? 'bg-[#1E2985] dark:bg-emerald-600 text-white font-bold shadow-2xs'
-                                : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/60'
+                                ? 'bg-[#0052A3] dark:bg-[#2B7FFF] text-white font-semibold shadow-2xs'
+                                : 'text-slate-600 dark:text-slate-400 hover:text-[#0D1117] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-slate-800/60'
                             }`}
                           >
                             <div className="flex items-start gap-1.5 min-w-0">
@@ -585,7 +584,7 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                               <span className="leading-snug">{subcat}</span>
                             </div>
                             <span
-                              className={`text-[10px] font-mono-tabular px-1.5 py-0.2 rounded shrink-0 ${
+                              className={`text-[10px] font-mono-tabular px-1.5 py-0.5 rounded shrink-0 ${
                                 isSubActive
                                   ? 'bg-white/20 text-white font-bold'
                                   : 'text-slate-400 dark:text-slate-500'
@@ -606,11 +605,11 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
           {/* RIGHT MAIN PRODUCT GRID (9 Columns) */}
           <div className="lg:col-span-9">
             {/* Active Filter Breadcrumb & Count Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 mb-5 bg-white dark:bg-slate-900 px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 mb-5 bg-white dark:bg-[#11161F] px-4 py-3 rounded-lg border border-slate-200/90 dark:border-slate-800/90">
               <div className="flex flex-wrap items-center gap-2">
                 <span>
                   Showing{' '}
-                  <strong className="font-mono-tabular text-slate-900 dark:text-white">
+                  <strong className="font-mono-tabular text-[#0D1117] dark:text-white">
                     {filteredProducts.length === 0
                       ? 0
                       : (safeCurrentPage - 1) * ITEMS_PER_PAGE + 1}
@@ -621,14 +620,14 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                     )}
                   </strong>{' '}
                   of{' '}
-                  <strong className="font-mono-tabular text-slate-900 dark:text-white">
+                  <strong className="font-mono-tabular text-[#0D1117] dark:text-white">
                     {filteredProducts.length}
                   </strong>{' '}
                   product(s)
                 </span>
 
                 {(activeSubcat || activeGroupObj) && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E2985]/10 dark:bg-emerald-500/15 text-[#1E2985] dark:text-emerald-300 font-bold text-xs">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0052A3]/10 dark:bg-[#3B8BFF]/15 text-[#0052A3] dark:text-[#3B8BFF] font-semibold text-xs">
                     <span>
                       {activeSubcat || activeGroupObj?.groupTitle}
                     </span>
@@ -644,14 +643,14 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                 )}
               </div>
 
-              <span className="font-mono-tabular font-semibold text-[#1E2985] dark:text-emerald-400">
-                Page {safeCurrentPage} of {totalPages}
+              <span className="font-mono-tabular font-semibold text-[#0052A3] dark:text-[#3B8BFF]">
+                PAGE {safeCurrentPage} / {totalPages}
               </span>
             </div>
 
             {filteredProducts.length === 0 ? (
-              <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <div className="p-12 text-center bg-white dark:bg-[#11161F] rounded-xl border border-slate-200/90 dark:border-slate-800/90">
+                <h3 className="font-display text-base font-bold text-[#0D1117] dark:text-white">
                   No products matched your current filter
                   {activeSubcat ? ` in "${activeSubcat}"` : ''}
                 </h3>
@@ -664,7 +663,7 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                     setSearchQuery('');
                     handleSelectSubcategory(null, 'All', null);
                   }}
-                  className="px-4 py-2 rounded-md bg-[#1E2985] dark:bg-emerald-600 text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-md bg-[#0052A3] hover:bg-[#003F80] text-white text-xs font-semibold cursor-pointer"
                 >
                   Show All Equipment
                 </button>
@@ -683,19 +682,19 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                   ))}
                 </div>
 
-                {/* Automatic Multi-Page Pagination Bar (6 Products Per Page) */}
+                {/* Automatic Multi-Page Pagination Bar */}
                 {totalPages > 1 && (
-                  <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                  <div className="mt-10 pt-6 border-t border-slate-200/90 dark:border-slate-800/90 flex flex-wrap items-center justify-between gap-4">
                     <div className="text-xs text-slate-600 dark:text-slate-400 font-mono-tabular">
-                      Page{' '}
-                      <strong className="text-slate-900 dark:text-white">
+                      PAGE{' '}
+                      <strong className="text-[#0D1117] dark:text-white">
                         {safeCurrentPage}
                       </strong>{' '}
-                      of{' '}
-                      <strong className="text-slate-900 dark:text-white">
+                      OF{' '}
+                      <strong className="text-[#0D1117] dark:text-white">
                         {totalPages}
                       </strong>{' '}
-                      ({ITEMS_PER_PAGE} products per page)
+                      ({ITEMS_PER_PAGE} PER PAGE)
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -703,7 +702,7 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                         type="button"
                         onClick={() => handleGoToPage(safeCurrentPage - 1)}
                         disabled={safeCurrentPage <= 1}
-                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-[5px] bg-[#0068AD] hover:bg-[#00558F] text-xs font-normal text-white disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-[#0052A3] hover:bg-[#003F80] text-xs font-semibold text-white disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4" />
                         <span>Previous</span>
@@ -717,13 +716,13 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                               key={pageNum}
                               type="button"
                               onClick={() => handleGoToPage(pageNum)}
-                              className={`px-3.5 py-2 rounded-[5px] text-xs font-mono-tabular font-normal transition-colors cursor-pointer ${
+                              className={`px-3.5 py-2 rounded-md text-xs font-mono-tabular font-semibold transition-colors cursor-pointer ${
                                 isCurrent
-                                  ? 'bg-[#E77817] text-white'
-                                  : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-[#0068AD] hover:text-[#0068AD]'
+                                  ? 'bg-[#C86D1F] text-white'
+                                  : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-300 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                               }`}
                             >
-                              Page {pageNum}
+                              {pageNum}
                             </button>
                           );
                         }
@@ -733,7 +732,7 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                         type="button"
                         onClick={() => handleGoToPage(safeCurrentPage + 1)}
                         disabled={safeCurrentPage >= totalPages}
-                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-[5px] bg-[#0068AD] hover:bg-[#00558F] text-xs font-normal text-white disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-[#0052A3] hover:bg-[#003F80] text-xs font-semibold text-white disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
                       >
                         <span>Next</span>
                         <ChevronRight className="w-4 h-4" />

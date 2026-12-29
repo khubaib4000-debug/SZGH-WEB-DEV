@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   Play,
@@ -2159,7 +2160,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col pt-16 sm:pt-20 pb-16 md:pb-0 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-150">
+    <div className="min-h-screen flex flex-col pt-16 sm:pt-20 pb-16 md:pb-0 bg-[#F4F5F7] dark:bg-[#0A0D12] text-[#0D1117] dark:text-slate-100 transition-colors duration-200">
       {/* Sticky Navigation Bar */}
       <Navbar
         activeSection={activeSection}
@@ -2180,7 +2181,7 @@ export default function App() {
       <main className="flex-1">
         {activeSubpageCategory !== null ? (
           /* ================================================================
-             DEDICATED PAGINATED CATEGORY STORE SUB-PAGE (6 PRODUCTS PER PAGE)
+             DEDICATED PAGINATED CATEGORY STORE SUB-PAGE
              (Opened when clicking any Category/Subcategory on Home Page or Products tab)
              ================================================================ */
           <CategoryStoreSubpage
@@ -2213,127 +2214,151 @@ export default function App() {
              MAIN WEBSITE SECTIONS
              ================================================================ */
           <>
-            {/* SECTION 1: HOME — RESPONSIVE MOBILE & DESKTOP COMPOSITE WITH 4 CLICKABLE PRODUCT FAMILIES */}
+            {/* SECTION 1: HOME — PRECISION CNC ARCHITECTURAL HERO & 6 PRODUCT FAMILIES */}
             <section
               id="home"
-              className="relative w-full lg:min-h-[calc(100vh-5rem)] flex flex-col justify-between overflow-hidden bg-[#eef2f6] dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 select-none"
+              className="relative w-full overflow-hidden bg-[#ECEFF3] dark:bg-[#0B0F16] border-b border-slate-200/90 dark:border-slate-800/90 select-none"
             >
-              {/* MOBILE & TABLET HERO (< lg): Clean High-Contrast Banner + Tactile 2×2 Hardware Cards */}
-              <div className="lg:hidden flex flex-col w-full">
-                {/* Top Mobile Hero Header */}
-                <div className="bg-gradient-to-b from-slate-950 via-slate-900 to-[#1E2985] px-4 py-6 sm:px-6 sm:py-8 text-center border-b border-white/10">
-                  <p className="text-[11px] sm:text-xs font-semibold tracking-wider text-emerald-400 uppercase">
-                    SZGH Pakistan · KH Enterprises (Pvt) Ltd
-                  </p>
-                  <h1 className="mt-1.5 text-xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight text-balance">
-                    Total Solution for CNC Systems &amp; Industrial Robots
-                  </h1>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-200 font-medium max-w-xl mx-auto">
-                    Tap any of the 4 product families below to open its dedicated store page
-                  </p>
-                </div>
+              {/* Subtle Precision Engineering Coordinate Grid */}
+              <div className="pointer-events-none absolute inset-0 cnc-blueprint-grid opacity-90" />
+              {/* Refined Radial Machined Highlight */}
+              <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[960px] h-[420px] rounded-full bg-[#0052A3]/[0.06] dark:bg-[#2B7FFF]/[0.09] blur-3xl" />
 
-                {/* 2×2 Touch-Friendly Hardware Category Grid on Mobile */}
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 p-3 sm:p-5 bg-gradient-to-b from-[#e5ebf1] via-[#f5f7fa] to-[#e2e8f0] dark:from-slate-900 dark:to-slate-950">
-                  {HERO_CATEGORIES.map((cat) => (
+              {/* Top CNC Telemetry Strip */}
+              <div className="relative z-10 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-[#0E131C]/80 backdrop-blur-xs">
+                <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono-tabular tracking-[0.12em] uppercase text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span className="font-semibold text-[#0D1117] dark:text-slate-200">
+                      SZGH PAKISTAN
+                    </span>
+                    <span className="text-slate-400 dark:text-slate-600">/</span>
+                    <span>KH ENTERPRISES (PVT) LTD</span>
+                  </div>
+                  <div className="hidden md:flex items-center gap-4 text-slate-500 dark:text-slate-400">
+                    <span>X <strong className="text-[#0052A3] dark:text-[#3B8BFF]">000.000</strong></span>
+                    <span>Y <strong className="text-[#0052A3] dark:text-[#3B8BFF]">000.000</strong></span>
+                    <span>Z <strong className="text-[#C86D1F] dark:text-[#D9822B]">000.000</strong></span>
+                    <span className="text-slate-300 dark:text-slate-700">|</span>
+                    <span>LAHORE · PAKISTAN</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Hero Main Stage */}
+              <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-14">
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="max-w-4xl mx-auto text-center"
+                >
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#11161F] border border-slate-200/90 dark:border-slate-700/80 shadow-2xs mb-4">
+                    <span className="w-2 h-2 rounded-full bg-[#C86D1F] dark:bg-[#D9822B]" />
+                    <span className="font-mono-tabular text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-700 dark:text-slate-300">
+                      Official Factory Distributor · 1 Year Official Warranty
+                    </span>
+                  </div>
+
+                  <h1 className="font-display text-3xl sm:text-4xl lg:text-[52px] font-bold tracking-[-0.03em] text-[#0D1117] dark:text-white leading-[1.08] text-balance">
+                    Precision CNC Automation &amp;{' '}
+                    <span className="text-[#0052A3] dark:text-[#3B8BFF]">
+                      Industrial Robotics
+                    </span>
+                  </h1>
+
+                  <p className="mt-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed">
+                    Multi-axis CNC controllers, closed-loop AC servo &amp; spindle systems, TETRANCA VFDs, turnkey CNC machine tools, and 6-axis industrial robots — engineered for Pakistani manufacturing.
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <button
+                      type="button"
+                      onClick={() => handleOpenCategorySubpage('All')}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0052A3] hover:bg-[#003F80] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm cursor-pointer"
+                    >
+                      <span>Explore Full Catalog ({mergedCatalogProducts.length})</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleTopNavNavigate('application')}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-white dark:bg-[#11161F] hover:bg-slate-50 dark:hover:bg-[#161D29] text-[#0D1117] dark:text-slate-100 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3]/60 dark:hover:border-[#3B8BFF]/60 text-xs sm:text-sm font-semibold tracking-wide transition-all cursor-pointer"
+                    >
+                      <span>Book CNC Retrofit</span>
+                    </button>
+                  </div>
+                </motion.div>
+
+                {/* 6-Family Precision Hardware Showcase Grid */}
+                <div className="mt-8 sm:mt-11 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                  {HERO_CATEGORIES.map((cat, idx) => (
+                    <motion.button
                       key={cat.id}
                       type="button"
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: 0.05 * idx,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       onClick={() => handleOpenCategorySubpage(cat.id)}
                       title={`Open ${cat.title} Store Page`}
                       aria-label={`Open ${cat.title} Store Page`}
-                      className="group flex flex-col justify-between rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden text-left transition-transform active:scale-[0.98] cursor-pointer"
+                      className="group relative flex flex-col justify-between rounded-xl bg-white dark:bg-[#11161F] border border-slate-200/90 dark:border-slate-800/90 hover:border-[#0052A3]/70 dark:hover:border-[#3B8BFF]/70 cnc-card-surface overflow-hidden text-left transition-all duration-200 hover:-translate-y-1 cursor-pointer focus:outline-none"
                     >
-                      <div className="w-full aspect-4/3 bg-gradient-to-b from-[#eef2f6] to-white dark:from-slate-800 dark:to-slate-900 p-2 sm:p-3 flex items-center justify-center overflow-hidden">
+                      {/* Top hairline accent on hover */}
+                      <span className="absolute top-0 inset-x-0 h-[2px] bg-[#0052A3] dark:bg-[#3B8BFF] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+
+                      {/* Hardware Stage */}
+                      <div className="relative w-full aspect-4/3 bg-gradient-to-b from-[#F4F6F9] to-white dark:from-[#0C1017] dark:to-[#11161F] p-3 flex items-center justify-center overflow-hidden border-b border-slate-100 dark:border-slate-800/80">
+                        <span className="absolute top-2 left-2.5 font-mono-tabular text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 group-hover:text-[#C86D1F] dark:group-hover:text-[#D9822B] transition-colors">
+                          {cat.number}
+                        </span>
                         <img
                           src={cat.image}
                           alt={cat.title}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal transition-transform duration-300 group-hover:scale-105"
+                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-106"
                         />
                       </div>
-                      <div className="w-full px-3 py-2.5 bg-slate-950 text-white flex items-center justify-between gap-1.5 border-t border-slate-800">
+
+                      {/* Technical Label Bar */}
+                      <div className="w-full px-3 py-2.5 bg-white dark:bg-[#11161F] flex items-center justify-between gap-1.5">
                         <div className="min-w-0">
-                          <div className="text-[10px] font-mono-tabular text-emerald-400 font-bold truncate">
-                            {cat.number}. {cat.title.toUpperCase()}
+                          <div className="font-display text-xs sm:text-[13px] font-bold text-[#0D1117] dark:text-white group-hover:text-[#0052A3] dark:group-hover:text-[#3B8BFF] transition-colors truncate">
+                            {cat.title}
                           </div>
-                          <div className="text-[11px] sm:text-xs font-bold text-white truncate">
+                          <div className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                             {cat.shortSubtitle}
                           </div>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#C86D1F] dark:group-hover:text-[#D9822B] group-hover:translate-x-0.5 transition-all shrink-0" />
                       </div>
-                    </button>
+                    </motion.button>
                   ))}
                 </div>
               </div>
 
-              {/* DESKTOP FULL-WINDOW LANDSCAPE COMPOSITE (lg and up) */}
-              <div className="hidden lg:flex lg:flex-col lg:justify-between lg:min-h-[calc(100vh-5rem)] relative w-full">
-                {/* Unified Full-Window Landscape Picture Blending All 4 Clickable Product Photos */}
-                <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-[#e5ebf1] via-[#f5f7fa] to-[#e2e8f0]">
-                  <div className="w-full h-full grid grid-cols-4 items-center pt-40 pb-24 px-6">
-                    {HERO_CATEGORIES.map((cat) => (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => handleOpenCategorySubpage(cat.id)}
-                        title={`Click to open ${cat.title} Store Page`}
-                        aria-label={`Open ${cat.title} Store Page`}
-                        className="group relative h-full w-full flex flex-col items-center justify-center overflow-hidden cursor-pointer focus:outline-none"
-                      >
-                        <img
-                          src={cat.image}
-                          alt={cat.title}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain scale-105 mix-blend-multiply transition-transform duration-300 group-hover:scale-112"
-                        />
-                        <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-4 px-3 py-1.5 rounded bg-[#1E2985]/95 text-white text-xs font-bold shadow-md">
-                          Shop {cat.title} →
-                        </span>
-                      </button>
-                    ))}
+              {/* Bottom Engineering Spec Rail */}
+              <div className="relative z-10 border-t border-slate-200/80 dark:border-slate-800/90 bg-[#0D121B] text-slate-300">
+                <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3 grid grid-cols-2 lg:grid-cols-4 gap-3 text-[11px] font-mono-tabular">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-xs bg-[#3B8BFF] shrink-0" />
+                    <span className="truncate"><strong className="text-white">2–5 AXIS</strong> CNC CONTROLLERS</span>
                   </div>
-
-                  {/* Subtle top and bottom architectural light gradients */}
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-slate-950/75 via-slate-950/35 to-transparent" />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-transparent" />
-                </div>
-
-                {/* Top Brief Writings Overlay */}
-                <div className="relative z-10 max-w-[1360px] w-full mx-auto px-8 pt-10 text-center pointer-events-none">
-                  <p className="text-sm font-semibold tracking-wider text-emerald-300 uppercase">
-                    SZGH Pakistan · KH Enterprises (Pvt) Ltd
-                  </p>
-                  <h1 className="mt-1.5 text-4xl lg:text-5xl font-extrabold tracking-tight text-white drop-shadow-sm text-balance">
-                    Total Solution for CNC Systems &amp; Industrial Robots
-                  </h1>
-                  <p className="mt-2 text-base text-slate-100 font-medium max-w-2xl mx-auto drop-shadow-xs">
-                    Click any of the 4 product families below to open its dedicated store page
-                  </p>
-                </div>
-
-                {/* Bottom Clickable Category Strip Aligned Over the 4 Hardware Zones */}
-                <div className="relative z-10 w-full border-t border-white/15 bg-slate-950/75 backdrop-blur-xs">
-                  <div className="max-w-[1360px] mx-auto px-8 py-3.5 grid grid-cols-4 gap-4 text-left">
-                    {HERO_CATEGORIES.map((cat) => (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => handleOpenCategorySubpage(cat.id)}
-                        className="group flex items-center justify-between pr-3 border-r border-white/10 last:border-none text-left cursor-pointer"
-                      >
-                        <div>
-                          <div className="text-[11px] font-mono-tabular text-emerald-400 font-semibold">
-                            {cat.number}. {cat.title.toUpperCase()}
-                          </div>
-                          <div className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
-                            {cat.shortSubtitle}
-                          </div>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors shrink-0" />
-                      </button>
-                    ))}
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-xs bg-[#D9822B] shrink-0" />
+                    <span className="truncate"><strong className="text-white">CLOSED-LOOP</strong> SERVO &amp; SPINDLE</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-xs bg-[#3B8BFF] shrink-0" />
+                    <span className="truncate"><strong className="text-white">1 YEAR</strong> OFFICIAL WARRANTY</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-xs bg-emerald-400 shrink-0" />
+                    <span className="truncate"><strong className="text-white">NATIONWIDE</strong> RETROFIT SUPPORT</span>
                   </div>
                 </div>
               </div>
@@ -2344,47 +2369,47 @@ export default function App() {
                 ================================================================ */}
             <section
               id="products"
-              className="py-10 sm:py-16 lg:py-20 border-b border-slate-200 dark:border-slate-800"
+              className="py-12 sm:py-16 lg:py-20 border-b border-slate-200/90 dark:border-slate-800/90"
             >
               <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-9">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D5C2B] dark:text-emerald-400 mb-1">
-                      <TrendingUp className="w-4 h-4 shrink-0" />
+                    <div className="inline-flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0052A3] dark:text-[#3B8BFF] mb-1.5">
+                      <TrendingUp className="w-3.5 h-3.5 text-[#C86D1F] dark:text-[#D9822B] shrink-0" />
                       <span>
-                        Automatic Performance Ranking · Most Viewed &amp; Most Sold Hardware
+                        Performance Index · Most Viewed &amp; Most Sold Systems
                       </span>
                     </div>
-                    <h2 className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0D1117] dark:text-white tracking-[-0.025em]">
                       Top 3 Performing Industrial Products
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
-                      Automatically showcasing our top 3 best-performing, most viewed, and highest-selling systems. Multi-axis models are consolidated into single cards with Axes Selection Tabs.
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 max-w-2xl leading-relaxed">
+                      Automatically showcasing our highest-demand hardware. Multi-axis controllers, VFDs, spindle sets, and machines are consolidated into single cards with direct variant selectors.
                     </p>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => handleOpenCategorySubpage('All')}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[5px] bg-[#0068AD] hover:bg-[#00558F] text-white text-xs sm:text-sm font-normal transition-colors cursor-pointer shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0052A3] hover:bg-[#003F80] text-white text-xs sm:text-sm font-semibold tracking-wide transition-colors cursor-pointer shrink-0 shadow-2xs"
                   >
                     <span>
-                      Browse Full Catalog ({mergedCatalogProducts.length} Models · 6 Per Page)
+                      Browse Full Catalog ({mergedCatalogProducts.length} Series)
                     </span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 </div>
 
                 {/* Official SZGH Product Categories & Subcategories Directory */}
-                <div className="mb-10 p-5 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
+                <div className="mb-10 p-5 sm:p-6 rounded-xl bg-white dark:bg-[#11161F] border border-slate-200/90 dark:border-slate-800/90 cnc-card-surface">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200/90 dark:border-slate-800/90">
                     <div>
-                      <div className="text-xs font-extrabold uppercase tracking-wider text-[#0D5C2B] dark:text-emerald-400">
-                        Browse by Main Category &amp; Subcategory
+                      <div className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-[#0052A3] dark:text-[#3B8BFF]">
+                        Product Architecture &amp; Subcategories
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                        Click any main product family or specific subcategory below to open its dedicated catalog view
+                        Select any product family or technical subcategory below to open its dedicated catalog view
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -2392,19 +2417,19 @@ export default function App() {
                         const count = mergedCatalogProducts.filter(
                           (p) => p.category === cat.id
                         ).length;
-                        const isOrange = idx % 2 === 1;
+                        const isCopper = idx % 2 === 1;
                         return (
                           <button
                             key={cat.id}
                             type="button"
                             onClick={() => handleOpenCategorySubpage(cat.id, null)}
-                            className={`px-3.5 py-2 rounded-[5px] text-xs font-normal text-white transition-colors cursor-pointer ${
-                              isOrange
-                                ? 'bg-[#E77817] hover:bg-[#d1680f]'
-                                : 'bg-[#0068AD] hover:bg-[#00558F]'
+                            className={`px-3 py-1.5 rounded-md text-xs font-semibold tracking-wide text-white transition-colors cursor-pointer ${
+                              isCopper
+                                ? 'bg-[#C86D1F] hover:bg-[#A95915]'
+                                : 'bg-[#0052A3] hover:bg-[#003F80]'
                             }`}
                           >
-                            {cat.title} ({count}) →
+                            {cat.title} <span className="font-mono-tabular opacity-90">({count})</span> →
                           </button>
                         );
                       })}
@@ -2424,7 +2449,7 @@ export default function App() {
                       return (
                         <div
                           key={group.id}
-                          className="p-4 rounded-lg bg-slate-50/90 dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between"
+                          className="p-4 rounded-lg bg-[#F4F5F7]/90 dark:bg-[#0B0F16] border border-slate-200/80 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 transition-colors flex flex-col justify-between"
                         >
                           <div>
                             <button
@@ -2432,20 +2457,20 @@ export default function App() {
                               onClick={() =>
                                 handleOpenCategorySubpage(group.category, null)
                               }
-                              className="w-full flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-200 dark:border-slate-800 text-left group cursor-pointer"
+                              className="w-full flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-200/90 dark:border-slate-800 text-left group cursor-pointer"
                             >
                               <div className="flex items-center gap-2">
-                                <CornerDownRight className="w-4 h-4 text-amber-500 shrink-0 stroke-[2.5]" />
-                                <span className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-[#1E2985] dark:group-hover:text-emerald-400 transition-colors">
+                                <CornerDownRight className="w-4 h-4 text-[#C86D1F] dark:text-[#D9822B] shrink-0 stroke-[2.5]" />
+                                <span className="font-display text-sm font-bold text-[#0D1117] dark:text-white group-hover:text-[#0052A3] dark:group-hover:text-[#3B8BFF] transition-colors">
                                   {group.groupTitle}
                                 </span>
                               </div>
-                              <span className="text-[11px] font-mono-tabular font-bold px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">
+                              <span className="text-[11px] font-mono-tabular font-bold px-2 py-0.5 rounded bg-white dark:bg-[#11161F] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">
                                 {groupProducts.length}
                               </span>
                             </button>
 
-                            <ul className="space-y-1.5 pl-1">
+                            <ul className="space-y-1 pl-1">
                               {group.subcategories.map((subcat) => {
                                 const subCount = mergedCatalogProducts.filter(
                                   (p) =>
@@ -2462,7 +2487,7 @@ export default function App() {
                                           subcat
                                         )
                                       }
-                                      className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-left text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-[#1E2985] hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white transition-colors group cursor-pointer"
+                                      className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-left text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-[#0052A3] hover:text-white dark:hover:bg-[#2B7FFF] dark:hover:text-white transition-colors group cursor-pointer"
                                     >
                                       <div className="flex items-start gap-1.5 min-w-0">
                                         <ChevronRight className="w-3.5 h-3.5 mt-0.5 text-slate-400 group-hover:text-white shrink-0" />
@@ -2470,7 +2495,7 @@ export default function App() {
                                           {subcat}
                                         </span>
                                       </div>
-                                      <span className="text-[10px] font-mono-tabular px-1.5 py-0.2 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 group-hover:bg-white/20 group-hover:text-white shrink-0">
+                                      <span className="text-[10px] font-mono-tabular px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 group-hover:bg-white/20 group-hover:text-white shrink-0">
                                         {subCount}
                                       </span>
                                     </button>
@@ -3015,59 +3040,61 @@ export default function App() {
       {/* ================================================================
           CORPORATE FOOTER WITH INTEGRATED COMPANY LOGO, CONTACT & QR CODES
           ================================================================ */}
-      <footer id="footer-contact" className="bg-slate-950 text-slate-400 border-t border-slate-800">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+      <footer id="footer-contact" className="relative bg-[#080B10] text-slate-400 border-t border-slate-800/90 overflow-hidden">
+        <div className="h-[2px] w-full cnc-precision-bar" />
+        <div className="pointer-events-none absolute inset-0 cnc-blueprint-grid-dark opacity-45" />
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800/90">
             {/* Column 1: Logo & Contact Information */}
             <div className="lg:col-span-4 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="h-16 w-auto px-2.5 py-1 rounded bg-white flex items-center justify-center overflow-hidden">
+                <div className="h-15 w-auto px-2.5 py-1 rounded-md bg-white border border-slate-700/60 flex items-center justify-center overflow-hidden shadow-xs">
                   <img
                     src="/assets/aistudio/szgh-pakistan-logo_baed6be7.png"
                     alt="SZGH Pakistan - KH Enterprises Pvt Ltd Logo"
-                    className="h-14 w-auto object-contain"
+                    className="h-13 w-auto object-contain"
                     referrerPolicy="no-referrer"
                   />
                 </div>
                 <div>
-                  <div className="text-base font-extrabold text-white tracking-tight">
-                    SZGH PAKISTAN
+                  <div className="font-display text-base font-bold text-white tracking-[-0.02em]">
+                    SZGH <span className="text-[#3B8BFF]">PAKISTAN</span>
                   </div>
-                  <div className="text-xs text-emerald-400 font-semibold">
+                  <div className="font-mono-tabular text-[10px] text-[#D9822B] font-semibold uppercase tracking-[0.14em] mt-0.5">
                     BY KH ENTERPRISES (PVT) LTD
                   </div>
                 </div>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Official Pakistan distributor and turnkey integration partner for SZGH CNC Controllers, AC Servo Motors &amp; Drives, CNC Machine Tools, and 6-Axis Industrial Robots. All products backed by a 1 Year Official Warranty.
+                Official Pakistan distributor and turnkey integration partner for SZGH CNC Controllers, AC Servo &amp; Spindle Systems, TETRANCA VFDs, CNC Machine Tools, and 6-Axis Industrial Robots. Backed by a 1 Year Official Warranty.
               </p>
 
               {/* Footer Direct Contact Block */}
               <div className="pt-2 space-y-2 text-xs text-slate-300">
                 <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#E77817] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#D9822B] shrink-0" />
                   <span className="text-slate-400">Email:</span>
                   <a
                     href="mailto:info@szghpakistan.com"
-                    className="font-semibold text-white hover:text-sky-400 transition-colors"
+                    className="font-mono-tabular font-semibold text-white hover:text-[#3B8BFF] transition-colors"
                   >
                     info@szghpakistan.com
                   </a>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Phone className="w-4 h-4 text-[#0068AD] shrink-0 mt-0.5" />
+                  <Phone className="w-4 h-4 text-[#3B8BFF] shrink-0 mt-0.5" />
                   <div>
                     <span className="text-slate-400">Tel: </span>
                     <a
                       href="tel:+923214800265"
-                      className="font-semibold text-white hover:text-sky-400 transition-colors"
+                      className="font-mono-tabular font-semibold text-white hover:text-[#3B8BFF] transition-colors"
                     >
                       +92 321 4800265
                     </a>
                     <span className="text-slate-600 mx-1.5">,</span>
                     <a
                       href="tel:+923212741106"
-                      className="font-semibold text-white hover:text-sky-400 transition-colors"
+                      className="font-mono-tabular font-semibold text-white hover:text-[#3B8BFF] transition-colors"
                     >
                       +92 321 2741106
                     </a>
@@ -3076,14 +3103,14 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span className="text-slate-400">Business Hours:</span>
-                  <span className="font-semibold text-white">
-                    Mon–Sat: 9:00 AM – 8:00 PM
+                  <span className="font-mono-tabular font-semibold text-white">
+                    Mon–Sat · 09:00 – 20:00
                   </span>
                 </div>
               </div>
               {/* Official Social Media Clickable Icons in Lower Left Corner */}
               <div className="pt-3">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                <div className="font-mono-tabular text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 mb-2.5">
                   Follow &amp; Connect With Us
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -3092,7 +3119,7 @@ export default function App() {
                     href="https://wa.me/qr/MFFMZ3VILZJKL1"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-[5px] bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/30 hover:border-[#25D366] flex items-center justify-center transition-all duration-150 cursor-pointer group shadow-sm"
+                    className="w-9 h-9 rounded-md bg-[#25D366]/12 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/30 hover:border-[#25D366] flex items-center justify-center transition-all duration-150 cursor-pointer group shadow-sm"
                     title="Connect on WhatsApp (https://wa.me/qr/MFFMZ3VILZJKL1)"
                     aria-label="SZGH Pakistan WhatsApp"
                   >
@@ -3116,7 +3143,7 @@ export default function App() {
                         image: '/assets/qr-wechat.png',
                       })
                     }
-                    className="w-9 h-9 rounded-[5px] bg-[#07C160]/15 hover:bg-[#07C160] text-[#07C160] hover:text-white border border-[#07C160]/30 hover:border-[#07C160] flex items-center justify-center transition-all duration-150 cursor-pointer group shadow-sm"
+                    className="w-9 h-9 rounded-md bg-[#07C160]/12 hover:bg-[#07C160] text-[#07C160] hover:text-white border border-[#07C160]/30 hover:border-[#07C160] flex items-center justify-center transition-all duration-150 cursor-pointer group shadow-sm"
                     title="WeChat: +923214800265 (Click to scan QR code)"
                     aria-label="SZGH Pakistan WeChat"
                   >
@@ -3133,7 +3160,7 @@ export default function App() {
                     href="https://www.instagram.com/szghpakistan?exln=MWtkbGpyaWdqOHoweQ=="
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-[5px] bg-[#E4405F]/15 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] text-[#E4405F] hover:text-white border border-[#E4405F]/30 hover:border-transparent flex items-center justify-center transition-all duration-150 cursor-pointer group shadow-sm"
+                    className="w-9 h-9 rounded-md bg-[#E4405F]/12 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] text-[#E4405F] hover:text-white border border-[#E4405F]/30 hover:border-transparent flex items-center justify-center transition-all duration-150 cursor-pointer group shadow-sm"
                     title="Follow on Instagram (@szghpakistan)"
                     aria-label="SZGH Pakistan Instagram"
                   >
@@ -3150,7 +3177,7 @@ export default function App() {
                     href="https://www.facebook.com/share/p/1CQH67EBnE/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-[5px] bg-[#1877F2]/15 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-[#1877F2]/30 hover:border-[#1877F2] flex items-center justify-center transition-all duration-150 cursor-pointer group shadow-sm"
+                    className="w-9 h-9 rounded-md bg-[#1877F2]/12 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-[#1877F2]/30 hover:border-[#1877F2] flex items-center justify-center transition-all duration-150 cursor-pointer group shadow-sm"
                     title="Visit Facebook Page (https://www.facebook.com/share/p/1CQH67EBnE/)"
                     aria-label="SZGH Pakistan Facebook"
                   >
@@ -3166,9 +3193,9 @@ export default function App() {
             </div>
 
             {/* Column 2: Storefront & Sections */}
-            <div className="lg:col-span-2 space-y-2.5 text-xs">
-              <div className="font-bold text-white uppercase tracking-wider">
-                Storefront &amp; Sections
+            <div className="lg:col-span-2 space-y-3 text-xs">
+              <div className="font-mono-tabular text-[11px] font-bold text-white uppercase tracking-[0.14em]">
+                Navigation
               </div>
               <ul className="space-y-2">
                 {(
@@ -3198,9 +3225,9 @@ export default function App() {
             </div>
 
             {/* Column 3: Direct Store Sub-Pages */}
-            <div className="lg:col-span-3 space-y-2.5 text-xs">
-              <div className="font-bold text-white uppercase tracking-wider">
-                Direct Store Sub-Pages
+            <div className="lg:col-span-3 space-y-3 text-xs">
+              <div className="font-mono-tabular text-[11px] font-bold text-white uppercase tracking-[0.14em]">
+                Product Families
               </div>
               <ul className="space-y-2">
                 {HERO_CATEGORIES.map((cat) => (
@@ -3208,9 +3235,10 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleOpenCategorySubpage(cat.id)}
-                      className="hover:text-white transition-colors cursor-pointer text-left"
+                      className="hover:text-white transition-colors cursor-pointer text-left flex items-baseline gap-1.5"
                     >
-                      {cat.number}. {cat.title} — {cat.shortSubtitle}
+                      <span className="font-mono-tabular text-[10px] text-[#D9822B]">{cat.number}</span>
+                      <span>{cat.title}</span>
                     </button>
                   </li>
                 ))}
@@ -3219,8 +3247,8 @@ export default function App() {
 
             {/* Column 4: Official Social & Messaging QR Codes in Footer */}
             <div className="lg:col-span-3 space-y-3 text-xs">
-              <div className="font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                <QrCode className="w-4 h-4 text-[#E77817]" />
+              <div className="font-mono-tabular text-[11px] font-bold text-white uppercase tracking-[0.14em] flex items-center gap-1.5">
+                <QrCode className="w-4 h-4 text-[#D9822B]" />
                 Scan Official QR Codes
               </div>
               <div className="grid grid-cols-2 gap-2.5">
@@ -3261,7 +3289,7 @@ export default function App() {
                     key={qr.id}
                     type="button"
                     onClick={() => setActiveQrLightbox(qr)}
-                    className="group rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-[#0068AD] p-2 flex flex-col items-center text-center transition-colors cursor-pointer"
+                    className="group rounded-lg bg-[#11161F] hover:bg-[#171E2B] border border-slate-800 hover:border-[#3B8BFF]/70 p-2 flex flex-col items-center text-center transition-colors cursor-pointer"
                     title={`Click to enlarge ${qr.title} QR Code`}
                   >
                     <img
@@ -3270,7 +3298,7 @@ export default function App() {
                       className="w-24 h-auto rounded bg-white p-0.5 object-contain"
                       loading="lazy"
                     />
-                    <span className="text-[11px] font-bold text-white mt-1.5 group-hover:text-sky-400">
+                    <span className="font-mono-tabular text-[10px] font-bold text-slate-200 mt-1.5 group-hover:text-[#3B8BFF]">
                       {qr.title}
                     </span>
                   </button>
@@ -3286,7 +3314,9 @@ export default function App() {
             >
               © {new Date().getFullYear()} SZGH Pakistan — KH Enterprises (Pvt) Ltd. All rights reserved.
             </div>
-            <div>Lahore · Sialkot · Gujranwala · Karachi · Faisalabad</div>
+            <div className="font-mono-tabular text-[11px] tracking-wider text-slate-500">
+              LAHORE · SIALKOT · GUJRANWALA · KARACHI · FAISALABAD
+            </div>
           </div>
         </div>
       </footer>

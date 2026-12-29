@@ -388,10 +388,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <article
       onClick={() => onSelectProduct(effectiveProduct)}
-      className="group flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1E2985] dark:hover:border-emerald-500 cursor-pointer"
+      className="group relative flex flex-col bg-white dark:bg-[#11161F] border border-slate-200/90 dark:border-slate-800/90 hover:border-[#0052A3]/70 dark:hover:border-[#3B8BFF]/70 rounded-xl overflow-hidden cnc-card-surface transition-all duration-200 hover:-translate-y-1 cursor-pointer"
     >
+      {/* Top 2px Precision Cobalt Reveal Hairline */}
+      <span className="pointer-events-none absolute top-0 inset-x-0 z-10 h-[2px] bg-[#0052A3] dark:bg-[#3B8BFF] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+
       {/* Main Display Image Area */}
-      <div className="relative aspect-4/3 w-full bg-slate-100 dark:bg-slate-950 overflow-hidden border-b border-slate-200 dark:border-slate-800 flex items-center justify-center">
+      <div className="relative aspect-4/3 w-full bg-gradient-to-b from-[#F4F6F9] to-white dark:from-[#0C1017] dark:to-[#11161F] overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-center">
         {displayImages[selectedImageIndex] ||
         displayImages[defaultIdx] ||
         displayImages.find((u) => Boolean(u?.trim())) ? (
@@ -405,7 +408,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               displayImageLabels[selectedImageIndex] || 'Product View'
             }`}
             referrerPolicy="no-referrer"
-            className="w-full h-full object-contain p-2 transition-transform duration-200 group-hover:scale-[1.03]"
+            className="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.04]"
           />
         ) : (
           <div className="text-xs font-mono-tabular text-slate-400 dark:text-slate-600 select-none">
@@ -415,16 +418,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Optional Top Performance / Rank Badge */}
         {rankBadge && (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500 text-white text-[11px] font-extrabold shadow-sm">
-            <Flame className="w-3.5 h-3.5 fill-current" />
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#C86D1F] text-white text-[10px] font-mono-tabular font-bold tracking-wide shadow-sm">
+            <Flame className="w-3 h-3 fill-current" />
             <span>{rankBadge}</span>
           </span>
         )}
 
         {/* Click for Details Prompt */}
-        <span className="absolute bottom-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded bg-slate-950/85 text-white text-[11px] font-semibold border border-slate-700 backdrop-blur-xs">
-          <span>Details &amp; Features</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />
+        <span className="absolute bottom-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0D121B]/85 text-white text-[11px] font-semibold border border-white/15 backdrop-blur-xs group-hover:bg-[#0052A3] group-hover:border-[#0052A3] transition-colors">
+          <span>Specs &amp; Details</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#D9822B] group-hover:text-white transition-colors" />
         </span>
       </div>
 
@@ -434,7 +437,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         onClick={(e) => e.stopPropagation()}
         className={`grid ${
           displayImages.length === 6 ? 'grid-cols-6' : 'grid-cols-4'
-        } gap-1.5 p-2 bg-slate-50 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800`}
+        } gap-1.5 p-2 bg-[#F4F5F7] dark:bg-[#0B0F16] border-b border-slate-200/80 dark:border-slate-800/80`}
       >
         {displayImages.map((imgUrl, idx) => {
           const hasImage = Boolean(imgUrl && imgUrl.trim().length > 0);
@@ -456,12 +459,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   : slotLabel
               }
               aria-label={`View ${slotLabel}`}
-              className={`relative aspect-4/3 rounded overflow-hidden border transition-all bg-white dark:bg-slate-900 ${
+              className={`relative aspect-4/3 rounded overflow-hidden border transition-all bg-white dark:bg-[#11161F] ${
                 !hasImage
                   ? 'border-dashed border-slate-200 dark:border-slate-800 opacity-40 cursor-default'
                   : isSelected
-                  ? 'border-[#1E2985] dark:border-emerald-400 ring-1 ring-[#1E2985] dark:ring-emerald-400 opacity-100 cursor-pointer'
-                  : 'border-slate-300 dark:border-slate-800 opacity-65 hover:opacity-100 cursor-pointer'
+                  ? 'border-[#0052A3] dark:border-[#3B8BFF] ring-1 ring-[#0052A3] dark:ring-[#3B8BFF] opacity-100 cursor-pointer'
+                  : 'border-slate-300 dark:border-slate-800 opacity-70 hover:opacity-100 cursor-pointer'
               }`}
             >
               {hasImage && (
@@ -473,14 +476,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 />
               )}
               {hasImage && isPanelTag && (
-                <span className="absolute bottom-0 inset-x-0 bg-[#1E2985]/90 text-white text-[8px] font-extrabold leading-tight py-0.5 text-center truncate">
+                <span className="absolute bottom-0 inset-x-0 bg-[#0052A3]/90 text-white text-[8px] font-mono-tabular font-bold leading-tight py-0.5 text-center truncate">
                   {slotLabel}
                 </span>
               )}
               {isDefault && (
                 <span
                   title="Default Display Image"
-                  className="absolute top-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-xs"
+                  className="absolute top-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-[#C86D1F] text-white flex items-center justify-center shadow-xs"
                 >
                   <Star className="w-2.5 h-2.5 fill-current" />
                 </span>
@@ -495,22 +498,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="flex flex-col flex-1 p-5 justify-between gap-4">
         <div className="space-y-2.5">
           {/* Category & Stock Line */}
-          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-medium text-slate-700 dark:text-slate-300 truncate">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="font-medium text-slate-600 dark:text-slate-300 truncate">
               {effectiveProduct.category}
               {effectiveProduct.subcategory?.trim() ? ` · ${effectiveProduct.subcategory}` : ''}
             </span>
-            <span className="font-mono-tabular text-emerald-700 dark:text-emerald-400 font-semibold shrink-0">
+            <span
+              className={`font-mono-tabular font-semibold shrink-0 px-2 py-0.5 rounded text-[10px] ${
+                displayStockStatus.toLowerCase().includes('pre-order')
+                  ? 'bg-[#C86D1F]/12 text-[#A95915] dark:bg-[#D9822B]/15 dark:text-[#E59B49]'
+                  : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+              }`}
+            >
               {displayStockStatus} ({displayStockCount})
             </span>
           </div>
 
           {/* Series Club Header & Model Number */}
           <div className="flex items-center justify-between gap-2">
-            <div className="font-mono-tabular text-xs font-bold text-[#1E2985] dark:text-sky-400 tracking-wide truncate">
+            <div className="font-mono-tabular text-[11px] font-bold text-[#0052A3] dark:text-[#3B8BFF] tracking-wide truncate">
               {product.seriesClubName ? (
                 <span>
-                  {product.seriesClubName} · <span className="text-[#0068AD] dark:text-emerald-400">{displayModelHeader}</span>
+                  {product.seriesClubName} · <span className="text-[#0D1117] dark:text-slate-200">{displayModelHeader}</span>
                 </span>
               ) : (
                 <span>MODEL: {displayModelHeader}</span>
@@ -518,13 +527,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               {activeAxis && (
-                <span className="font-mono-tabular text-[11px] font-semibold text-[#1E2985] dark:text-emerald-400">
+                <span className="font-mono-tabular text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#0052A3]/10 dark:bg-[#3B8BFF]/15 text-[#0052A3] dark:text-[#3B8BFF]">
                   {activeAxis.axisLabel}
                 </span>
               )}
               {hasPanelOptions && activePanelOption && (
-                <span className="font-mono-tabular text-[11px] font-semibold text-[#0068AD] dark:text-sky-400">
-                  · {activePanelOption.label}
+                <span className="font-mono-tabular text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#C86D1F]/12 dark:bg-[#D9822B]/15 text-[#A95915] dark:text-[#E59B49]">
+                  {activePanelOption.label}
                 </span>
               )}
             </div>
@@ -532,22 +541,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Product Title */}
           {displayTitle && (
-            <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#1E2985] dark:group-hover:text-emerald-400 transition-colors">
+            <h3 className="font-display text-base font-bold text-[#0D1117] dark:text-white leading-snug tracking-[-0.015em] group-hover:text-[#0052A3] dark:group-hover:text-[#3B8BFF] transition-colors">
               {displayTitle}
             </h3>
           )}
 
           {/* Brief Description */}
           {displayDescription && (
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+            <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
               {displayDescription}
             </p>
           )}
 
           {/* 1 Year Official Warranty Note */}
-          <div className="flex items-center gap-1.5 pt-1 text-xs font-semibold text-[#0D5C2B] dark:text-emerald-400">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>Warranty: 1 Year Official SZGH Pakistan Warranty</span>
+          <div className="flex items-center gap-1.5 pt-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+            <span>1 Year Official SZGH Pakistan Warranty</span>
           </div>
 
           {/* SERIES MODEL SELECTION — Voltage / Mounting Filters + Buttons or Dropdown */}
@@ -571,14 +580,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             return (
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="mt-2.5 p-2.5 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5"
+                className="mt-2.5 p-3 rounded-lg bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-2.5"
               >
                 {/* Voltage Selector Buttons (when series has multiple voltages, e.g. 220V / 380V) */}
                 {voltageOptions.length > 1 && (
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs font-medium text-slate-800 dark:text-slate-200">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                       <span>Voltage:</span>
-                      <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                      <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold">
                         {activeVoltage}
                       </span>
                     </div>
@@ -596,10 +605,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                                 ) || seriesVariants.find((v) => v.voltageOption === volt);
                               if (match) setSelectedSeriesVariantId(match.id);
                             }}
-                            className={`py-1.5 px-2.5 rounded-[5px] text-[11px] font-mono-tabular font-semibold transition-colors cursor-pointer select-none ${
+                            className={`py-1.5 px-2.5 rounded-md text-[11px] font-mono-tabular font-semibold transition-colors cursor-pointer select-none ${
                               isActiveV
-                                ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                                ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                                : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                             }`}
                           >
                             {volt}
@@ -613,9 +622,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 {/* Mounting Selector Buttons (for Spindle Motor sets: B5 / B3 / B35) */}
                 {mountingOptions.length > 1 && (
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs font-medium text-slate-800 dark:text-slate-200">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                       <span>Mounting:</span>
-                      <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                      <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold">
                         {activeMounting}
                       </span>
                     </div>
@@ -630,10 +639,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                               const match = voltageFiltered.find((v) => v.mountingOption === mnt);
                               if (match) setSelectedSeriesVariantId(match.id);
                             }}
-                            className={`py-1.5 px-1.5 rounded-[5px] text-[11px] font-mono-tabular font-semibold whitespace-nowrap transition-colors cursor-pointer select-none ${
+                            className={`py-1.5 px-1.5 rounded-md text-[11px] font-mono-tabular font-semibold whitespace-nowrap transition-colors cursor-pointer select-none ${
                               isActiveM
-                                ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                                ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                                : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                             }`}
                           >
                             {mnt}
@@ -646,13 +655,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
                 {/* Model Selector: Dropdown when > 6 models, Buttons when <= 6 */}
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-800 dark:text-slate-200">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                     <span className="flex items-center gap-1.5 shrink-0">
-                      <Cpu className="w-3.5 h-3.5 text-[#0068AD] dark:text-sky-400" />
+                      <Cpu className="w-3.5 h-3.5 text-[#0052A3] dark:text-[#3B8BFF]" />
                       <span>Select Model ({visibleVariants.length}):</span>
                     </span>
                     {activeSeriesVariant && (
-                      <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold truncate">
+                      <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold truncate">
                         {activeSeriesVariant.modelButtonLabel}
                       </span>
                     )}
@@ -662,11 +671,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                       aria-label="Select model in series"
                       value={activeSeriesVariant?.id || visibleVariants[0]?.id || ''}
                       onChange={(e) => setSelectedSeriesVariantId(e.target.value)}
-                      className="w-full py-2 px-2.5 rounded-[5px] text-xs font-mono-tabular font-semibold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-[#0068AD] dark:focus:border-sky-400 cursor-pointer"
+                      className="w-full py-2 px-2.5 rounded-md text-xs font-mono-tabular font-semibold bg-white dark:bg-[#11161F] text-slate-800 dark:text-slate-100 border border-slate-300/90 dark:border-slate-700 focus:outline-none focus:border-[#0052A3] dark:focus:border-[#3B8BFF] cursor-pointer"
                     >
                       {visibleVariants.map((sv) => (
                         <option key={sv.id} value={sv.id}>
-                          {sv.modelButtonLabel} — PKR {sv.price.toLocaleString()}
+                          {sv.modelButtonLabel} — {sv.price > 0 ? `PKR ${sv.price.toLocaleString()}` : 'Call for Price'}
                         </option>
                       ))}
                     </select>
@@ -685,10 +694,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                             role="tab"
                             aria-selected={isActiveModel}
                             onClick={() => setSelectedSeriesVariantId(sv.id)}
-                            className={`py-1.5 px-2.5 rounded-[5px] text-[11px] font-mono-tabular font-semibold transition-colors duration-150 cursor-pointer select-none ${
+                            className={`py-1.5 px-2.5 rounded-md text-[11px] font-mono-tabular font-semibold transition-colors duration-150 cursor-pointer select-none ${
                               isActiveModel
-                                ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                                ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                                : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                             }`}
                           >
                             {sv.modelButtonLabel}
@@ -702,19 +711,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             );
           })()}
 
-          {/* AXES SELECTION TABS — Clean Flat Screenshot Button Style */}
+          {/* AXES SELECTION TABS — CNC HMI Softkey Style */}
           {axisVariants.length > 0 && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mt-2.5 p-2.5 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2"
+              className="mt-2.5 p-3 rounded-lg bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-2"
             >
-              <div className="flex items-center justify-between text-xs font-medium text-slate-800 dark:text-slate-200">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                 <span className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#0068AD] dark:text-sky-400" />
+                  <Layers className="w-3.5 h-3.5 text-[#0052A3] dark:text-[#3B8BFF]" />
                   <span>Select Axes:</span>
                 </span>
                 {activeAxis && (
-                  <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                  <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold">
                     {activeAxis.axisLabel}
                   </span>
                 )}
@@ -722,7 +731,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <div
                 role="tablist"
                 aria-label="Select number of axes"
-                className="flex flex-wrap gap-2 pt-0.5"
+                className="flex flex-wrap gap-1.5 pt-0.5"
               >
                 {axisVariants.map((variant) => {
                   const isActiveAxis =
@@ -734,10 +743,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                       role="tab"
                       aria-selected={isActiveAxis}
                       onClick={() => setSelectedAxisId(variant.id)}
-                      className={`flex-1 min-w-[72px] py-2 px-3 rounded-[5px] text-xs font-medium transition-colors duration-150 cursor-pointer select-none ${
+                      className={`flex-1 min-w-[74px] py-2 px-2.5 rounded-md text-xs font-mono-tabular font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${
                         isActiveAxis
-                          ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                          ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                          : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                       }`}
                     >
                       {variant.axisLabel}
@@ -748,28 +757,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </div>
           )}
 
-          {/* PANEL SELECTION TABS (A Panel, B Panel, C Panel, E Panel) — Styled Identically to Axis Selection Buttons */}
+          {/* PANEL SELECTION TABS (A Panel, B Panel, C Panel, E Panel) — Non-Truncating 2×2 Grid */}
           {hasPanelOptions && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className={`mt-2.5 p-2.5 rounded-[5px] border space-y-2 transition-colors ${
+              className={`mt-2.5 p-3 rounded-lg border space-y-2 transition-colors ${
                 panelSelectionError
                   ? 'bg-red-50/90 dark:bg-red-950/30 border-red-500 dark:border-red-500 ring-1 ring-red-500/40'
-                  : 'bg-slate-100/90 dark:bg-slate-950 border-slate-200 dark:border-slate-800'
+                  : 'bg-[#F4F5F7] dark:bg-[#0B0F16] border-slate-200/90 dark:border-slate-800/90'
               }`}
             >
-              <div className="flex items-center justify-between text-xs font-medium text-slate-800 dark:text-slate-200">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                 <span className="flex items-center gap-1.5">
-                  <LayoutGrid className="w-3.5 h-3.5 text-[#0068AD] dark:text-sky-400" />
+                  <LayoutGrid className="w-3.5 h-3.5 text-[#0052A3] dark:text-[#3B8BFF]" />
                   <span>Select Panel: <span className="text-red-500">*</span></span>
                 </span>
                 <span
-                  className={`font-mono-tabular font-semibold ${
+                  className={`font-mono-tabular font-bold ${
                     activePanelOption
-                      ? 'text-[#0068AD] dark:text-sky-400'
+                      ? 'text-[#0052A3] dark:text-[#3B8BFF]'
                       : panelSelectionError
                       ? 'text-red-600 dark:text-red-400'
-                      : 'text-amber-600 dark:text-amber-400'
+                      : 'text-[#C86D1F] dark:text-[#D9822B]'
                   }`}
                 >
                   {activePanelOption
@@ -795,10 +804,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                       role="tab"
                       aria-selected={isActivePanel}
                       onClick={() => handleSelectPanel(panelOpt)}
-                      className={`py-2 px-2.5 rounded-[5px] text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${
+                      className={`py-2 px-2.5 rounded-md text-xs font-mono-tabular font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${
                         isActivePanel
-                          ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                          ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                          : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                       }`}
                     >
                       {panelOpt.shortLabel}
@@ -815,19 +824,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </div>
           )}
 
-          {/* I/O Board 2-Tab Selector — Clean Flat Screenshot Button Style */}
+          {/* I/O Board 2-Tab Selector */}
           {isController && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mt-2.5 p-2.5 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2"
+              className="mt-2.5 p-3 rounded-lg bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-2"
             >
-              <div className="flex items-center justify-between text-xs font-medium text-slate-800 dark:text-slate-200">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                 <span className="flex items-center gap-1.5">
-                  <Cpu className="w-3.5 h-3.5 text-[#0068AD] dark:text-sky-400" />
+                  <Cpu className="w-3.5 h-3.5 text-[#0052A3] dark:text-[#3B8BFF]" />
                   <span>I/O Board Option:</span>
                 </span>
                 {activeIOBoard && activeIOBoard.priceDelta > 0 && (
-                  <span className="font-mono-tabular text-[#E77817] font-semibold">
+                  <span className="font-mono-tabular text-[#C86D1F] dark:text-[#D9822B] font-bold">
                     +PKR {activeIOBoard.priceDelta.toLocaleString()}
                   </span>
                 )}
@@ -835,7 +844,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <div
                 role="tablist"
                 aria-label="Select I/O Board configuration"
-                className="grid grid-cols-2 gap-2 pt-0.5"
+                className="grid grid-cols-2 gap-1.5 pt-0.5"
               >
                 {CONTROLLER_IO_BOARD_OPTIONS.map((opt) => {
                   const isActiveTab = selectedIOBoardId === opt.id;
@@ -846,10 +855,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                       role="tab"
                       aria-selected={isActiveTab}
                       onClick={() => setSelectedIOBoardId(opt.id)}
-                      className={`py-2 px-3 rounded-[5px] text-xs font-medium transition-colors duration-150 cursor-pointer select-none ${
+                      className={`py-2 px-2.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${
                         isActiveTab
-                          ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                          ? 'bg-[#0052A3] text-white border border-[#0052A3] font-semibold shadow-2xs'
+                          : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                       }`}
                     >
                       {opt.shortLabel}
@@ -864,15 +873,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {servoConfigOptions.length > 0 && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mt-2.5 p-2.5 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2"
+              className="mt-2.5 p-3 rounded-lg bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-2"
             >
-              <div className="flex items-center justify-between text-xs font-medium text-slate-800 dark:text-slate-200">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                 <span className="flex items-center gap-1.5">
-                  <Cpu className="w-3.5 h-3.5 text-[#0068AD] dark:text-sky-400" />
+                  <Cpu className="w-3.5 h-3.5 text-[#0052A3] dark:text-[#3B8BFF]" />
                   <span>Motor Configuration:</span>
                 </span>
                 {activeServoConfig && (
-                  <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                  <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold">
                     {activeServoConfig.shortLabel}
                   </span>
                 )}
@@ -892,10 +901,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                       role="tab"
                       aria-selected={isActiveTab}
                       onClick={() => setSelectedServoConfigId(opt.id)}
-                      className={`py-2 px-2 rounded-[5px] text-[11px] font-medium transition-colors duration-150 cursor-pointer select-none truncate ${
+                      className={`py-2 px-2 rounded-md text-[11px] font-medium transition-colors duration-150 cursor-pointer select-none truncate ${
                         isActiveTab
-                          ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                          ? 'bg-[#0052A3] text-white border border-[#0052A3] font-semibold shadow-2xs'
+                          : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
                       }`}
                     >
                       {opt.shortLabel}
@@ -907,13 +916,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           )}
         </div>
 
-        {/* Price & Dual Action Buttons (Screenshot Blue #0068AD & Orange #E77817 Style) */}
+        {/* Price & Dual Action Buttons (Precision Cobalt & Machined Copper) */}
         <div
           onClick={(e) => e.stopPropagation()}
-          className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3"
+          className="pt-3.5 border-t border-slate-200/90 dark:border-slate-800/90 space-y-3"
         >
           <div className="flex items-baseline justify-between gap-2">
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               {basePricePKR <= 0
                 ? 'Pricing'
                 : activeIOBoard && activeIOBoard.priceDelta > 0
@@ -924,7 +933,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 ? `Unit Price (${activePanelOption.label})`
                 : 'Unit Price'}
             </span>
-            <span className="text-lg font-bold font-mono-tabular text-slate-900 dark:text-white">
+            <span className="text-lg font-bold font-mono-tabular tracking-tight text-[#0D1117] dark:text-white">
               {basePricePKR > 0
                 ? `PKR ${effectivePricePKR.toLocaleString()}`
                 : 'Call for Price'}
@@ -935,7 +944,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <button
               type="button"
               onClick={() => onSelectProduct(effectiveProduct)}
-              className="flex items-center justify-center h-10 px-4 rounded-[5px] bg-[#0068AD] hover:bg-[#00558F] text-white text-sm font-normal tracking-normal transition-colors duration-150 cursor-pointer select-none"
+              className="flex items-center justify-center h-10 px-4 rounded-md bg-[#0052A3] hover:bg-[#003F80] text-white text-xs sm:text-[13px] font-semibold tracking-wide transition-colors duration-150 cursor-pointer select-none shadow-2xs"
             >
               Details
             </button>
@@ -943,10 +952,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <button
               type="button"
               onClick={handleAdd}
-              className={`flex items-center justify-center gap-1.5 h-10 px-4 rounded-[5px] text-white text-sm font-normal tracking-normal transition-colors duration-150 whitespace-nowrap cursor-pointer select-none ${
+              className={`flex items-center justify-center gap-1.5 h-10 px-4 rounded-md text-white text-xs sm:text-[13px] font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap cursor-pointer select-none shadow-2xs ${
                 justAdded
-                  ? 'bg-[#0D5C2B]'
-                  : 'bg-[#E77817] hover:bg-[#d1680f]'
+                  ? 'bg-emerald-700'
+                  : 'bg-[#C86D1F] hover:bg-[#A95915]'
               }`}
             >
               {justAdded ? (
