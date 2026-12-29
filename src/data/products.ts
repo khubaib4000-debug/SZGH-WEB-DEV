@@ -341,6 +341,8 @@ export interface SeriesModelVariant {
   defaultImageIndex?: number;
   stockCount: number;
   inStock: boolean;
+  voltageOption?: string;
+  mountingOption?: string;
 }
 
 export interface ProductItem {

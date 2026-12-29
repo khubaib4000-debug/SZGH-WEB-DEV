@@ -625,7 +625,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               )}
             </div>
 
-            {/* Thumbnail Gallery Selector (4 slots standard, 8 slots in 2x4 grid when A/B/C/E Panel photos are included) */}
+            {/* Thumbnail Gallery Selector — hidden for single-image items */}
+            {new Set(effectiveImages.map((u) => u?.trim()).filter(Boolean)).size > 1 && (
             <div
               className={`grid ${
                 effectiveImages.length === 6
@@ -676,6 +677,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 );
               })}
             </div>
+            )}
 
             {/* Detailed Product Features Section */}
             <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
@@ -758,45 +760,149 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </p>
               </div>
 
-              {/* Series Model Selection Tabs — Clean Flat Screenshot Button Style (Clubbed Controller Series) */}
-              {seriesVariants.length > 1 && (
-                <div className="p-4 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-900 dark:text-white">
-                    <span className="flex items-center gap-2">
-                      <Cpu className="w-4 h-4 text-[#0068AD] dark:text-sky-400" />
-                      <span>Select Model ({seriesVariants.length} in Series):</span>
-                    </span>
-                    <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
-                      {activeSeriesVariant?.modelNumber}
-                    </span>
-                  </div>
-                  <div
-                    role="tablist"
-                    aria-label="Select controller model in series"
-                    className="flex flex-wrap gap-2"
-                  >
-                    {seriesVariants.map((sv) => {
-                      const isSelected = activeSeriesVariant?.id === sv.id;
-                      return (
-                        <button
-                          key={sv.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isSelected}
-                          onClick={() => setSelectedSeriesVariantId(sv.id)}
-                          className={`py-2 px-3 rounded-[5px] text-xs font-mono-tabular font-semibold transition-colors duration-150 cursor-pointer select-none ${
-                            isSelected
-                              ? 'bg-[#0068AD] text-white border border-[#0068AD]'
-                              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
-                          }`}
+              {/* Series Model Selection — Voltage / Mounting Filters + Buttons or Dropdown */}
+              {seriesVariants.length > 1 && (() => {
+                const voltageOptions = Array.from(
+                  new Set(seriesVariants.map((v) => v.voltageOption).filter((x): x is string => Boolean(x)))
+                );
+                const activeVoltage = activeSeriesVariant?.voltageOption || voltageOptions[0] || '';
+                const voltageFiltered = voltageOptions.length > 1
+                  ? seriesVariants.filter((v) => v.voltageOption === activeVoltage)
+                  : seriesVariants;
+
+                const mountingOptions = Array.from(
+                  new Set(voltageFiltered.map((v) => v.mountingOption).filter((x): x is string => Boolean(x)))
+                );
+                const activeMounting = activeSeriesVariant?.mountingOption || mountingOptions[0] || '';
+                const visibleVariants = mountingOptions.length > 1
+                  ? voltageFiltered.filter((v) => v.mountingOption === activeMounting)
+                  : voltageFiltered;
+
+                return (
+                  <div className="p-4 rounded-[5px] bg-slate-100/90 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                    {voltageOptions.length > 1 && (
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs font-medium text-slate-900 dark:text-white">
+                          <span>Select Voltage:</span>
+                          <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                            {activeVoltage}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          {voltageOptions.map((volt) => {
+                            const isActiveV = activeVoltage === volt;
+                            return (
+                              <button
+                                key={volt}
+                                type="button"
+                                onClick={() => {
+                                  const match =
+                                    seriesVariants.find(
+                                      (v) => v.voltageOption === volt && v.mountingOption === activeMounting
+                                    ) || seriesVariants.find((v) => v.voltageOption === volt);
+                                  if (match) setSelectedSeriesVariantId(match.id);
+                                }}
+                                className={`py-2 px-3 rounded-[5px] text-xs font-mono-tabular font-semibold transition-colors cursor-pointer select-none ${
+                                  isActiveV
+                                    ? 'bg-[#0068AD] text-white border border-[#0068AD]'
+                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                                }`}
+                              >
+                                {volt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {mountingOptions.length > 1 && (
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs font-medium text-slate-900 dark:text-white">
+                          <span>Select Mounting:</span>
+                          <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold">
+                            {activeMounting}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2">
+                          {mountingOptions.map((mnt) => {
+                            const isActiveM = activeMounting === mnt;
+                            return (
+                              <button
+                                key={mnt}
+                                type="button"
+                                onClick={() => {
+                                  const match = voltageFiltered.find((v) => v.mountingOption === mnt);
+                                  if (match) setSelectedSeriesVariantId(match.id);
+                                }}
+                                className={`py-2 px-2 rounded-[5px] text-xs font-mono-tabular font-semibold whitespace-nowrap transition-colors cursor-pointer select-none ${
+                                  isActiveM
+                                    ? 'bg-[#0068AD] text-white border border-[#0068AD]'
+                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                                }`}
+                              >
+                                {mnt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-900 dark:text-white">
+                        <span className="flex items-center gap-2 shrink-0">
+                          <Cpu className="w-4 h-4 text-[#0068AD] dark:text-sky-400" />
+                          <span>Select Model ({visibleVariants.length}):</span>
+                        </span>
+                        <span className="font-mono-tabular text-[#0068AD] dark:text-sky-400 font-semibold truncate">
+                          {activeSeriesVariant?.modelNumber}
+                        </span>
+                      </div>
+                      {visibleVariants.length > 6 ? (
+                        <select
+                          aria-label="Select model in series"
+                          value={activeSeriesVariant?.id || visibleVariants[0]?.id || ''}
+                          onChange={(e) => setSelectedSeriesVariantId(e.target.value)}
+                          className="w-full py-2.5 px-3 rounded-[5px] text-xs font-mono-tabular font-semibold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-[#0068AD] dark:focus:border-sky-400 cursor-pointer"
                         >
-                          {sv.modelButtonLabel}
-                        </button>
-                      );
-                    })}
+                          {visibleVariants.map((sv) => (
+                            <option key={sv.id} value={sv.id}>
+                              {sv.modelButtonLabel} — PKR {sv.price.toLocaleString()}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        <div
+                          role="tablist"
+                          aria-label="Select model in series"
+                          className="flex flex-wrap gap-2"
+                        >
+                          {visibleVariants.map((sv) => {
+                            const isSelected = activeSeriesVariant?.id === sv.id;
+                            return (
+                              <button
+                                key={sv.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={isSelected}
+                                onClick={() => setSelectedSeriesVariantId(sv.id)}
+                                className={`py-2 px-3 rounded-[5px] text-xs font-mono-tabular font-semibold transition-colors duration-150 cursor-pointer select-none ${
+                                  isSelected
+                                    ? 'bg-[#0068AD] text-white border border-[#0068AD]'
+                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'
+                                }`}
+                              >
+                                {sv.modelButtonLabel}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
               {/* Axes Selection Tabs — Clean Flat Screenshot Button Style */}
               {hasAxisTabs && effectiveProduct.axisVariants && (
