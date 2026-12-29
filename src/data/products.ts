@@ -125,6 +125,7 @@ import {
   SZGH_ALL_PANEL_IMAGES,
   SZGH_ALL_PANEL_IMAGE_LABELS,
 } from './szghPanelImages';
+import { NEW_CATALOG_LISTINGS } from './newListings';
 
 export {
   SZGH_880MC_IMAGES,
@@ -3536,9 +3537,10 @@ function buildRateListCatalogItems(existingItems: ProductItem[]): ProductItem[] 
   ];
 }
 
-export const PRODUCTS_DATABASE: ProductItem[] = buildRateListCatalogItems(
-  RAW_PRODUCTS_DATABASE
-);
+export const PRODUCTS_DATABASE: ProductItem[] = [
+  ...buildRateListCatalogItems(RAW_PRODUCTS_DATABASE),
+  ...NEW_CATALOG_LISTINGS,
+];
 
 export interface VideoPresentation {
   id: string;
