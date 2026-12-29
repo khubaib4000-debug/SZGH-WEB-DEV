@@ -171,6 +171,7 @@ import {
   STOCK_SUMMARY_DOC_PATH,
   StockSummaryMap,
 } from './lib/firebase';
+import { LiveCircuitBackground } from './components/LiveCircuitBackground';
 import { Navbar, NavSection } from './components/Navbar';
 import { ProductCard } from './components/ProductCard';
 import { ProductDetailModal } from './components/ProductDetailModal';
@@ -2217,48 +2218,23 @@ export default function App() {
             {/* SECTION 1: HOME — PRECISION CNC ARCHITECTURAL HERO & 6 PRODUCT FAMILIES */}
             <section
               id="home"
-              className="relative w-full overflow-hidden bg-[#ECEFF3] dark:bg-[#0B0F16] border-b border-slate-200/90 dark:border-slate-800/90 select-none"
+              className="relative w-full overflow-hidden bg-[#DDE1E6] dark:bg-[#0B0F16] border-b border-slate-200/90 dark:border-slate-800/90 select-none"
             >
               {/* Subtle Precision Engineering Coordinate Grid */}
-              <div className="pointer-events-none absolute inset-0 cnc-blueprint-grid opacity-90" />
+              <div className="pointer-events-none absolute inset-0 titanium-hero-bg dark:hidden" />
+              <LiveCircuitBackground theme={theme} className="absolute inset-0 z-0" />
               {/* Refined Radial Machined Highlight */}
               <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[960px] h-[420px] rounded-full bg-[#0052A3]/[0.06] dark:bg-[#2B7FFF]/[0.09] blur-3xl" />
 
-              {/* Top CNC Telemetry Strip */}
-              <div className="relative z-10 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-[#0E131C]/80 backdrop-blur-xs">
-                <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono-tabular tracking-[0.12em] uppercase text-slate-600 dark:text-slate-400">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    <span className="font-semibold text-[#0D1117] dark:text-slate-200">
-                      SZGH PAKISTAN
-                    </span>
-                    <span className="text-slate-400 dark:text-slate-600">/</span>
-                    <span>KH ENTERPRISES (PVT) LTD</span>
-                  </div>
-                  <div className="hidden md:flex items-center gap-4 text-slate-500 dark:text-slate-400">
-                    <span>X <strong className="text-[#0052A3] dark:text-[#3B8BFF]">000.000</strong></span>
-                    <span>Y <strong className="text-[#0052A3] dark:text-[#3B8BFF]">000.000</strong></span>
-                    <span>Z <strong className="text-[#C86D1F] dark:text-[#D9822B]">000.000</strong></span>
-                    <span className="text-slate-300 dark:text-slate-700">|</span>
-                    <span>LAHORE · PAKISTAN</span>
-                  </div>
-                </div>
-              </div>
 
               {/* Hero Main Stage */}
-              <div className="relative z-10 w-full max-w-[1840px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-14">
+              <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 sm:pt-10 lg:pt-12 pb-10 sm:pb-14">
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="max-w-4xl mx-auto text-center"
                 >
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#11161F] border border-slate-200/90 dark:border-slate-700/80 shadow-2xs mb-4">
-                    <span className="w-2 h-2 rounded-full bg-[#C86D1F] dark:bg-[#D9822B]" />
-                    <span className="font-mono-tabular text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-700 dark:text-slate-300">
-                      Official Factory Distributor · 1 Year Official Warranty
-                    </span>
-                  </div>
 
                   <h1 className="font-display text-3xl sm:text-4xl lg:text-[54px] font-bold tracking-[-0.03em] text-[#0D1117] dark:text-white leading-[1.08] text-balance">
                     Precision CNC Automation &amp;{' '}
@@ -2271,27 +2247,10 @@ export default function App() {
                     Multi-axis CNC controllers, closed-loop AC servo &amp; spindle systems, TETRANCA VFDs, turnkey CNC machine tools, and 6-axis industrial robots — engineered for Pakistani manufacturing.
                   </p>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => handleOpenCategorySubpage('All')}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0052A3] hover:bg-[#003F80] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm cursor-pointer"
-                    >
-                      <span>Explore Full Catalog ({mergedCatalogProducts.length})</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleTopNavNavigate('application')}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-white dark:bg-[#11161F] hover:bg-slate-50 dark:hover:bg-[#161D29] text-[#0D1117] dark:text-slate-100 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3]/60 dark:hover:border-[#3B8BFF]/60 text-xs sm:text-sm font-semibold tracking-wide transition-all cursor-pointer"
-                    >
-                      <span>Book CNC Retrofit</span>
-                    </button>
-                  </div>
                 </motion.div>
 
                 {/* 6-Family Precision Hardware Showcase Grid — Full Wide-Screen Span */}
-                <div className="mt-9 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4 sm:gap-5">
+                <div className="mt-7 sm:mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                   {HERO_CATEGORIES.map((cat, idx) => (
                     <motion.button
                       key={cat.id}
@@ -2312,7 +2271,7 @@ export default function App() {
                       <span className="pointer-events-none absolute top-0 inset-x-0 z-10 h-[2px] bg-[#0052A3] dark:bg-[#3B8BFF] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
 
                       {/* Hardware Stage */}
-                      <div className="relative w-full aspect-16/11 bg-white p-2 sm:p-2.5 flex items-center justify-center overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
+                      <div className="relative w-full aspect-4/3 bg-white p-1 flex items-center justify-center overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
                         <span className="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded bg-[#0D121B]/85 border border-white/15 font-mono-tabular text-[10px] font-bold tracking-wider text-slate-200 group-hover:bg-[#0052A3] group-hover:text-white transition-colors">
                           {cat.number}
                         </span>
@@ -2327,7 +2286,7 @@ export default function App() {
                       {/* Technical Label Bar */}
                       <div className="w-full px-4 py-3.5 bg-white dark:bg-[#11161F] flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-display text-sm sm:text-[15px] font-bold text-[#0D1117] dark:text-white group-hover:text-[#0052A3] dark:group-hover:text-[#3B8BFF] transition-colors truncate">
+                          <div className="font-display text-base sm:text-lg font-bold text-[#0D1117] dark:text-white group-hover:text-[#0052A3] dark:group-hover:text-[#3B8BFF] transition-colors truncate">
                             {cat.title}
                           </div>
                           <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -2341,27 +2300,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Bottom Engineering Spec Rail */}
-              <div className="relative z-10 border-t border-slate-200/80 dark:border-slate-800/90 bg-[#0D121B] text-slate-300">
-                <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3 grid grid-cols-2 lg:grid-cols-4 gap-3 text-[11px] font-mono-tabular">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-xs bg-[#3B8BFF] shrink-0" />
-                    <span className="truncate"><strong className="text-white">2–5 AXIS</strong> CNC CONTROLLERS</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-xs bg-[#D9822B] shrink-0" />
-                    <span className="truncate"><strong className="text-white">CLOSED-LOOP</strong> SERVO &amp; SPINDLE</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-xs bg-[#3B8BFF] shrink-0" />
-                    <span className="truncate"><strong className="text-white">1 YEAR</strong> OFFICIAL WARRANTY</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-xs bg-emerald-400 shrink-0" />
-                    <span className="truncate"><strong className="text-white">NATIONWIDE</strong> RETROFIT SUPPORT</span>
-                  </div>
-                </div>
-              </div>
             </section>
 
             {/* ================================================================
@@ -2389,16 +2327,6 @@ export default function App() {
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleOpenCategorySubpage('All')}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0052A3] hover:bg-[#003F80] text-white text-xs sm:text-sm font-semibold tracking-wide transition-colors cursor-pointer shrink-0 shadow-2xs"
-                  >
-                    <span>
-                      Browse Full Catalog ({mergedCatalogProducts.length} Series)
-                    </span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </button>
                 </div>
 
                 {/* Official SZGH Product Categories & Subcategories Directory */}
