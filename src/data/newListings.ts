@@ -2,10 +2,10 @@ import type { ProductItem } from './products';
 
 /**
  * Clubbed series listings for:
- * - Invertors/VFD's: 6 TETRANCA Series cards covering all 75 VFD & PG Card models
- * - Spindle Motors: 6 SZGH Flange Series cards covering all 81 Spindle Motor + Driver + Resistor sets
+ * - Invertors/VFD's: 6 TETRANCA Series cards covering all 75 VFD & PG Card models (Sea Retail PL2)
+ * - Spindle Motors: 6 SZGH Flange Series cards covering all 81 Spindle Motor + Driver + Resistor sets (Sea Retail PL2)
+ * - Machines: 6 SZGH CNC Machine Tool Series cards covering all 17 official catalog models (Pre-Order / Call for Price)
  *
- * Pricing: PL2 Sea Retail Price (PKR) from SZGH_KH_Enterprises_Master_Sales_Ledger_Universal_v10_FullSync_Inverters.xlsx.
  * Photos: Single watermarked front-view static asset per item under public/products/<slug>/ (never Base64).
  */
 export const NEW_CATALOG_LISTINGS: ProductItem[] = [
@@ -9814,6 +9814,1309 @@ export const NEW_CATALOG_LISTINGS: ProductItem[] = [
       "SZGH CNC Lathe Controllers (880TC, 1080TC, 990TDb/c, 1000TDb/c, 1500TDb/c)",
       "SZGH CNC Milling & VMC Controllers (880MC, 1080MC, 990MDb/c, 1000MDb/c/cb, 1500MDb/c/cb)",
       "CNC Turning Centers, Vertical Machining Centers (VMCs) & Retrofitting"
+    ]
+  },
+  {
+    "id": "series-machine-compact-lathes",
+    "title": "SZGH-25 & SZGH-36 Series Compact Slant-Bed CNC Lathes (Ø25–35 mm Bar)",
+    "modelNumber": "SZGH-25",
+    "baseModelNumber": "SZGH Compact CNC Lathes",
+    "seriesClubName": "SZGH Compact CNC Lathes",
+    "seriesVariants": [
+      {
+        "id": "prod-machine-szgh-25",
+        "modelButtonLabel": "SZGH-25",
+        "modelNumber": "SZGH-25",
+        "title": "SZGH-25 Small 30° Slant-Bed CNC Lathe (Ø25 mm Bar)",
+        "description": "High-speed 30° slant-bed compact CNC lathe for batch turning of copper, iron, aluminum, and stainless steel bars within Ø25 mm and forged parts within Ø200–300 mm.",
+        "subcategory": "CNC lathe machine",
+        "features": [
+          "30° heavy-duty anti-deformation patented slant-bed base for vibration-free machining",
+          "Precision ±0.01 mm machining accuracy & Ra 1.6 surface finish with single-side stainless cut up to 2.5 mm",
+          "25 mm precision ball screw & H-class linear guide rails with SZGH CNC control & 1.3 kW feed servos",
+          "Hydraulic clamping with 5\"/6\" hydraulic chuck support & optional automatic bar/pellet feeder"
+        ],
+        "specs": [
+          {
+            "label": "Max Bar Bore / Disk Dia",
+            "value": "Ø25–26 mm Bar / Ø200–300 mm Disk (Turning Ø350 mm)"
+          },
+          {
+            "label": "Max Workpiece Length",
+            "value": "150 mm (Max 180 mm)"
+          },
+          {
+            "label": "X / Z Effective Travel",
+            "value": "500 mm / 180 mm (Rapid 25–30 m/min)"
+          },
+          {
+            "label": "Spindle Motor & Speed",
+            "value": "2.2 kW (Opt. 3.7 kW Servo) · 3,500–4,000 RPM · A2-4"
+          },
+          {
+            "label": "Accuracy / Chuck",
+            "value": "±0.01 mm · 5\" / 6\" Hydraulic Chuck"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "1700 × 1400 × 1600 mm · 1,400 kg"
+          }
+        ],
+        "compatibility": [
+          "Precision Bar Turning",
+          "Hydraulic & Brass Fittings",
+          "Automotive Fasteners & Bushings"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-25.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-25 Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-36j",
+        "modelButtonLabel": "SZGH-36J",
+        "modelNumber": "SZGH-36J",
+        "title": "SZGH-36J Small 30° Slant-Bed CNC Lathe (Ø35 mm Bar)",
+        "description": "30° slant-bed gang-type compact CNC lathe for batch turning of copper, iron, aluminum, and stainless steel bars up to Ø35 mm and disks up to Ø250–300 mm.",
+        "subcategory": "CNC lathe machine",
+        "features": [
+          "30° heavy-duty anti-deformation slant-bed base with 25 mm precision ball screw & H-class linear rails",
+          "Two-axis Harbin high-speed angular contact bearings with 3 kW spindle (opt. 3.7 kW servo spindle)",
+          "±0.01 mm machining accuracy & Ra 1.6 surface roughness, stainless steel cut 2–3 mm per side",
+          "SZGH CNC control & 1.3 kW X/Z feed servos with 6\"/8\" hydraulic clamping"
+        ],
+        "specs": [
+          {
+            "label": "Max Bar Bore / Disk Dia",
+            "value": "Ø35 mm Bar / Ø250–300 mm Disk (Turning Ø350 mm)"
+          },
+          {
+            "label": "Max Workpiece Length",
+            "value": "210 mm (Max 230 mm)"
+          },
+          {
+            "label": "X / Z Effective Travel",
+            "value": "600 mm / 230 mm (Rapid 25–30 m/min)"
+          },
+          {
+            "label": "Spindle Motor & Speed",
+            "value": "3 kW (Opt. 3.7 kW Servo) · 3,500–4,000 RPM · A2-4"
+          },
+          {
+            "label": "Accuracy / Chuck",
+            "value": "±0.01 mm · 6\" / 8\" Hydraulic Chuck"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "1750 × 1400 × 1800 mm · 1,800 kg"
+          }
+        ],
+        "compatibility": [
+          "Batch Bar Production",
+          "Brass & Stainless Valves",
+          "Precision Automotive Parts"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-36j.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-36J Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-36z",
+        "modelButtonLabel": "SZGH-36Z",
+        "modelNumber": "SZGH-36Z",
+        "title": "SZGH-36Z Heavy-Rigidity Compact Slant-Bed CNC Lathe (Ø35 mm Bar)",
+        "description": "Cost-effective 30° slant-bed CNC lathe engineered for high-efficiency batch turning of Ø35 mm bar stock and forged pellets with 6\"/8\" hydraulic chuck.",
+        "subcategory": "CNC lathe machine",
+        "features": [
+          "30° patented anti-deformation slant-bed base replacing heavy 40-type lathes for small-to-medium parts",
+          "25 mm precision ball screws, H-class linear guide rails & high-speed angular contact spindle bearings",
+          "±0.01 mm machining accuracy, Ra 1.6 finish & 25–30 m/min rapid traverse",
+          "Integrated SZGH CNC controller & 1.3 kW SZGH AC servo feed drives"
+        ],
+        "specs": [
+          {
+            "label": "Max Bar Bore / Disk Dia",
+            "value": "Ø35 mm Bar / Ø250–300 mm Disk (Turning Ø350 mm)"
+          },
+          {
+            "label": "Max Workpiece Length",
+            "value": "210 mm (Max 230 mm)"
+          },
+          {
+            "label": "X / Z Effective Travel",
+            "value": "600 mm / 230 mm (Rapid 25–30 m/min)"
+          },
+          {
+            "label": "Spindle Motor & Speed",
+            "value": "3 kW (Opt. 3.7 kW Servo) · 3,500–4,000 RPM · A2-4"
+          },
+          {
+            "label": "Accuracy / Chuck",
+            "value": "±0.01 mm · 6\" / 8\" Hydraulic Chuck"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "1750 × 1400 × 1800 mm · 1,800 kg"
+          }
+        ],
+        "compatibility": [
+          "High-Volume Small Parts",
+          "Auto-Feeder Production Lines",
+          "Steel & Brass Components"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-36z.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-36Z Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-36y",
+        "modelButtonLabel": "SZGH-36 Y axis",
+        "modelNumber": "SZGH-36 Y axis",
+        "title": "SZGH-36 Y-Axis Turn-Mill Compound CNC Lathe (Side 4-Power Head)",
+        "description": "Turn-mill compound CNC lathe built on the SZGH-36 platform with a 4-station live side power head on the Y-axis for single-clamping turning, side drilling, tapping, and slotting.",
+        "subcategory": "CNC lathe machine",
+        "features": [
+          "Side 4-power head Y-axis (140 mm travel, ER16, 2,500–4,000 RPM, max Ø20 mm drilling)",
+          "Eliminates secondary clamping errors by combining turning, drilling, tapping & side milling in one setup",
+          "30° patented slant-bed base, 25 mm precision ball screws & Harbin 7015/7013 angular bearings",
+          "3 kW main spindle (opt. 3.7 kW servo), SZGH CNC control & 6\"/8\" hydraulic chuck"
+        ],
+        "specs": [
+          {
+            "label": "Max Bar Bore / Disk Dia",
+            "value": "Ø35 mm Bar / Ø250–300 mm Disk (Turning Ø350 mm)"
+          },
+          {
+            "label": "Y-Axis Live Tooling",
+            "value": "Side 4-Power Head · 140 mm Travel · ER16 · 2,500–4,000 RPM"
+          },
+          {
+            "label": "X / Z Effective Travel",
+            "value": "600 mm / 230 mm (Rapid 25–30 m/min)"
+          },
+          {
+            "label": "Spindle Motor & Speed",
+            "value": "3 kW (Opt. 3.7 kW Servo) · 3,500–4,000 RPM · A2-4"
+          },
+          {
+            "label": "Accuracy / Chuck",
+            "value": "±0.01 mm · 6\" / 8\" Hydraulic Chuck"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "1750 × 1400 × 1800 mm · 1,800 kg"
+          }
+        ],
+        "compatibility": [
+          "Turn-Mill Compound Parts",
+          "Cross-Drilled Shafts & Fittings",
+          "Single-Setup Production"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-36y.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-36 Y-Axis Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      }
+    ],
+    "category": "Machines",
+    "subcategory": "CNC lathe machine",
+    "price": 0,
+    "usdEstimate": 0,
+    "inStock": false,
+    "stockStatus": "Pre-Order",
+    "stockCount": 0,
+    "warranty": "1 Year Official SZGH Pakistan Warranty",
+    "defaultImageIndex": 0,
+    "images": [
+      "/products/machines/szgh-25.jpg"
+    ],
+    "imageLabels": [
+      "SZGH-25 Front View"
+    ],
+    "description": "High-speed 30° slant-bed compact CNC lathe for batch turning of copper, iron, aluminum, and stainless steel bars within Ø25 mm and forged parts within Ø200–300 mm.",
+    "features": [
+      "30° heavy-duty anti-deformation patented slant-bed base for vibration-free machining",
+      "Precision ±0.01 mm machining accuracy & Ra 1.6 surface finish with single-side stainless cut up to 2.5 mm",
+      "25 mm precision ball screw & H-class linear guide rails with SZGH CNC control & 1.3 kW feed servos",
+      "Hydraulic clamping with 5\"/6\" hydraulic chuck support & optional automatic bar/pellet feeder"
+    ],
+    "specs": [
+      {
+        "label": "Max Bar Bore / Disk Dia",
+        "value": "Ø25–26 mm Bar / Ø200–300 mm Disk (Turning Ø350 mm)"
+      },
+      {
+        "label": "Max Workpiece Length",
+        "value": "150 mm (Max 180 mm)"
+      },
+      {
+        "label": "X / Z Effective Travel",
+        "value": "500 mm / 180 mm (Rapid 25–30 m/min)"
+      },
+      {
+        "label": "Spindle Motor & Speed",
+        "value": "2.2 kW (Opt. 3.7 kW Servo) · 3,500–4,000 RPM · A2-4"
+      },
+      {
+        "label": "Accuracy / Chuck",
+        "value": "±0.01 mm · 5\" / 6\" Hydraulic Chuck"
+      },
+      {
+        "label": "Dimensions / Weight",
+        "value": "1700 × 1400 × 1600 mm · 1,400 kg"
+      }
+    ],
+    "compatibility": [
+      "Precision Bar Turning",
+      "Hydraulic & Brass Fittings",
+      "Automotive Fasteners & Bushings"
+    ]
+  },
+  {
+    "id": "series-machine-szgh46-lathes",
+    "title": "SZGH-46 Series Heavy-Duty 30° Slant-Bed CNC Lathes & Turn-Mill (Ø45 mm Bar)",
+    "modelNumber": "SZGH-46 Y axis",
+    "baseModelNumber": "SZGH-46 Series CNC Lathes",
+    "seriesClubName": "SZGH-46 Series CNC Lathes",
+    "seriesVariants": [
+      {
+        "id": "prod-machine-szgh-46y",
+        "modelButtonLabel": "SZGH-46 Y axis",
+        "modelNumber": "SZGH-46 Y axis",
+        "title": "SZGH-46 Y-Axis Turn-Mill Compound CNC Lathe (Side 4 + End 4 Power Head)",
+        "description": "Heavy-duty 30° slant-bed turn-mill compound CNC lathe featuring Y-axis side 4 + end 4 live power heads (ER25) and 8-station servo turret option for complex single-setup machining.",
+        "subcategory": "CNC lathe machine",
+        "features": [
+          "Y-axis Side 4 + End 4 live power head (220 mm Y travel, ER25, 2,500–4,000 RPM, max Ø16 mm drill)",
+          "±0.0075 mm machining accuracy & Ra 1.0–1.6 surface finish with 3–4.5 mm single-side stainless cut",
+          "32 mm precision ball screws, 30 mm H-class linear rails & SZGH high-rigidity barrel spindle",
+          "5.5 kW servo spindle (opt. 7.5 kW), A2-5 nose & 8\"/10\" hydraulic chuck"
+        ],
+        "specs": [
+          {
+            "label": "Max Bar Bore / Turning Dia",
+            "value": "Ø45 mm Bar / Ø400 mm Turning (Disk Ø300–350 mm)"
+          },
+          {
+            "label": "Max Workpiece Length",
+            "value": "350 mm"
+          },
+          {
+            "label": "Y-Axis Live Tooling",
+            "value": "Side 4 + End 4 Power Head · 220 mm Travel · ER25 · 2,500–4,000 RPM"
+          },
+          {
+            "label": "X / Z Effective Travel",
+            "value": "1,000 mm / 400 mm (Rapid 20–30 m/min)"
+          },
+          {
+            "label": "Spindle Motor & Speed",
+            "value": "5.5 kW Servo (Opt. 7.5 kW) · 3,500–4,000 RPM · A2-5"
+          },
+          {
+            "label": "Accuracy / Weight",
+            "value": "±0.0075 mm · 2120 × 1620 × 1900 mm · 3,000 kg"
+          }
+        ],
+        "compatibility": [
+          "Complex Turn-Mill Shafts",
+          "Hydraulic Valve Blocks & Flanges",
+          "Precision Industrial Turning"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-46y.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-46 Y-Axis Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-46j",
+        "modelButtonLabel": "SZGH-46J",
+        "modelNumber": "SZGH-46J",
+        "title": "SZGH-46J Heavy-Duty 30° Slant-Bed CNC Lathe (Ø45 mm Bar)",
+        "description": "Heavy-duty 30° slant-bed CNC lathe for batch turning of copper, iron, aluminum, and stainless steel bars up to Ø45 mm and forged parts up to Ø300–350 mm.",
+        "subcategory": "CNC lathe machine",
+        "features": [
+          "30° heavy-duty anti-deformation patented base (3,000 kg) for high-rigidity heavy cuts",
+          "±0.0075 mm machining accuracy & Ra 1.0–1.6 finish, up to 4.5 mm single-side stainless cut",
+          "32 mm precision ball screws, 30 mm H-class linear rails & 1.5 kW SZGH high-speed feed servos",
+          "5.5 kW servo spindle (opt. 7.5 kW), A2-5 spindle nose & 8\"/10\" hydraulic chuck"
+        ],
+        "specs": [
+          {
+            "label": "Max Bar Bore / Turning Dia",
+            "value": "Ø45 mm Bar / Ø400 mm Turning (Disk Ø300–350 mm)"
+          },
+          {
+            "label": "Max Workpiece Length",
+            "value": "350 mm"
+          },
+          {
+            "label": "X / Z Effective Travel",
+            "value": "1,000 mm / 400 mm (Rapid 20 m/min)"
+          },
+          {
+            "label": "Spindle Motor & Speed",
+            "value": "5.5 kW Servo (Opt. 7.5 kW) · 3,500–4,000 RPM · A2-5"
+          },
+          {
+            "label": "Accuracy / Chuck",
+            "value": "±0.0075 mm · 8\" / 10\" Hydraulic Chuck"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "2120 × 1620 × 1920 mm · 3,000 kg"
+          }
+        ],
+        "compatibility": [
+          "Medium-to-Large Bar Turning",
+          "Forged Flanges & Couplings",
+          "Automotive & Tractor Parts"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-46j.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-46J Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-46z",
+        "modelButtonLabel": "SZGH-46Z",
+        "modelNumber": "SZGH-46Z",
+        "title": "SZGH-46Z Heavy-Duty Slant-Bed CNC Lathe (Ø45 mm Bar)",
+        "description": "High-rigidity 30° slant-bed CNC turning center for precision machining of Ø45 mm bars and Ø350 mm disk parts with 20×20 mm heavy tool holders.",
+        "subcategory": "CNC lathe machine",
+        "features": [
+          "Heavy-duty 3,000 kg anti-deformation base with 32 mm ball screws & 30 mm H-class linear rails",
+          "±0.0075 mm workpiece accuracy & Ra 1.0–1.6 surface finish",
+          "5.5 kW servo spindle (opt. 7.5 kW) with A2-5 nose & 8\"/10\" hydraulic chuck",
+          "Integrated SZGH CNC controller & 1.5 kW servo feed package"
+        ],
+        "specs": [
+          {
+            "label": "Max Bar Bore / Turning Dia",
+            "value": "Ø45 mm Bar / Ø400 mm Turning (Disk Ø300–350 mm)"
+          },
+          {
+            "label": "Max Workpiece Length",
+            "value": "350 mm"
+          },
+          {
+            "label": "X / Z Effective Travel",
+            "value": "1,000 mm / 400 mm (Rapid 20 m/min)"
+          },
+          {
+            "label": "Spindle Motor & Speed",
+            "value": "5.5 kW Servo (Opt. 7.5 kW) · 3,500–4,000 RPM · A2-5"
+          },
+          {
+            "label": "Accuracy / Chuck",
+            "value": "±0.0075 mm · 8\" / 10\" Hydraulic Chuck"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "2120 × 1620 × 1920 mm · 3,000 kg"
+          }
+        ],
+        "compatibility": [
+          "Heavy Steel Shafts",
+          "Industrial Bushings & Rings",
+          "Precision Forgings"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-46z.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-46Z Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      }
+    ],
+    "category": "Machines",
+    "subcategory": "CNC lathe machine",
+    "price": 0,
+    "usdEstimate": 0,
+    "inStock": false,
+    "stockStatus": "Pre-Order",
+    "stockCount": 0,
+    "warranty": "1 Year Official SZGH Pakistan Warranty",
+    "defaultImageIndex": 0,
+    "images": [
+      "/products/machines/szgh-46y.jpg"
+    ],
+    "imageLabels": [
+      "SZGH-46 Y-Axis Front View"
+    ],
+    "description": "Heavy-duty 30° slant-bed turn-mill compound CNC lathe featuring Y-axis side 4 + end 4 live power heads (ER25) and 8-station servo turret option for complex single-setup machining.",
+    "features": [
+      "Y-axis Side 4 + End 4 live power head (220 mm Y travel, ER25, 2,500–4,000 RPM, max Ø16 mm drill)",
+      "±0.0075 mm machining accuracy & Ra 1.0–1.6 surface finish with 3–4.5 mm single-side stainless cut",
+      "32 mm precision ball screws, 30 mm H-class linear rails & SZGH high-rigidity barrel spindle",
+      "5.5 kW servo spindle (opt. 7.5 kW), A2-5 nose & 8\"/10\" hydraulic chuck"
+    ],
+    "specs": [
+      {
+        "label": "Max Bar Bore / Turning Dia",
+        "value": "Ø45 mm Bar / Ø400 mm Turning (Disk Ø300–350 mm)"
+      },
+      {
+        "label": "Max Workpiece Length",
+        "value": "350 mm"
+      },
+      {
+        "label": "Y-Axis Live Tooling",
+        "value": "Side 4 + End 4 Power Head · 220 mm Travel · ER25 · 2,500–4,000 RPM"
+      },
+      {
+        "label": "X / Z Effective Travel",
+        "value": "1,000 mm / 400 mm (Rapid 20–30 m/min)"
+      },
+      {
+        "label": "Spindle Motor & Speed",
+        "value": "5.5 kW Servo (Opt. 7.5 kW) · 3,500–4,000 RPM · A2-5"
+      },
+      {
+        "label": "Accuracy / Weight",
+        "value": "±0.0075 mm · 2120 × 1620 × 1900 mm · 3,000 kg"
+      }
+    ],
+    "compatibility": [
+      "Complex Turn-Mill Shafts",
+      "Hydraulic Valve Blocks & Flanges",
+      "Precision Industrial Turning"
+    ]
+  },
+  {
+    "id": "series-machine-large-lathes",
+    "title": "SZGH-6150 & SZGH-6180 Heavy-Duty Flat-Bed CNC Lathes (Ø500–800 mm Swing)",
+    "modelNumber": "SZGH-6150",
+    "baseModelNumber": "SZGH Large CNC Lathes",
+    "seriesClubName": "SZGH Large CNC Lathes",
+    "seriesVariants": [
+      {
+        "id": "prod-machine-szgh-6150",
+        "modelButtonLabel": "SZGH-6150",
+        "modelNumber": "SZGH-6150",
+        "title": "SZGH-6150 Large Flat-Bed CNC Lathe (Ø500 mm Swing, 7.5 kW)",
+        "description": "Heavy-duty flat-bed CNC lathe with super-audio quenched guideways, Ø500 mm swing over bed, Ø75 mm spindle bore, 7.5 kW main motor, and 4-station electric tool post (opt. 6/8-station turret).",
+        "subcategory": "CNC lathe machine",
+        "features": [
+          "Ø500 mm max swing over bed, Ø250 mm over cross slide, 400 mm wide hardened bedway",
+          "Ø75 mm spindle bore (A2-8 nose), step-less 1,800 RPM spindle & 7.5 kW main motor",
+          "Standard 250 mm 3-jaw chuck, 4-station electric tool post (opt. 6/8-station) & MT5 manual tailstock",
+          "Equipped with SZGH CNC lathe controller & automatic electric lubrication"
+        ],
+        "specs": [
+          {
+            "label": "Max Swing (Bed / Slide)",
+            "value": "Ø500 mm over bed / Ø250 mm over cross slide"
+          },
+          {
+            "label": "Processing Length / Travel",
+            "value": "300 / 1,000 / 1,600 mm (X/Z: 360 / 750–1,500 mm)"
+          },
+          {
+            "label": "Spindle Bore & Speed",
+            "value": "Ø75 mm (A2-8) · Step-less up to 1,800 RPM · 7.5 kW"
+          },
+          {
+            "label": "Chuck & Tool Post",
+            "value": "250 mm Chuck · 4-Station Electric (25×25 mm Tool Bar)"
+          },
+          {
+            "label": "Tailstock / Accuracy",
+            "value": "MT5 (150 mm travel) · Pos. 0.02/0.025 mm · Rep. 0.01/0.012 mm"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "2750/3330 × 1700 × 1820 mm · 2,850 kg"
+          }
+        ],
+        "compatibility": [
+          "Long Industrial Shafts & Rollers",
+          "Heavy Workshop Turning",
+          "Oilfield & Pipe Threading"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-6150.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-6150 Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-6180",
+        "modelButtonLabel": "SZGH-6180",
+        "modelNumber": "SZGH-6180",
+        "title": "SZGH-6180 Extra-Large Heavy-Duty CNC Lathe (Ø800 mm Swing, 11 kW)",
+        "description": "Extra-large heavy-duty flat-bed CNC lathe with Ø800 mm swing over bed, 2,850 mm distance between centers, Ø130 mm large spindle bore, 500 mm (20\") hydraulic chuck, and 11 kW main spindle.",
+        "subcategory": "CNC lathe machine",
+        "features": [
+          "Ø800 mm max swing over bed, Ø450 mm over cross slide & 600 mm ultra-wide guideway",
+          "Ø130 mm large spindle through-hole with 20-inch (500 mm) hydraulic chuck & 11 kW main motor",
+          "2,850 mm distance between centers (Z-axis travel 3,000 mm, X-axis 400 mm)",
+          "4-station electric turret (25×25 mm tools) & heavy MT6 tailstock (Ø100 mm quill)"
+        ],
+        "specs": [
+          {
+            "label": "Max Swing (Bed / Slide)",
+            "value": "Ø800 mm over bed / Ø450 mm over cross slide"
+          },
+          {
+            "label": "Centers / X-Z Travel",
+            "value": "2,850 mm Centers · X: 400 mm / Z: 3,000 mm"
+          },
+          {
+            "label": "Spindle Bore & Speed",
+            "value": "Ø130 mm Through-Bore · VF 4-Step 30–835 RPM · 11 kW"
+          },
+          {
+            "label": "Chuck & Turret",
+            "value": "500 mm (20\") Hydraulic Chuck · 4-Position Electric Turret"
+          },
+          {
+            "label": "Tailstock / Guideway",
+            "value": "MT6 (Ø100 mm Quill, 150 mm Travel) · 600 mm Bed Width"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "5500 × 1750 × 1850 mm · 6,200 kg (2000 model)"
+          }
+        ],
+        "compatibility": [
+          "Heavy Oil & Gas Pipes",
+          "Large Rolls & Cylinders",
+          "Heavy Engineering Workshops"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-6180.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-6180 Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      }
+    ],
+    "category": "Machines",
+    "subcategory": "CNC lathe machine",
+    "price": 0,
+    "usdEstimate": 0,
+    "inStock": false,
+    "stockStatus": "Pre-Order",
+    "stockCount": 0,
+    "warranty": "1 Year Official SZGH Pakistan Warranty",
+    "defaultImageIndex": 0,
+    "images": [
+      "/products/machines/szgh-6150.jpg"
+    ],
+    "imageLabels": [
+      "SZGH-6150 Front View"
+    ],
+    "description": "Heavy-duty flat-bed CNC lathe with super-audio quenched guideways, Ø500 mm swing over bed, Ø75 mm spindle bore, 7.5 kW main motor, and 4-station electric tool post (opt. 6/8-station turret).",
+    "features": [
+      "Ø500 mm max swing over bed, Ø250 mm over cross slide, 400 mm wide hardened bedway",
+      "Ø75 mm spindle bore (A2-8 nose), step-less 1,800 RPM spindle & 7.5 kW main motor",
+      "Standard 250 mm 3-jaw chuck, 4-station electric tool post (opt. 6/8-station) & MT5 manual tailstock",
+      "Equipped with SZGH CNC lathe controller & automatic electric lubrication"
+    ],
+    "specs": [
+      {
+        "label": "Max Swing (Bed / Slide)",
+        "value": "Ø500 mm over bed / Ø250 mm over cross slide"
+      },
+      {
+        "label": "Processing Length / Travel",
+        "value": "300 / 1,000 / 1,600 mm (X/Z: 360 / 750–1,500 mm)"
+      },
+      {
+        "label": "Spindle Bore & Speed",
+        "value": "Ø75 mm (A2-8) · Step-less up to 1,800 RPM · 7.5 kW"
+      },
+      {
+        "label": "Chuck & Tool Post",
+        "value": "250 mm Chuck · 4-Station Electric (25×25 mm Tool Bar)"
+      },
+      {
+        "label": "Tailstock / Accuracy",
+        "value": "MT5 (150 mm travel) · Pos. 0.02/0.025 mm · Rep. 0.01/0.012 mm"
+      },
+      {
+        "label": "Dimensions / Weight",
+        "value": "2750/3330 × 1700 × 1820 mm · 2,850 kg"
+      }
+    ],
+    "compatibility": [
+      "Long Industrial Shafts & Rollers",
+      "Heavy Workshop Turning",
+      "Oilfield & Pipe Threading"
+    ]
+  },
+  {
+    "id": "series-machine-drilling-milling",
+    "title": "SZGH-540, SZGH-650 & SZGH-850 Precision CNC Milling & 4/5-Axis Machines",
+    "modelNumber": "SZGH-540",
+    "baseModelNumber": "SZGH Milling & Drilling Series",
+    "seriesClubName": "SZGH Milling & Drilling Series",
+    "seriesVariants": [
+      {
+        "id": "prod-machine-szgh-540",
+        "modelButtonLabel": "SZGH-540",
+        "modelNumber": "SZGH-540",
+        "title": "SZGH-540 Compact CNC Milling & Drilling Machine (BT30, 500×400 mm)",
+        "description": "Compact precision CNC milling, drilling, tapping, and engraving machine for copper, iron, aluminum, and stainless steel parts within 500×400 mm.",
+        "subcategory": "CNC milling machine",
+        "features": [
+          "400 × 500 × 200 mm X/Y/Z travel with 500 × 400 mm working surface & 1,900 kg heavy base",
+          "BT30 spindle, 5,000 RPM standard (opt. 9,000 / 30,000 RPM electric spindle), 2.6 kW (opt. 3.9/4.5 kW)",
+          "Taiwan precision P-grade 25 mm ball screws & C3-grade 25 mm linear guide rails",
+          "Optional 6/8-tool magazine & 0.01 mm repeatability with SZGH CNC control & servo package"
+        ],
+        "specs": [
+          {
+            "label": "X / Y / Z Travel",
+            "value": "400 × 500 × 200 mm (Worktable 500 × 400 mm)"
+          },
+          {
+            "label": "Spindle Taper & Speed",
+            "value": "BT30 · 5,000 RPM (Opt. 9,000 / 30,000 RPM Electric)"
+          },
+          {
+            "label": "Spindle Motor Power",
+            "value": "2.6 kW Servo (Opt. 3.9 / 4.5 kW)"
+          },
+          {
+            "label": "Drilling / Tapping Cap.",
+            "value": "Steel Ø10–14 mm / Al Ø14–18 mm · Tap M8–M12"
+          },
+          {
+            "label": "Tool Magazine / Accuracy",
+            "value": "Optional 6/8-Tool ATC · Repeatability 0.01 mm"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "1350 × 1050 × 2050 mm · 1,900 kg"
+          }
+        ],
+        "compatibility": [
+          "Surgical Instrument Milling",
+          "Precision Fixtures & Brass Parts",
+          "Small-Batch Drilling & Tapping"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-540.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-540 Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-650",
+        "modelButtonLabel": "SZGH-650",
+        "modelNumber": "SZGH-650",
+        "title": "SZGH-650 Precision CNC Milling & Tapping Machine (BT40, 600×500 mm)",
+        "description": "High-rigidity compact CNC milling and tapping machine for copper, iron, aluminum, and stainless steel workpieces within 600×500 mm, with 10/12-station servo tool magazine.",
+        "subcategory": "CNC milling machine",
+        "features": [
+          "500 × 600 × 300 mm X/Y/Z travel with 600 × 500 mm working surface & 2,900 kg patented base",
+          "BT40 spindle (opt. BT30), 6,000 RPM standard (opt. 24,000 RPM electric spindle), 3.7 kW (opt. 5.5 kW)",
+          "Standard 10-station servo tool magazine (opt. 12-station) with 32 mm P-grade ball screws",
+          "Steel drilling up to Ø30–35 mm & tapping M18–M20 (Aluminum M25)"
+        ],
+        "specs": [
+          {
+            "label": "X / Y / Z Travel",
+            "value": "500 × 600 × 300 mm (Worktable 600 × 500 mm)"
+          },
+          {
+            "label": "Spindle Taper & Speed",
+            "value": "BT40 (Opt. BT30) · 6,000 RPM (Opt. 24,000 RPM Electric)"
+          },
+          {
+            "label": "Spindle Motor Power",
+            "value": "3.7 kW Servo (Opt. 5.5 kW)"
+          },
+          {
+            "label": "Drilling / Tapping Cap.",
+            "value": "Steel Ø30–35 mm / Al Ø35–40 mm · Tap M18–M25"
+          },
+          {
+            "label": "Tool Magazine / Accuracy",
+            "value": "10-Station Servo ATC (Opt. 12) · Repeatability 0.01 mm"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "1650 × 1800 × 2450 mm · 2,900 kg"
+          }
+        ],
+        "compatibility": [
+          "Precision Mold & Die Parts",
+          "Automotive Brackets & Housings",
+          "Stainless Drilling & Tapping"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-650.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-650 Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-540-650-45",
+        "modelButtonLabel": "SZGH-540/650 (4/5-Axis)",
+        "modelNumber": "SZGH-540/650 (4/5-Axis)",
+        "title": "SZGH-540 / SZGH-650 4-Axis & 5-Axis Rotary CNC Milling Machine",
+        "description": "Multi-faceted 3D CNC milling machine adding a 4-axis rotary table (125/170 mm) or 5-axis rotary cradle onto SZGH-540 or SZGH-650 for single-clamping mold and multi-surface machining.",
+        "subcategory": "CNC milling machine",
+        "features": [
+          "Optional 4-axis rotary table (0.75/1.2 kW SZGH servo) or 5-axis cradle (0.4/0.75 kW servo)",
+          "Available on SZGH-540 (400×500×200 mm, BT30, 8-tool ATC) or SZGH-650 (500×600×300 mm, BT40, 10-tool ATC)",
+          "Completes multi-faceted 3D carving, angled drilling & tapping in a single setup",
+          "Taiwan precision P-grade ball screws & C3-grade linear rails with SZGH 4/5-axis CNC controller"
+        ],
+        "specs": [
+          {
+            "label": "Available Platforms",
+            "value": "SZGH-540 (1,900 kg) or SZGH-650 (2,900 kg)"
+          },
+          {
+            "label": "4th / 5th Axis Center Ht",
+            "value": "125 mm / 170 mm Rotary Table & 5-Axis Cradle"
+          },
+          {
+            "label": "Spindle Taper & Speed",
+            "value": "BT30 / BT40 · 5,000–6,000 RPM (Opt. 24,000–30,000 RPM)"
+          },
+          {
+            "label": "Tool Magazine",
+            "value": "8-Station (540) / 10-Station (650) Servo ATC"
+          },
+          {
+            "label": "Repeatability",
+            "value": "0.01 mm (Engraving Accuracy ±0.02 / Opt. ±0.01 mm)"
+          }
+        ],
+        "compatibility": [
+          "Multi-Face Mold Making",
+          "3D Impellers & Surgical Components",
+          "Complex Angled Drilling"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-540-650-45.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-540/650 4/5-Axis Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-850",
+        "modelButtonLabel": "SZGH-850",
+        "modelNumber": "SZGH-850",
+        "title": "SZGH-850 Heavy-Duty 4/5-Axis Ready CNC Milling Machine (800×500 mm)",
+        "description": "Large-envelope SZGH-850 CNC milling and 4/5-axis rotary-ready machine with 500×800×300 mm travel, 5.5/7.5 kW spindle, 10/12-station ATC, and 3,500 kg anti-deformation base.",
+        "subcategory": "CNC milling machine",
+        "features": [
+          "500 × 800 × 300 mm X/Y/Z travel with 800 × 500 mm working table & 3,500 kg rigid frame",
+          "BT40 spindle (opt. BT30 24,000 RPM electric spindle), 5.5 / 7.5 kW servo spindle motor",
+          "10-station (opt. 12-station) tool magazine with 30/30/25 m/min rapid traverse",
+          "4-axis / 5-axis rotary table ready with 32 mm P-grade ball screws & 30 mm C3 linear rails"
+        ],
+        "specs": [
+          {
+            "label": "X / Y / Z Travel",
+            "value": "500 × 800 × 300 mm (Worktable 800 × 500 mm)"
+          },
+          {
+            "label": "Spindle Taper & Speed",
+            "value": "BT40 · 6,000 RPM (Opt. BT30 24,000 RPM Electric)"
+          },
+          {
+            "label": "Spindle Motor Power",
+            "value": "5.5 kW / 7.5 kW Servo Spindle"
+          },
+          {
+            "label": "Tool Magazine / Rapid",
+            "value": "10/12-Station ATC · Rapid 30 / 30 / 25 m/min"
+          },
+          {
+            "label": "Repeatability",
+            "value": "0.01 mm · Max Drilling Ø30 mm · Milling Ø63 mm"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "2200 × 1850 × 2550 mm · 3,500 kg"
+          }
+        ],
+        "compatibility": [
+          "Large Mold Cavities",
+          "Multi-Face Automotive Parts",
+          "4/5-Axis Production Milling"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-850.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-850 Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      }
+    ],
+    "category": "Machines",
+    "subcategory": "CNC milling machine",
+    "price": 0,
+    "usdEstimate": 0,
+    "inStock": false,
+    "stockStatus": "Pre-Order",
+    "stockCount": 0,
+    "warranty": "1 Year Official SZGH Pakistan Warranty",
+    "defaultImageIndex": 0,
+    "images": [
+      "/products/machines/szgh-540.jpg"
+    ],
+    "imageLabels": [
+      "SZGH-540 Front View"
+    ],
+    "description": "Compact precision CNC milling, drilling, tapping, and engraving machine for copper, iron, aluminum, and stainless steel parts within 500×400 mm.",
+    "features": [
+      "400 × 500 × 200 mm X/Y/Z travel with 500 × 400 mm working surface & 1,900 kg heavy base",
+      "BT30 spindle, 5,000 RPM standard (opt. 9,000 / 30,000 RPM electric spindle), 2.6 kW (opt. 3.9/4.5 kW)",
+      "Taiwan precision P-grade 25 mm ball screws & C3-grade 25 mm linear guide rails",
+      "Optional 6/8-tool magazine & 0.01 mm repeatability with SZGH CNC control & servo package"
+    ],
+    "specs": [
+      {
+        "label": "X / Y / Z Travel",
+        "value": "400 × 500 × 200 mm (Worktable 500 × 400 mm)"
+      },
+      {
+        "label": "Spindle Taper & Speed",
+        "value": "BT30 · 5,000 RPM (Opt. 9,000 / 30,000 RPM Electric)"
+      },
+      {
+        "label": "Spindle Motor Power",
+        "value": "2.6 kW Servo (Opt. 3.9 / 4.5 kW)"
+      },
+      {
+        "label": "Drilling / Tapping Cap.",
+        "value": "Steel Ø10–14 mm / Al Ø14–18 mm · Tap M8–M12"
+      },
+      {
+        "label": "Tool Magazine / Accuracy",
+        "value": "Optional 6/8-Tool ATC · Repeatability 0.01 mm"
+      },
+      {
+        "label": "Dimensions / Weight",
+        "value": "1350 × 1050 × 2050 mm · 1,900 kg"
+      }
+    ],
+    "compatibility": [
+      "Surgical Instrument Milling",
+      "Precision Fixtures & Brass Parts",
+      "Small-Batch Drilling & Tapping"
+    ]
+  },
+  {
+    "id": "series-machine-vmc",
+    "title": "VMC650 & VMC850 Vertical Machining Centers (BT40, 7.5 kW, 16/24-Tool ATC)",
+    "modelNumber": "VMC650",
+    "baseModelNumber": "SZGH VMC Series",
+    "seriesClubName": "SZGH VMC Series",
+    "seriesVariants": [
+      {
+        "id": "prod-machine-vmc650",
+        "modelButtonLabel": "VMC650",
+        "modelNumber": "VMC650",
+        "title": "VMC650 Vertical Machining Center (900×400 mm Table, 16-Tool ATC)",
+        "description": "High-rigidity alloy cast-iron Vertical Machining Center with secondary tempering, Taiwan HIWIN heavy-duty linear guides, BT40 8,000 RPM 7.5 kW spindle, and 16-tool ATC.",
+        "subcategory": "Milling machine center",
+        "features": [
+          "Alloy cast iron body with secondary tempering & original Taiwan HIWIN heavy-duty linear rails",
+          "900 × 400 mm worktable (400 kg max load) with 650 × 400 × 500 mm X/Y/Z travel",
+          "BT40 8,000 RPM belt-type spindle (7.5 kW) & 16-tool ATC (1.8 sec tool exchange)",
+          "Equipped with SZGH CNC controller; optional 4th/5th axis, chip conveyor, oil cooler & probe"
+        ],
+        "specs": [
+          {
+            "label": "Worktable / Max Load",
+            "value": "900 × 400 mm (5–16 T-Slots) · Max Load 400 kg"
+          },
+          {
+            "label": "X / Y / Z Travel",
+            "value": "650 × 400 × 500 mm (Rapid 32 / 32 / 24 m/min)"
+          },
+          {
+            "label": "Spindle Taper & Speed",
+            "value": "BT40 · 8,000 RPM · 7.5 kW Belt-Type (Ø150 mm)"
+          },
+          {
+            "label": "Tool Magazine",
+            "value": "16-Station ATC (1.8 sec Average Tool Change)"
+          },
+          {
+            "label": "Positioning Accuracy",
+            "value": "±0.008 mm · Repeatability ±0.005 mm"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "2200 × 2250 × 2350 mm · 3,400 kg"
+          }
+        ],
+        "compatibility": [
+          "Surgical Forging Dies",
+          "Precision Mold Making",
+          "Automotive & Industrial VMC Production"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/vmc650.jpg"
+        ],
+        "imageLabels": [
+          "VMC650 Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-vmc850",
+        "modelButtonLabel": "VMC850",
+        "modelNumber": "VMC850",
+        "title": "VMC850 Vertical Machining Center (1000×500 mm Table, 24-Tool ATC)",
+        "description": "Heavy-duty Vertical Machining Center featuring 1000×500 mm worktable (500 kg load), 800×500×540 mm travel, 35×35×35 Taiwan HIWIN rails, BT40 8,000 RPM 7.5 kW spindle, and 24-tool ATC.",
+        "subcategory": "Milling machine center",
+        "features": [
+          "Heavy-duty 4,500 kg tempered alloy cast-iron structure with 35×35×35 Taiwan HIWIN linear rails",
+          "1000 × 500 mm worktable (500 kg max load) & 800 × 500 × 540 mm X/Y/Z travel",
+          "High-precision ±0.005 mm positioning / ±0.003 mm repeatability & 24-tool ATC (1.8 sec)",
+          "SZGH CNC system with optional 4th/5th rotary table, chain chip conveyor, oil cooler & Renishaw probe"
+        ],
+        "specs": [
+          {
+            "label": "Worktable / Max Load",
+            "value": "1000 × 500 mm (5–18 T-Slots) · Max Load 500 kg"
+          },
+          {
+            "label": "X / Y / Z Travel",
+            "value": "800 × 500 × 540 mm (Rapid 32 / 32 / 24 m/min)"
+          },
+          {
+            "label": "Spindle Taper & Speed",
+            "value": "BT40 · 8,000 RPM · 7.5 kW Belt-Type (Ø150 mm)"
+          },
+          {
+            "label": "Tool Magazine",
+            "value": "24-Station ATC (1.8 sec Average Tool Change)"
+          },
+          {
+            "label": "Positioning Accuracy",
+            "value": "±0.005 mm · Repeatability ±0.003 mm"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "2700 × 2280 × 2250 mm · 4,500 kg"
+          }
+        ],
+        "compatibility": [
+          "Heavy Die & Mold Machining",
+          "Aerospace & Defense Parts",
+          "High-Volume VMC Production"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/vmc850.jpg"
+        ],
+        "imageLabels": [
+          "VMC850 Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      }
+    ],
+    "category": "Machines",
+    "subcategory": "Milling machine center",
+    "price": 0,
+    "usdEstimate": 0,
+    "inStock": false,
+    "stockStatus": "Pre-Order",
+    "stockCount": 0,
+    "warranty": "1 Year Official SZGH Pakistan Warranty",
+    "defaultImageIndex": 0,
+    "images": [
+      "/products/machines/vmc650.jpg"
+    ],
+    "imageLabels": [
+      "VMC650 Front View"
+    ],
+    "description": "High-rigidity alloy cast-iron Vertical Machining Center with secondary tempering, Taiwan HIWIN heavy-duty linear guides, BT40 8,000 RPM 7.5 kW spindle, and 16-tool ATC.",
+    "features": [
+      "Alloy cast iron body with secondary tempering & original Taiwan HIWIN heavy-duty linear rails",
+      "900 × 400 mm worktable (400 kg max load) with 650 × 400 × 500 mm X/Y/Z travel",
+      "BT40 8,000 RPM belt-type spindle (7.5 kW) & 16-tool ATC (1.8 sec tool exchange)",
+      "Equipped with SZGH CNC controller; optional 4th/5th axis, chip conveyor, oil cooler & probe"
+    ],
+    "specs": [
+      {
+        "label": "Worktable / Max Load",
+        "value": "900 × 400 mm (5–16 T-Slots) · Max Load 400 kg"
+      },
+      {
+        "label": "X / Y / Z Travel",
+        "value": "650 × 400 × 500 mm (Rapid 32 / 32 / 24 m/min)"
+      },
+      {
+        "label": "Spindle Taper & Speed",
+        "value": "BT40 · 8,000 RPM · 7.5 kW Belt-Type (Ø150 mm)"
+      },
+      {
+        "label": "Tool Magazine",
+        "value": "16-Station ATC (1.8 sec Average Tool Change)"
+      },
+      {
+        "label": "Positioning Accuracy",
+        "value": "±0.008 mm · Repeatability ±0.005 mm"
+      },
+      {
+        "label": "Dimensions / Weight",
+        "value": "2200 × 2250 × 2350 mm · 3,400 kg"
+      }
+    ],
+    "compatibility": [
+      "Surgical Forging Dies",
+      "Precision Mold Making",
+      "Automotive & Industrial VMC Production"
+    ]
+  },
+  {
+    "id": "series-machine-gantry-1090",
+    "title": "SZGH-1090 & SZGH-1090D Heavy-Duty CNC Gantry Machining Center (900×1000 mm)",
+    "modelNumber": "SZGH-1090",
+    "baseModelNumber": "SZGH-1090 Gantry Series",
+    "seriesClubName": "SZGH-1090 Gantry Series",
+    "seriesVariants": [
+      {
+        "id": "prod-machine-szgh-1090",
+        "modelButtonLabel": "SZGH-1090 (BT40)",
+        "modelNumber": "SZGH-1090",
+        "title": "SZGH-1090 CNC Gantry Machining Center (BT40, 8,000 RPM, 11/15 kW)",
+        "description": "Heavy-duty 7,500 kg bridge-type CNC Gantry Machining Center with 900×1000 mm worktable (800 kg load), direct-connect BT40 8,000 RPM 11/15 kW mechanical spindle, 13-station servo ATC, and SZGH-1000MDCb-4 controller.",
+        "subcategory": "Milling machine center",
+        "features": [
+          "1,000 mm gantry inner frame with 900 × 1,000 mm worktable & 800 kg max table load",
+          "Direct-connected BT40 mechanical spindle (max 8,000 RPM, 11/15 kW) with 13-station servo ATC",
+          "SZGH-1000MDCb-4 controller with E-panel, SZGH 3.8 kW X/Y & 3.0 kW Z-brake servos",
+          "Taiwan C3-grade Ø40×10 ball screws & P-grade 45 mm roller/ball guide rails"
+        ],
+        "specs": [
+          {
+            "label": "Worktable / Max Load",
+            "value": "900 × 1,000 mm · Max Load 800 kg (1,000 mm Gantry Frame)"
+          },
+          {
+            "label": "X / Y / Z Travel",
+            "value": "900 × 1,000 × 500 mm (Rapid 25 / 25 / 20 m/min)"
+          },
+          {
+            "label": "Spindle Taper & Speed",
+            "value": "BT40 Direct Mechanical · Max 8,000 RPM · 11 / 15 kW"
+          },
+          {
+            "label": "Tool Magazine / Capacity",
+            "value": "13-Station Servo ATC · Steel Drill Ø60 / Tap M24 / Mill Ø80"
+          },
+          {
+            "label": "CNC Control & Servos",
+            "value": "SZGH-1000MDCb-4 (E-Panel) · Repeatability 0.01 mm"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "2600 × 2400 × 3500 mm · ~7,500 kg"
+          }
+        ],
+        "compatibility": [
+          "Large Steel Molds & Dies",
+          "Heavy Machine Frames & Plates",
+          "Industrial Bridge Milling"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-1090.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-1090 Gantry Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      },
+      {
+        "id": "prod-machine-szgh-1090d",
+        "modelButtonLabel": "SZGH-1090D (BT30 24k)",
+        "modelNumber": "SZGH-1090D",
+        "title": "SZGH-1090D High-Speed Electric Spindle Gantry Machining Center (BT30, 24,000 RPM)",
+        "description": "High-speed 7,500 kg CNC Gantry Machining Center fitted with a 24,000 RPM 11 kW BT30 electric spindle, 14-station servo ATC, and 900×1000 mm (800 kg) worktable for high-speed aluminum and precision mold finishing.",
+        "subcategory": "Milling machine center",
+        "features": [
+          "High-speed BT30 24,000 RPM 11 kW electric spindle with 14-station servo tool magazine",
+          "900 × 1,000 mm worktable (800 kg max load) & 900 × 1,000 × 500 mm X/Y/Z travel",
+          "Taiwan C3-grade Ø40×10 ball screws, P-grade 45 mm guide rails & 0.01 mm repeatability",
+          "SZGH-1000MDCb-4 CNC control system with automatic lubrication & full protective guards"
+        ],
+        "specs": [
+          {
+            "label": "Worktable / Max Load",
+            "value": "900 × 1,000 mm · Max Load 800 kg (1,000 mm Gantry Frame)"
+          },
+          {
+            "label": "X / Y / Z Travel",
+            "value": "900 × 1,000 × 500 mm (Rapid 25 / 25 / 20 m/min)"
+          },
+          {
+            "label": "Spindle Taper & Speed",
+            "value": "BT30 High-Speed Electric · Max 24,000 RPM · 11 kW"
+          },
+          {
+            "label": "Tool Magazine / Capacity",
+            "value": "14-Station Servo ATC · Al Drill Ø12 / Tap M10 / Mill Ø40"
+          },
+          {
+            "label": "CNC Control & Servos",
+            "value": "SZGH-1000MDCb-4 (E-Panel) · Repeatability 0.01 mm"
+          },
+          {
+            "label": "Dimensions / Weight",
+            "value": "2600 × 2400 × 3500 mm · ~7,500 kg"
+          }
+        ],
+        "compatibility": [
+          "High-Speed Aluminum Machining",
+          "Graphite & Precision Mold Finishing",
+          "Large-Area Precision Plates"
+        ],
+        "price": 0,
+        "images": [
+          "/products/machines/szgh-1090.jpg"
+        ],
+        "imageLabels": [
+          "SZGH-1090D Gantry Front View"
+        ],
+        "defaultImageIndex": 0,
+        "stockCount": 0,
+        "inStock": false
+      }
+    ],
+    "category": "Machines",
+    "subcategory": "Milling machine center",
+    "price": 0,
+    "usdEstimate": 0,
+    "inStock": false,
+    "stockStatus": "Pre-Order",
+    "stockCount": 0,
+    "warranty": "1 Year Official SZGH Pakistan Warranty",
+    "defaultImageIndex": 0,
+    "images": [
+      "/products/machines/szgh-1090.jpg"
+    ],
+    "imageLabels": [
+      "SZGH-1090 Gantry Front View"
+    ],
+    "description": "Heavy-duty 7,500 kg bridge-type CNC Gantry Machining Center with 900×1000 mm worktable (800 kg load), direct-connect BT40 8,000 RPM 11/15 kW mechanical spindle, 13-station servo ATC, and SZGH-1000MDCb-4 controller.",
+    "features": [
+      "1,000 mm gantry inner frame with 900 × 1,000 mm worktable & 800 kg max table load",
+      "Direct-connected BT40 mechanical spindle (max 8,000 RPM, 11/15 kW) with 13-station servo ATC",
+      "SZGH-1000MDCb-4 controller with E-panel, SZGH 3.8 kW X/Y & 3.0 kW Z-brake servos",
+      "Taiwan C3-grade Ø40×10 ball screws & P-grade 45 mm roller/ball guide rails"
+    ],
+    "specs": [
+      {
+        "label": "Worktable / Max Load",
+        "value": "900 × 1,000 mm · Max Load 800 kg (1,000 mm Gantry Frame)"
+      },
+      {
+        "label": "X / Y / Z Travel",
+        "value": "900 × 1,000 × 500 mm (Rapid 25 / 25 / 20 m/min)"
+      },
+      {
+        "label": "Spindle Taper & Speed",
+        "value": "BT40 Direct Mechanical · Max 8,000 RPM · 11 / 15 kW"
+      },
+      {
+        "label": "Tool Magazine / Capacity",
+        "value": "13-Station Servo ATC · Steel Drill Ø60 / Tap M24 / Mill Ø80"
+      },
+      {
+        "label": "CNC Control & Servos",
+        "value": "SZGH-1000MDCb-4 (E-Panel) · Repeatability 0.01 mm"
+      },
+      {
+        "label": "Dimensions / Weight",
+        "value": "2600 × 2400 × 3500 mm · ~7,500 kg"
+      }
+    ],
+    "compatibility": [
+      "Large Steel Molds & Dies",
+      "Heavy Machine Frames & Plates",
+      "Industrial Bridge Milling"
     ]
   }
 ];
