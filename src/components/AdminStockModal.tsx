@@ -2254,7 +2254,7 @@ export const AdminStockModal: React.FC<AdminStockModalProps> = ({
       'C Panel Price PKR',
       'E Panel Price PKR',
       'Price PKR',
-      'With I/O Board (+22000) PKR',
+      'With I/O Board (+28000) PKR',
       'Stock Qty',
       'Pricing Status',
       'Title',
@@ -2327,7 +2327,7 @@ export const AdminStockModal: React.FC<AdminStockModalProps> = ({
           : '';
       const ioPrice =
         typeof effectiveBasePrice === 'number' && effectiveBasePrice > 0
-          ? effectiveBasePrice + 22000
+          ? effectiveBasePrice + 28000
           : '';
       const inOfficial2026Pdf =
         resolveOfficialRateListPricing({ modelNumber: item.modelNumber }).price !==

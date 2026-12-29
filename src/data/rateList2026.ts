@@ -101,7 +101,7 @@ export function calculateRobotRetailPriceBreakdown(
   };
 }
 
-export const OFFICIAL_IO_BOARD_PRICE_PKR = 22000;
+export const OFFICIAL_IO_BOARD_PRICE_PKR = 28000;
 
 /**
  * Official 2026 SZGH Pakistan Controller Rate List-1 (KH Retail Price Pakistan — Integer PKR)
@@ -482,7 +482,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: 'CNC 2-axis Lathe Controller (8 inch display Without I/O)',
     description:
       'CNC 2 axis lathe controller 8 inch display Without I/O. Economical SZGH-CNC990TDb CNC turning controller featuring 8-inch color LCD, 0.001mm interpolation accuracy, canned turning/threading cycles, and USB program transfer Without I/O.',
-    pricePKR: 117000,
+    pricePKR: 129000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -492,7 +492,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: 'CNC 3-axis Lathe Controller (8 inch display Without I/O)',
     description:
       'CNC 3 axis lathe controller 8 inch display Without I/O. Economical SZGH-CNC990TDb CNC turning controller featuring 8-inch color LCD, 0.001mm interpolation accuracy, canned turning/threading cycles, and USB program transfer Without I/O.',
-    pricePKR: 143000,
+    pricePKR: 151000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -502,7 +502,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: 'CNC 4-axis Lathe Controller (8 inch display Without I/O)',
     description:
       'CNC 4 axis lathe controller 8 inch display Without I/O. Economical SZGH-CNC990TDb CNC turning controller featuring 8-inch color LCD, 0.001mm interpolation accuracy, canned turning/threading cycles, and USB program transfer Without I/O.',
-    pricePKR: 169000,
+    pricePKR: 173000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -514,7 +514,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: 'CNC 2-axis Absolute Lathe Controller (8 inch display Without I/O)',
     description:
       'CNC 2 axis Absolute lathe controller 8 inch display Without I/O. Industrial SZGH-CNC990TDc Absolute CNC turning controller featuring multi-turn Absolute servo encoder support, 8-inch color LCD, real-time toolpath tracking display, and USB DNC interface Without I/O.',
-    pricePKR: 145000,
+    pricePKR: 150000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -524,7 +524,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: 'CNC 3-axis Absolute Lathe Controller (8 inch display Without I/O)',
     description:
       'CNC 3 axis Absolute lathe controller 8 inch display Without I/O. Industrial SZGH-CNC990TDc Absolute CNC turning controller featuring multi-turn Absolute servo encoder support, 8-inch color LCD, real-time toolpath tracking display, and USB DNC interface Without I/O.',
-    pricePKR: 171000,
+    pricePKR: 181000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -534,7 +534,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: 'CNC 4-axis Absolute Lathe Controller (8 inch display Without I/O)',
     description:
       'CNC 4 axis Absolute lathe controller 8 inch display Without I/O. Industrial SZGH-CNC990TDc Absolute CNC turning controller featuring multi-turn Absolute servo encoder support, 8-inch color LCD, real-time toolpath tracking display, and USB DNC interface Without I/O.',
-    pricePKR: 197000,
+    pricePKR: 210000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -546,7 +546,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '2-axis Lathe Controller with (A+B Panel) without I/O',
     description:
       '2-axis lathe with (A+B Panel) without I/O. High-precision SZGH-CNC1000TDb CNC lathe controller with (A+B Panel) without I/O, featuring 8.4-inch color TFT LCD, constant surface speed (G96), and multi-start metric/inch threading.',
-    pricePKR: 145000,
+    pricePKR: 150000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -556,7 +556,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Lathe Controller with (A+B Panel) without I/O',
     description:
       '3-axis lathe with (A+B Panel) without I/O. High-precision SZGH-CNC1000TDb CNC lathe controller with (A+B Panel) without I/O, featuring 8.4-inch color TFT LCD, constant surface speed (G96), and multi-start metric/inch threading.',
-    pricePKR: 171000,
+    pricePKR: 172000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -566,7 +566,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Lathe Controller with (A+B Panel) without I/O',
     description:
       '4-axis lathe with (A+B Panel) without I/O. High-precision SZGH-CNC1000TDb CNC lathe controller with (A+B Panel) without I/O, featuring 8.4-inch color TFT LCD, constant surface speed (G96), and multi-start metric/inch threading.',
-    pricePKR: 197000,
+    pricePKR: 210000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -576,7 +576,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Lathe Controller with (A+B Panel) without I/O',
     description:
       '5-axis lathe with (A+B Panel) without I/O. High-precision SZGH-CNC1000TDb CNC lathe controller with (A+B Panel) without I/O, featuring 8.4-inch color TFT LCD, constant surface speed (G96), and multi-start metric/inch threading.',
-    pricePKR: 262000,
+    pricePKR: 278000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -588,7 +588,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '2-axis Lathe Controller with (C+E Panel) without I/O',
     description:
       '2-axis lathe with (C+E Panel) without I/O. High-precision SZGH-CNC1000TDb CNC lathe controller with (C+E Panel) without I/O, featuring 8.4-inch color TFT LCD, constant surface speed (G96), and tactile rotary feed/spindle override dials.',
-    pricePKR: 162000,
+    pricePKR: 171000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -598,7 +598,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Lathe Controller with (C+E Panel) without I/O',
     description:
       '3-axis lathe with (C+E Panel) without I/O. High-precision SZGH-CNC1000TDb CNC lathe controller with (C+E Panel) without I/O, featuring 8.4-inch color TFT LCD, constant surface speed (G96), and tactile rotary feed/spindle override dials.',
-    pricePKR: 187000,
+    pricePKR: 209000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -608,7 +608,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Lathe Controller with (C+E Panel) without I/O',
     description:
       '4-axis lathe with (C+E Panel) without I/O. High-precision SZGH-CNC1000TDb CNC lathe controller with (C+E Panel) without I/O, featuring 8.4-inch color TFT LCD, constant surface speed (G96), and tactile rotary feed/spindle override dials.',
-    pricePKR: 213000,
+    pricePKR: 229000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -618,7 +618,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Lathe Controller with (C+E Panel) without I/O',
     description:
       '5-axis lathe with (C+E Panel) without I/O. High-precision SZGH-CNC1000TDb CNC lathe controller with (C+E Panel) without I/O, featuring 8.4-inch color TFT LCD, constant surface speed (G96), and tactile rotary feed/spindle override dials.',
-    pricePKR: 278000,
+    pricePKR: 304000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -630,7 +630,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '2-axis Absolute Lathe Controller with (A+B Panel) without I/O',
     description:
       '2-axis Absolute Lathe with (A+B Panel) without I/O. High-precision SZGH-CNC1000TDc Absolute CNC lathe controller with (A+B Panel) without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and constant surface speed (G96).',
-    pricePKR: 167000,
+    pricePKR: 171000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -640,7 +640,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Absolute Lathe Controller with (A+B Panel) without I/O',
     description:
       '3-axis Absolute Lathe with (A+B Panel) without I/O. High-precision SZGH-CNC1000TDc Absolute CNC lathe controller with (A+B Panel) without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and constant surface speed (G96).',
-    pricePKR: 193000,
+    pricePKR: 209000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -650,7 +650,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Absolute Lathe Controller with (A+B Panel) without I/O',
     description:
       '4-axis Absolute Lathe with (A+B Panel) without I/O. High-precision SZGH-CNC1000TDc Absolute CNC lathe controller with (A+B Panel) without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and constant surface speed (G96).',
-    pricePKR: 219000,
+    pricePKR: 229000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -660,7 +660,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Absolute Lathe Controller with (A+B Panel) without I/O',
     description:
       '5-axis Absolute Lathe with (A+B Panel) without I/O. High-precision SZGH-CNC1000TDc Absolute CNC lathe controller with (A+B Panel) without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and constant surface speed (G96).',
-    pricePKR: 278000,
+    pricePKR: 304000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -672,7 +672,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '2-axis Absolute Lathe Controller with (C+E Panel) without I/O',
     description:
       '2-axis Absolute Lathe with (C+E Panel) without I/O. High-precision SZGH-CNC1000TDc Absolute CNC lathe controller with (C+E Panel) without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and rotary feed/spindle override dials.',
-    pricePKR: 191000,
+    pricePKR: 208000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -682,7 +682,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Absolute Lathe Controller with (C+E Panel) without I/O',
     description:
       '3-axis Absolute Lathe with (C+E Panel) without I/O. High-precision SZGH-CNC1000TDc Absolute CNC lathe controller with (C+E Panel) without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and rotary feed/spindle override dials.',
-    pricePKR: 217000,
+    pricePKR: 228000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -692,7 +692,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Absolute Lathe Controller with (C+E Panel) without I/O',
     description:
       '4-axis Absolute Lathe with (C+E Panel) without I/O. High-precision SZGH-CNC1000TDc Absolute CNC lathe controller with (C+E Panel) without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and rotary feed/spindle override dials.',
-    pricePKR: 243000,
+    pricePKR: 252000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -702,7 +702,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Absolute Lathe Controller with (C+E Panel) without I/O',
     description:
       '5-axis Absolute Lathe with (C+E Panel) without I/O. High-precision SZGH-CNC1000TDc Absolute CNC lathe controller with (C+E Panel) without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and rotary feed/spindle override dials.',
-    pricePKR: 293496,
+    pricePKR: 330000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -714,7 +714,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '2-axis Vertical Lathe Controller with (A+B Panel) without I/O',
     description:
       '2-axis vertical Lathe with (A+B Panel) without I/O. Industrial SZGH-CNC1500TDb vertical CNC lathe controller with (A+B Panel) without I/O, engineered for vertical turning lathes and heavy turning centers.',
-    pricePKR: 170000,
+    pricePKR: 171000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -724,7 +724,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Vertical Lathe Controller with (A+B Panel) without I/O',
     description:
       '3-axis vertical Lathe with (A+B Panel) without I/O. Industrial SZGH-CNC1500TDb vertical CNC lathe controller with (A+B Panel) without I/O, engineered for vertical turning lathes and heavy turning centers.',
-    pricePKR: 196000,
+    pricePKR: 201000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -734,7 +734,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Vertical Lathe Controller with (A+B Panel) without I/O',
     description:
       '4-axis vertical Lathe with (A+B Panel) without I/O. Industrial SZGH-CNC1500TDb vertical CNC lathe controller with (A+B Panel) without I/O, engineered for vertical turning lathes and heavy turning centers.',
-    pricePKR: 222000,
+    pricePKR: 229000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -744,7 +744,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Vertical Lathe Controller with (A+B Panel) without I/O',
     description:
       '5-axis vertical Lathe with (A+B Panel) without I/O. Industrial SZGH-CNC1500TDb vertical CNC lathe controller with (A+B Panel) without I/O, engineered for vertical turning lathes and heavy turning centers.',
-    pricePKR: 248000,
+    pricePKR: 304000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -756,7 +756,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '2-axis Absolute Lathe Vertical Controller with (A+B Panel) Without I/O',
     description:
       '2-axis Absolute Lathe vertical with (A+B Panel) Without I/O. High-precision SZGH-CNC1500TDc Absolute vertical CNC lathe controller with (A+B Panel) Without I/O, featuring multi-turn Absolute encoder support for vertical turning centers.',
-    pricePKR: 191000,
+    pricePKR: 208000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -766,7 +766,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Absolute Lathe Vertical Controller with (A+B Panel) Without I/O',
     description:
       '3-axis Absolute Lathe vertical with (A+B Panel) Without I/O. High-precision SZGH-CNC1500TDc Absolute vertical CNC lathe controller with (A+B Panel) Without I/O, featuring multi-turn Absolute encoder support for vertical turning centers.',
-    pricePKR: 217000,
+    pricePKR: 228000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -776,7 +776,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Absolute Lathe Vertical Controller with (A+B Panel) Without I/O',
     description:
       '4-axis Absolute Lathe vertical with (A+B Panel) Without I/O. High-precision SZGH-CNC1500TDc Absolute vertical CNC lathe controller with (A+B Panel) Without I/O, featuring multi-turn Absolute encoder support for vertical turning centers.',
-    pricePKR: 243000,
+    pricePKR: 252000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -786,7 +786,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Absolute Lathe Vertical Controller with (A+B Panel) Without I/O',
     description:
       '5-axis Absolute Lathe vertical with (A+B Panel) Without I/O. High-precision SZGH-CNC1500TDc Absolute vertical CNC lathe controller with (A+B Panel) Without I/O, featuring multi-turn Absolute encoder support for vertical turning centers.',
-    pricePKR: 300000,
+    pricePKR: 330000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Lathe controller',
@@ -798,7 +798,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Milling Controller without panel Without I/O',
     description:
       '3-axis milling without panel Without I/O. Compact SZGH-CNC990MDb CNC milling and drilling controller without panel and Without I/O, featuring 8-inch color LCD, high-speed look-ahead interpolation, and USB DNC drip-feeding.',
-    pricePKR: 146000,
+    pricePKR: 151000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -808,7 +808,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Milling Controller without panel Without I/O',
     description:
       '4-axis milling without panel Without I/O. Compact SZGH-CNC990MDb CNC milling and drilling controller without panel and Without I/O, featuring 8-inch color LCD, high-speed look-ahead interpolation, and USB DNC drip-feeding.',
-    pricePKR: 172000,
+    pricePKR: 173000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -820,7 +820,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Absolute Milling Controller without panel Without I/O',
     description:
       '3-axis Absolute milling without panel Without I/O. High-performance SZGH-CNC990MDc Absolute CNC milling and drilling controller without panel and Without I/O, featuring multi-turn Absolute servo encoder support, 8-inch color LCD, real-time toolpath tracking, and USB DNC drip-feeding.',
-    pricePKR: 171000,
+    pricePKR: 172000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -830,7 +830,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Absolute Milling Controller without panel Without I/O',
     description:
       '4-axis Absolute milling without panel Without I/O. High-performance SZGH-CNC990MDc Absolute CNC milling and drilling controller without panel and Without I/O, featuring multi-turn Absolute servo encoder support, 8-inch color LCD, real-time toolpath tracking, and USB DNC drip-feeding.',
-    pricePKR: 197000,
+    pricePKR: 202000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -842,7 +842,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Milling Controller with (A+B Panel) Without I/O',
     description:
       '3-axis Milling with (A+B Panel) Without I/O. Industrial SZGH-CNC1000MDb CNC milling and drilling controller with (A+B Panel) Without I/O, featuring 8.4-inch color TFT LCD, simultaneous linear/circular/helical interpolation, and USB DNC interface.',
-    pricePKR: 171000,
+    pricePKR: 172000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -852,7 +852,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Milling Controller with (A+B Panel) Without I/O',
     description:
       '4-axis Milling with (A+B Panel) Without I/O. Industrial SZGH-CNC1000MDb CNC milling and drilling controller with (A+B Panel) Without I/O, featuring 8.4-inch color TFT LCD, simultaneous linear/circular/helical interpolation, and USB DNC interface.',
-    pricePKR: 197000,
+    pricePKR: 202000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -862,7 +862,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Milling Controller with (A+B Panel) Without I/O',
     description:
       '5-axis Milling with (A+B Panel) Without I/O. Industrial SZGH-CNC1000MDb CNC milling and drilling controller with (A+B Panel) Without I/O, featuring 8.4-inch color TFT LCD, simultaneous linear/circular/helical interpolation, and USB DNC interface.',
-    pricePKR: 263730,
+    pricePKR: 278000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -874,7 +874,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Milling Controller with (C+E Panel) Without I/O',
     description:
       '3-axis Milling with (C+E Panel) Without I/O. Industrial SZGH-CNC1000MDb CNC milling and drilling controller with (C+E Panel) Without I/O, featuring 8.4-inch color TFT LCD, rotary feed/spindle override dials, and USB DNC interface.',
-    pricePKR: 187000,
+    pricePKR: 201000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -884,7 +884,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Milling Controller with (C+E Panel) Without I/O',
     description:
       '4-axis Milling with (C+E Panel) Without I/O. Industrial SZGH-CNC1000MDb CNC milling and drilling controller with (C+E Panel) Without I/O, featuring 8.4-inch color TFT LCD, rotary feed/spindle override dials, and USB DNC interface.',
-    pricePKR: 212000,
+    pricePKR: 229000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -894,7 +894,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Milling Controller with (C+E Panel) Without I/O',
     description:
       '5-axis Milling with (C+E Panel) Without I/O. Industrial SZGH-CNC1000MDb CNC milling and drilling controller with (C+E Panel) Without I/O, featuring 8.4-inch color TFT LCD, rotary feed/spindle override dials, and USB DNC interface.',
-    pricePKR: 278000,
+    pricePKR: 304000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -906,7 +906,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Absolute Milling Controller without panel Without I/O (A+B Panel)',
     description:
       '3-axis Absolute milling without panel Without I/O (A+B Panel). High-performance SZGH-CNC1000MDc Absolute CNC milling and drilling controller (A+B Panel) Without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and real-time 3D toolpath tracking.',
-    pricePKR: 192000,
+    pricePKR: 201000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -916,7 +916,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Absolute Milling Controller without panel Without I/O (A+B Panel)',
     description:
       '4-axis Absolute milling without panel Without I/O (A+B Panel). High-performance SZGH-CNC1000MDc Absolute CNC milling and drilling controller (A+B Panel) Without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and real-time 3D toolpath tracking.',
-    pricePKR: 218000,
+    pricePKR: 229000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -926,7 +926,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Absolute Milling Controller without panel Without I/O (A+B Panel)',
     description:
       '5-axis Absolute milling without panel Without I/O (A+B Panel). High-performance SZGH-CNC1000MDc Absolute CNC milling and drilling controller (A+B Panel) Without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and real-time 3D toolpath tracking.',
-    pricePKR: 284000,
+    pricePKR: 304000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -938,7 +938,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Absolute Milling Controller without panel Without I/O (C+E Panel)',
     description:
       '3-axis Absolute milling without panel Without I/O (C+E Panel). High-performance SZGH-CNC1000MDc Absolute CNC milling and drilling controller (C+E Panel) Without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and real-time 3D toolpath tracking.',
-    pricePKR: 217000,
+    pricePKR: 228000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -948,7 +948,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Absolute Milling Controller without panel Without I/O (C+E Panel)',
     description:
       '4-axis Absolute milling without panel Without I/O (C+E Panel). High-performance SZGH-CNC1000MDc Absolute CNC milling and drilling controller (C+E Panel) Without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and real-time 3D toolpath tracking.',
-    pricePKR: 242000,
+    pricePKR: 252000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -958,7 +958,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Absolute Milling Controller without panel Without I/O (C+E Panel)',
     description:
       '5-axis Absolute milling without panel Without I/O (C+E Panel). High-performance SZGH-CNC1000MDc Absolute CNC milling and drilling controller (C+E Panel) Without I/O, featuring multi-turn Absolute encoder support, 8.4-inch color TFT LCD, and real-time 3D toolpath tracking.',
-    pricePKR: 350000,
+    pricePKR: 330000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -970,7 +970,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Milling Controller without panel Without I/O (A+B Panel)',
     description:
       '3-axis milling without panel Without I/O (A+B Panel). Industrial SZGH-CNC1500MDb CNC milling and drilling controller (A+B Panel) Without I/O, featuring high-speed interpolation, real-time toolpath tracking, and USB DNC interface.',
-    pricePKR: 192000,
+    pricePKR: 201000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -980,7 +980,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Milling Controller without panel Without I/O (A+B Panel)',
     description:
       '4-axis milling without panel Without I/O (A+B Panel). Industrial SZGH-CNC1500MDb CNC milling and drilling controller (A+B Panel) Without I/O, featuring high-speed interpolation, real-time toolpath tracking, and USB DNC interface.',
-    pricePKR: 218000,
+    pricePKR: 229000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -990,7 +990,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Milling Controller without panel Without I/O (A+B Panel)',
     description:
       '5-axis milling without panel Without I/O (A+B Panel). Industrial SZGH-CNC1500MDb CNC milling and drilling controller (A+B Panel) Without I/O, featuring high-speed interpolation, real-time toolpath tracking, and USB DNC interface.',
-    pricePKR: 283444,
+    pricePKR: 302000,
     isAbsolute: false,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1002,7 +1002,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Absolute Milling Vertical Controller without panel Without I/O (A+B Panel)',
     description:
       '3-axis Absolute milling Vertical without panel Without I/O (A+B Panel). High-precision SZGH-CNC1500MDc Absolute vertical CNC milling controller (A+B Panel) Without I/O, featuring multi-turn Absolute servo encoder support for vertical milling machines.',
-    pricePKR: 217000,
+    pricePKR: 229000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1012,7 +1012,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Absolute Milling Vertical Controller without panel Without I/O (A+B Panel)',
     description:
       '4-axis Absolute milling Vertical without panel Without I/O (A+B Panel). High-precision SZGH-CNC1500MDc Absolute vertical CNC milling controller (A+B Panel) Without I/O, featuring multi-turn Absolute servo encoder support for vertical milling machines.',
-    pricePKR: 242000,
+    pricePKR: 252000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1022,7 +1022,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Absolute Milling Vertical Controller without panel Without I/O (A+B Panel)',
     description:
       '5-axis Absolute milling Vertical without panel Without I/O (A+B Panel). High-precision SZGH-CNC1500MDc Absolute vertical CNC milling controller (A+B Panel) Without I/O, featuring multi-turn Absolute servo encoder support for vertical milling machines.',
-    pricePKR: 350000,
+    pricePKR: 330000,
     isAbsolute: true,
     supportsATC: false,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1044,7 +1044,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Milling Controller, ATC Support, without panel Without I/O (C+E Panel)',
     description:
       '4-axis milling, ATC Support, without panel Without I/O (C+E Panel). Industrial SZGH-CNC1000MDcb CNC milling and machining center controller (C+E Panel) Without I/O, featuring full Automatic Tool Changer (ATC) PLC support, 8.4-inch color TFT LCD, and real-time 3D toolpath tracking.',
-    pricePKR: 263000,
+    pricePKR: 277800,
     isAbsolute: false,
     supportsATC: true,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1054,7 +1054,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Milling Controller, ATC Support, without panel Without I/O (C+E Panel)',
     description:
       '5-axis milling, ATC Support, without panel Without I/O (C+E Panel). Industrial SZGH-CNC1000MDcb CNC milling and machining center controller (C+E Panel) Without I/O, featuring full Automatic Tool Changer (ATC) PLC support, 8.4-inch color TFT LCD, and real-time 3D toolpath tracking.',
-    pricePKR: 370000,
+    pricePKR: 363000,
     isAbsolute: false,
     supportsATC: true,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1066,7 +1066,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Absolute Milling Controller, ATC Support, without panel Without I/O (C+E Panel)',
     description:
       '3-axis Absolute milling, ATC Support, without panel Without I/O (C+E Panel). High-performance SZGH-CNC1000MDcb(H) Absolute CNC milling and machining center controller (C+E Panel) Without I/O, featuring multi-turn Absolute encoder support and full Automatic Tool Changer (ATC) PLC support.',
-    pricePKR: 262730,
+    pricePKR: 277800,
     isAbsolute: true,
     supportsATC: true,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1076,7 +1076,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Absolute Milling Controller, ATC Support, without panel Without I/O (C+E Panel)',
     description:
       '4-axis Absolute milling, ATC Support, without panel Without I/O (C+E Panel). High-performance SZGH-CNC1000MDcb(H) Absolute CNC milling and machining center controller (C+E Panel) Without I/O, featuring multi-turn Absolute encoder support and full Automatic Tool Changer (ATC) PLC support.',
-    pricePKR: 287730,
+    pricePKR: 329000,
     isAbsolute: true,
     supportsATC: true,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1086,7 +1086,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Absolute Milling Controller, ATC Support, without panel Without I/O (C+E Panel)',
     description:
       '5-axis Absolute milling, ATC Support, without panel Without I/O (C+E Panel). High-performance SZGH-CNC1000MDcb(H) Absolute CNC milling and machining center controller (C+E Panel) Without I/O, featuring multi-turn Absolute encoder support and full Automatic Tool Changer (ATC) PLC support.',
-    pricePKR: 347649,
+    pricePKR: 378000,
     isAbsolute: true,
     supportsATC: true,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1098,7 +1098,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '3-axis Absolute Milling Vertical Controller, ATC Support, without panel Without I/O (C Panel)',
     description:
       '3-axis Absolute milling Vertical, ATC support, without panel Without I/O (C Panel). Flagship SZGH-CNC1500MDcb Absolute vertical CNC milling and machining center controller (C Panel) Without I/O, featuring multi-turn Absolute encoder support and full Automatic Tool Changer (ATC) PLC support.',
-    pricePKR: 241298,
+    pricePKR: 257000,
     isAbsolute: true,
     supportsATC: true,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1108,7 +1108,7 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '4-axis Absolute Milling Vertical Controller, ATC Support, without panel Without I/O (C Panel)',
     description:
       '4-axis Absolute milling Vertical, ATC support, without panel Without I/O (C Panel). Flagship SZGH-CNC1500MDcb Absolute vertical CNC milling and machining center controller (C Panel) Without I/O, featuring multi-turn Absolute encoder support and full Automatic Tool Changer (ATC) PLC support.',
-    pricePKR: 266298,
+    pricePKR: 277800,
     isAbsolute: true,
     supportsATC: true,
     subcategory: 'Drilling and milling machine CNC controller',
@@ -1118,10 +1118,54 @@ export const CONTROLLER_RATE_LIST_2026: ControllerRateRow[] = [
     spec: '5-axis Absolute Milling Vertical Controller, ATC Support, without panel Without I/O (C Panel)',
     description:
       '5-axis Absolute milling Vertical, ATC support, without panel Without I/O (C Panel). Flagship SZGH-CNC1500MDcb Absolute vertical CNC milling and machining center controller (C Panel) Without I/O, featuring multi-turn Absolute encoder support and full Automatic Tool Changer (ATC) PLC support.',
-    pricePKR: 347649,
+    pricePKR: 363000,
     isAbsolute: true,
     supportsATC: true,
     subcategory: 'Drilling and milling machine CNC controller',
+  },
+
+  // CNC1500MDcb(H) (C+E Panel) (3..5-axis Absolute milling, ATC Support, without panel Without I/O)
+  {
+    modelNumber: 'SZGH-CNC1500MDcb-3(H) (C+E Panel)',
+    spec: '3-axis Absolute Milling Controller, ATC Support, without panel Without I/O (C+E Panel)',
+    description:
+      '3-axis Absolute milling, ATC Support, without panel Without I/O (C+E Panel). Flagship SZGH-CNC1500MDcb(H) Absolute CNC milling and machining center controller (C+E Panel) Without I/O, featuring multi-turn Absolute encoder support and full Automatic Tool Changer (ATC) PLC support.',
+    pricePKR: 258000,
+    isAbsolute: true,
+    supportsATC: true,
+    subcategory: 'Drilling and milling machine CNC controller',
+  },
+  {
+    modelNumber: 'SZGH-CNC1500MDcb-4(H) (C+E Panel)',
+    spec: '4-axis Absolute Milling Controller, ATC Support, without panel Without I/O (C+E Panel)',
+    description:
+      '4-axis Absolute milling, ATC Support, without panel Without I/O (C+E Panel). Flagship SZGH-CNC1500MDcb(H) Absolute CNC milling and machining center controller (C+E Panel) Without I/O, featuring multi-turn Absolute encoder support and full Automatic Tool Changer (ATC) PLC support.',
+    pricePKR: 278800,
+    isAbsolute: true,
+    supportsATC: true,
+    subcategory: 'Drilling and milling machine CNC controller',
+  },
+  {
+    modelNumber: 'SZGH-CNC1500MDcb-5(H) (C+E Panel)',
+    spec: '5-axis Absolute Milling Controller, ATC Support, without panel Without I/O (C+E Panel)',
+    description:
+      '5-axis Absolute milling, ATC Support, without panel Without I/O (C+E Panel). Flagship SZGH-CNC1500MDcb(H) Absolute CNC milling and machining center controller (C+E Panel) Without I/O, featuring multi-turn Absolute encoder support and full Automatic Tool Changer (ATC) PLC support.',
+    pricePKR: 363000,
+    isAbsolute: true,
+    supportsATC: true,
+    subcategory: 'Drilling and milling machine CNC controller',
+  },
+
+  // CNC20000TDb-3/3 (20i) (Dual-channel 3+3-axis lathe controller, with A+B Panel)
+  {
+    modelNumber: 'SZGH-20000TDb-3/3 (20i) (A+B Panel)',
+    spec: 'Dual-Channel 3+3-Axis CNC Lathe Controller (20i), Channel 1: 3-Axis, Channel 2: 3-Axis Pulse Out (A+B Panel)',
+    description:
+      'Dual-channel 3+3-axis CNC lathe controller (20i), Channel 1: 3-axis, Channel 2: 3-axis pulse out, with A+B Panel. Industrial SZGH-20000TDb-3/3 (20i) dual-channel CNC turning controller engineered for twin-turret and multi-spindle lathes with Automatic Tool Changer (ATC) PLC support.',
+    pricePKR: 477310,
+    isAbsolute: true,
+    supportsATC: true,
+    subcategory: 'Lathe controller',
   },
 ];
 
@@ -1148,7 +1192,7 @@ export function buildControllerFeatures(row: ControllerRateRow): string[] {
 
   features.push(
     'Front USB flash program transfer, RS232/RS485 DNC communication, and MPG handwheel interface',
-    'Compatible with Without I/O and With I/O (+PKR 22,000) expansion board configurations'
+    'Compatible with Without I/O and With I/O (+PKR 28,000) expansion board configurations'
   );
 
   return features;
@@ -1158,54 +1202,54 @@ export function buildControllerFeatures(row: ControllerRateRow): string[] {
  * Official SZGH Pakistan "Servo Motor Drive Rate List" (48 Servo Motor Models & 27 Servo Drive Models)
  */
 export const SERVO_MOTOR_RATE_LIST_2026: ServoMotorRateRow[] = [
-  { modelNumber: 'SZGH-04005D', spec: '50W,0.16NM,3000RPM', basePricePKR: 33414.75, baseDealerPricePKR: 32964.75, brakePricePKR: 56538.75, brakeDealerPricePKR: 56088.75, absolutePricePKR: 70074.75, absoluteDealerPricePKR: 69624.75 },
-  { modelNumber: 'SZGH-04010D', spec: '100W,0.32NM,3000RPM', basePricePKR: 37491.00, baseDealerPricePKR: 37076.00, brakePricePKR: 60615.00, brakeDealerPricePKR: 60200.00, absolutePricePKR: 74151.00, absoluteDealerPricePKR: 73736.00 },
-  { modelNumber: 'SZGH-06020DC', spec: '200W,0.637NM,3000RPM', basePricePKR: 29575.26, baseDealerPricePKR: 28925.26, brakePricePKR: 52699.26, brakeDealerPricePKR: 52049.26, absolutePricePKR: 66235.26, absoluteDealerPricePKR: 65585.26 },
-  { modelNumber: 'SZGH-06040DC', spec: '400,1.27NM,3000RPM', basePricePKR: 31393.35, baseDealerPricePKR: 30393.35, brakePricePKR: 54517.35, brakeDealerPricePKR: 53517.35, absolutePricePKR: 68053.35, absoluteDealerPricePKR: 67053.35 },
-  { modelNumber: 'SZGH-06060DC', spec: '600W,1.91NM,3000RPM', basePricePKR: 39557.88, baseDealerPricePKR: 38307.88, brakePricePKR: 62681.88, brakeDealerPricePKR: 61431.88, absolutePricePKR: 76217.88, absoluteDealerPricePKR: 74967.88 },
-  { modelNumber: 'SZGH-08040DC', spec: '80mm flange,400W,1.27NM,3000RPM', basePricePKR: 36493.80, baseDealerPricePKR: 34743.80, brakePricePKR: 59617.80, brakeDealerPricePKR: 57867.80, absolutePricePKR: 73153.80, absoluteDealerPricePKR: 71403.80 },
-  { modelNumber: 'SZGH-08075BC', spec: '80 flange 750W,3.5NM,2000RPM', basePricePKR: 43815.15, baseDealerPricePKR: 41815.15, brakePricePKR: 66939.15, brakeDealerPricePKR: 64939.15, absolutePricePKR: 80475.15, absoluteDealerPricePKR: 78475.15 },
-  { modelNumber: 'SZGH-08075DC', spec: '80 flange 750W,2.4NM,3000RPM', basePricePKR: 36339.48, baseDealerPricePKR: 34839.48, brakePricePKR: 59463.48, brakeDealerPricePKR: 57963.48, absolutePricePKR: 72999.48, absoluteDealerPricePKR: 71499.48 },
-  { modelNumber: 'SZGH-08100CC', spec: '1000W,4NM,2500RPM', basePricePKR: 56895.60, baseDealerPricePKR: 52145.60, brakePricePKR: 80019.60, brakeDealerPricePKR: 75269.60, absolutePricePKR: 93555.60, absoluteDealerPricePKR: 88805.60 },
-  { modelNumber: 'SZGH-09075BC', spec: '90 flange730W,3.5NM,2000RPM', basePricePKR: 43815.15, baseDealerPricePKR: 41815.15, brakePricePKR: 66939.15, brakeDealerPricePKR: 64939.15, absolutePricePKR: 80475.15, absoluteDealerPricePKR: 78475.15 },
-  { modelNumber: 'SZGH-09075DC', spec: '90 flange 750W,2.4NM,3000RPM', basePricePKR: 39331.98, baseDealerPricePKR: 37081.98, brakePricePKR: 62455.98, brakeDealerPricePKR: 60205.98, absolutePricePKR: 75991.98, absoluteDealerPricePKR: 73741.98 },
-  { modelNumber: 'SZGH-09100CC', spec: '1000W,4NM,2500RPM', basePricePKR: 47918.10, baseDealerPricePKR: 45418.10, brakePricePKR: 71042.10, brakeDealerPricePKR: 68542.10, absolutePricePKR: 84578.10, absoluteDealerPricePKR: 82078.10 },
-  { modelNumber: 'SZGH-11060DC', spec: '110 mm flange 600W,2 NM,3000RPM', basePricePKR: 48185.37, baseDealerPricePKR: 45935.37, brakePricePKR: 71309.37, brakeDealerPricePKR: 69059.37, absolutePricePKR: 84845.37, absoluteDealerPricePKR: 82595.37 },
-  { modelNumber: 'SZGH-11080DC', spec: '110mm flange 800W,4NM,2000RPM', basePricePKR: 50026.05, baseDealerPricePKR: 47526.05, brakePricePKR: 73150.05, brakeDealerPricePKR: 70650.05, absolutePricePKR: 86686.05, absoluteDealerPricePKR: 84186.05 },
-  { modelNumber: 'SZGH-11120BC', spec: '1200W,6NM,2000RPM', basePricePKR: 53018.55, baseDealerPricePKR: 49768.55, brakePricePKR: 76142.55, brakeDealerPricePKR: 72892.55, absolutePricePKR: 89678.55, absoluteDealerPricePKR: 86428.55 },
-  { modelNumber: 'SZGH-11120DC', spec: '1200W,4NM,3000RPM', basePricePKR: 53018.55, baseDealerPricePKR: 49768.55, brakePricePKR: 76142.55, brakeDealerPricePKR: 72892.55, absolutePricePKR: 89678.55, absoluteDealerPricePKR: 86428.55 },
-  { modelNumber: 'SZGH-11150DC', spec: '1.5KW,5NM,', basePricePKR: 59959.68, baseDealerPricePKR: 55709.68, brakePricePKR: 83083.68, brakeDealerPricePKR: 78833.68, absolutePricePKR: 96619.68, absoluteDealerPricePKR: 92369.68 },
-  { modelNumber: 'SZGH-11180DC', spec: '1800W,6NM,3000RPM', basePricePKR: 79292.40, baseDealerPricePKR: 71042.40, brakePricePKR: 102416.40, brakeDealerPricePKR: 94166.40, absolutePricePKR: 115952.40, absoluteDealerPricePKR: 107702.40 },
-  { modelNumber: 'SZGH-13100AC', spec: '1.0kw,10NM,1000rpm', basePricePKR: 76751.70, baseDealerPricePKR: 71251.70, brakePricePKR: 99875.70, brakeDealerPricePKR: 94375.70, absolutePricePKR: 113411.70, absoluteDealerPricePKR: 107911.70 },
-  { modelNumber: 'SZGH-13100CC', spec: '1kw,4NM, 2500rpm', basePricePKR: 62026.26, baseDealerPricePKR: 58526.26, brakePricePKR: 85150.26, brakeDealerPricePKR: 81650.26, absolutePricePKR: 98686.26, absoluteDealerPricePKR: 95186.26 },
-  { modelNumber: 'SZGH-13130CC', spec: '1.3kw,5Nm,2500rpm', basePricePKR: 69614.88, baseDealerPricePKR: 66114.88, brakePricePKR: 92738.88, brakeDealerPricePKR: 89238.88, absolutePricePKR: 106274.88, absoluteDealerPricePKR: 102774.88 },
-  { modelNumber: 'SZGH-13150AC', spec: '1.5kw,10NM, 1500rpm', basePricePKR: 76751.70, baseDealerPricePKR: 71251.70, brakePricePKR: 99875.70, brakeDealerPricePKR: 94375.70, absolutePricePKR: 113411.70, absoluteDealerPricePKR: 107911.70 },
-  { modelNumber: 'SZGH-13150CC', spec: '1.5kw,6NM, 2500rpm', basePricePKR: 62962.18, baseDealerPricePKR: 54962.18, brakePricePKR: 86086.18, brakeDealerPricePKR: 78086.18, absolutePricePKR: 99622.18, absoluteDealerPricePKR: 91622.18 },
-  { modelNumber: 'SZGH-13200BC', spec: '2KW,2000rpm,10NM', basePricePKR: 74766.70, baseDealerPricePKR: 66766.70, brakePricePKR: 97890.70, brakeDealerPricePKR: 89890.70, absolutePricePKR: 111426.70, absoluteDealerPricePKR: 103426.70 },
-  { modelNumber: 'SZGH-13200CC', spec: '2kw,7.7NM, 2500rpm', basePricePKR: 68442.85, baseDealerPricePKR: 60442.85, brakePricePKR: 91566.85, brakeDealerPricePKR: 83566.85, absolutePricePKR: 105102.85, absoluteDealerPricePKR: 97102.85 },
-  { modelNumber: 'SZGH-13230AC', spec: '2.3kw,15NM,1500rpm', basePricePKR: 93565.55, baseDealerPricePKR: 80565.55, brakePricePKR: 116689.55, brakeDealerPricePKR: 103689.55, absolutePricePKR: 130225.55, absoluteDealerPricePKR: 117225.55 },
-  { modelNumber: 'SZGH-13260CC', spec: '2.6kw, 10NM, 2500rpm', basePricePKR: 81004.20, baseDealerPricePKR: 70504.20, brakePricePKR: 104128.20, brakeDealerPricePKR: 93628.20, absolutePricePKR: 117664.20, absoluteDealerPricePKR: 107164.20 },
-  { modelNumber: 'SZGH-13300CC', spec: '3KW,15NM 2000rpm', basePricePKR: 92318.05, baseDealerPricePKR: 79818.05, brakePricePKR: 115442.05, brakeDealerPricePKR: 102942.05, absolutePricePKR: 128978.05, absoluteDealerPricePKR: 116478.05 },
-  { modelNumber: 'SZGH-13380CC', spec: '3.8kw,15NM,2500rpm', basePricePKR: 92318.05, baseDealerPricePKR: 79818.05, brakePricePKR: 115442.05, brakeDealerPricePKR: 102942.05, absolutePricePKR: 128978.05, absoluteDealerPricePKR: 116478.05 },
-  { modelNumber: 'SZGH-15300BC', spec: '150mm flange , 3KW,15nm,2000RPM', basePricePKR: 143880.03, baseDealerPricePKR: 122880.03, brakePricePKR: 167004.03, brakeDealerPricePKR: 146004.03, absolutePricePKR: 180540.03, absoluteDealerPricePKR: 159540.03 },
-  { modelNumber: 'SZGH-15360BC', spec: '3.6KW,18NM,2000RPM', basePricePKR: 151150.68, baseDealerPricePKR: 133150.68, brakePricePKR: 174274.68, brakeDealerPricePKR: 156274.68, absolutePricePKR: 187810.68, absoluteDealerPricePKR: 169810.68 },
-  { modelNumber: 'SZGH-15380CC', spec: '150mm flange 3.8KW15NM 2500RPM', basePricePKR: 141385.03, baseDealerPricePKR: 121385.03, brakePricePKR: 164509.03, brakeDealerPricePKR: 144509.03, absolutePricePKR: 178045.03, absoluteDealerPricePKR: 158045.03 },
-  { modelNumber: 'SZGH-15470BC', spec: '150mm flange,4.7KW,2000rpm,23NM', basePricePKR: 174199.97, baseDealerPricePKR: 152199.97, brakePricePKR: 197323.97, brakeDealerPricePKR: 175323.97, absolutePricePKR: 210859.97, absoluteDealerPricePKR: 188859.97 },
-  { modelNumber: 'SZGH-15550BC', spec: '150mm', basePricePKR: 209544.45, baseDealerPricePKR: 185544.45, brakePricePKR: 232668.45, brakeDealerPricePKR: 208668.45, absolutePricePKR: 246204.45, absoluteDealerPricePKR: 222204.45 },
-  { modelNumber: 'SZGH-18270BC', spec: '2.7kw,17.2NM,1500rpm', basePricePKR: 154437.05, baseDealerPricePKR: 133937.05, brakePricePKR: 177561.05, brakeDealerPricePKR: 157061.05, absolutePricePKR: 191097.05, absoluteDealerPricePKR: 170597.05 },
-  { modelNumber: 'SZGH-18290BC', spec: '2.9kw, 27NM, 1000rpm', basePricePKR: 213871.08, baseDealerPricePKR: 180871.08, brakePricePKR: 236995.08, brakeDealerPricePKR: 203995.08, absolutePricePKR: 250531.08, absoluteDealerPricePKR: 217531.08 },
-  { modelNumber: 'SZGH-18300CC', spec: '3.0kw, 19NM, 1500rpm', basePricePKR: 166189.76, baseDealerPricePKR: 144189.76, brakePricePKR: 189313.76, brakeDealerPricePKR: 167313.76, absolutePricePKR: 202849.76, absoluteDealerPricePKR: 180849.76 },
-  { modelNumber: 'SZGH-18370BC', spec: '3.7kw, 35NM, 1000rpm', basePricePKR: 257965.33, baseDealerPricePKR: 219965.33, brakePricePKR: 281089.33, brakeDealerPricePKR: 243089.33, absolutePricePKR: 294625.33, absoluteDealerPricePKR: 256625.33 },
-  { modelNumber: 'SZGH-18430AC', spec: '4.3kw, 27NM, 1500rpm', basePricePKR: 211376.08, baseDealerPricePKR: 179376.08, brakePricePKR: 234500.08, brakeDealerPricePKR: 202500.08, absolutePricePKR: 248036.08, absoluteDealerPricePKR: 216036.08 },
-  { modelNumber: 'SZGH-18450CC', spec: '4.5kw, 21.5NM,2000rpm', basePricePKR: 215014.96, baseDealerPricePKR: 178514.96, brakePricePKR: 238138.96, brakeDealerPricePKR: 201638.96, absolutePricePKR: 251674.96, absoluteDealerPricePKR: 215174.96 },
-  { modelNumber: 'SZGH-18550CC', spec: '5.5KW, 35NM, 1000rpm', basePricePKR: 260460.33, baseDealerPricePKR: 221460.33, brakePricePKR: 283584.33, brakeDealerPricePKR: 244584.33, absolutePricePKR: 297120.33, absoluteDealerPricePKR: 258120.33 },
-  { modelNumber: 'SZGH-18750CC', spec: '7.5kw, 48NM, 1500rpm', basePricePKR: 306876.88, baseDealerPricePKR: 256876.88, brakePricePKR: 330000.88, brakeDealerPricePKR: 280000.88, absolutePricePKR: 343536.88, absoluteDealerPricePKR: 293536.88 },
-  { modelNumber: 'SZGH-190105BC', spec: '10.5KW 1500RPM,67NM, 380V', basePricePKR: 408590.80, baseDealerPricePKR: 349590.80, brakePricePKR: 431714.80, brakeDealerPricePKR: 372714.80, absolutePricePKR: 445250.80, absoluteDealerPricePKR: 386250.80 },
-  { modelNumber: 'SZGH-190150BC', spec: '15KW 1500RPM,95.5NM, 380V', basePricePKR: 455705.26, baseDealerPricePKR: 393705.26, brakePricePKR: 478829.26, brakeDealerPricePKR: 416829.26, absolutePricePKR: 492365.26, absoluteDealerPricePKR: 430365.26 },
-  { modelNumber: 'SZGH-20011BC', spec: '11KW,70NM,380V', basePricePKR: 417236.95, baseDealerPricePKR: 352236.95, brakePricePKR: 440360.95, brakeDealerPricePKR: 375360.95, absolutePricePKR: 453896.95, absoluteDealerPricePKR: 388896.95 },
-  { modelNumber: 'SZGH-20015BC', spec: '15KW,96NM 380V', basePricePKR: 456023.23, baseDealerPricePKR: 391023.23, brakePricePKR: 479147.23, brakeDealerPricePKR: 414147.23, absolutePricePKR: 492683.23, absoluteDealerPricePKR: 427683.23 },
-  { modelNumber: 'SZGH-20018CC', spec: '18.6KW,118NM,380V', basePricePKR: 494809.51, baseDealerPricePKR: 429809.51, brakePricePKR: 517933.51, brakeDealerPricePKR: 452933.51, absolutePricePKR: 531469.51, absoluteDealerPricePKR: 466469.51 },
-  { modelNumber: 'SZGH-20022CC', spec: '22KW,140NM,380V', basePricePKR: 533174.20, baseDealerPricePKR: 468174.20, brakePricePKR: 556298.20, brakeDealerPricePKR: 491298.20, absolutePricePKR: 569834.20, absoluteDealerPricePKR: 504834.20 },
+  { modelNumber: 'SZGH-04005D', spec: '50W,0.16NM,3000RPM', basePricePKR: 34314.75, baseDealerPricePKR: 32964.75, brakePricePKR: 60962.66, brakeDealerPricePKR: 56612.66, absolutePricePKR: 50335.17, absoluteDealerPricePKR: 48985.17 },
+  { modelNumber: 'SZGH-04010D', spec: '100W,0.32NM,3000RPM', basePricePKR: 38530.65, baseDealerPricePKR: 37180.65, brakePricePKR: 65178.56, brakeDealerPricePKR: 60828.56, absolutePricePKR: 54551.07, absoluteDealerPricePKR: 53201.07 },
+  { modelNumber: 'SZGH-06020DC', spec: '200W,0.637NM,3000RPM', basePricePKR: 31474.26, baseDealerPricePKR: 29224.26, brakePricePKR: 58122.17, brakeDealerPricePKR: 52872.17, absolutePricePKR: 47494.68, absoluteDealerPricePKR: 45244.68 },
+  { modelNumber: 'SZGH-06040DC', spec: '400,1.27NM,3000RPM', basePricePKR: 36388.35, baseDealerPricePKR: 31888.35, brakePricePKR: 63036.26, brakeDealerPricePKR: 55536.26, absolutePricePKR: 52408.77, absoluteDealerPricePKR: 47908.77 },
+  { modelNumber: 'SZGH-06060DC', spec: '600W,1.91NM,3000RPM', basePricePKR: 43555.38, baseDealerPricePKR: 39055.38, brakePricePKR: 70203.29, brakeDealerPricePKR: 62703.29, absolutePricePKR: 59575.80, absoluteDealerPricePKR: 55075.80 },
+  { modelNumber: 'SZGH-08040DC', spec: '80mm flange,400W,1.27NM,3000RPM', basePricePKR: 39993.80, baseDealerPricePKR: 34743.80, brakePricePKR: 63891.71, brakeDealerPricePKR: 58391.71, absolutePricePKR: 56014.22, absoluteDealerPricePKR: 50764.22 },
+  { modelNumber: 'SZGH-08075BC', spec: '80 flange 750W,3.5NM,2000RPM', basePricePKR: 49312.65, baseDealerPricePKR: 42562.65, brakePricePKR: 72710.56, brakeDealerPricePKR: 66210.56, absolutePricePKR: 65333.07, absoluteDealerPricePKR: 58583.07 },
+  { modelNumber: 'SZGH-08075DC', spec: '80 flange 750W,2.4NM,3000RPM', basePricePKR: 40836.98, baseDealerPricePKR: 35586.98, brakePricePKR: 64734.89, brakeDealerPricePKR: 59234.89, absolutePricePKR: 56857.40, absoluteDealerPricePKR: 51607.40 },
+  { modelNumber: 'SZGH-08100CC', spec: '1000W,4NM,2500RPM', basePricePKR: 59745.60, baseDealerPricePKR: 52145.60, brakePricePKR: 90474.18, brakeDealerPricePKR: 81274.18, absolutePricePKR: 75766.02, absoluteDealerPricePKR: 68166.02 },
+  { modelNumber: 'SZGH-09075BC', spec: '90 flange730W,3.5NM,2000RPM', basePricePKR: 47815.15, baseDealerPricePKR: 41815.15, brakePricePKR: 76943.73, brakeDealerPricePKR: 70943.73, absolutePricePKR: 63835.57, absoluteDealerPricePKR: 57835.57 },
+  { modelNumber: 'SZGH-09075DC', spec: '90 flange 750W,2.4NM,3000RPM', basePricePKR: 43831.98, baseDealerPricePKR: 37081.98, brakePricePKR: 72710.56, brakeDealerPricePKR: 66210.56, absolutePricePKR: 59852.40, absoluteDealerPricePKR: 53102.40 },
+  { modelNumber: 'SZGH-09100CC', spec: '1000W,4NM,2500RPM', basePricePKR: 52918.10, baseDealerPricePKR: 45418.10, brakePricePKR: 81546.68, brakeDealerPricePKR: 74546.68, absolutePricePKR: 68938.52, absoluteDealerPricePKR: 61438.52 },
+  { modelNumber: 'SZGH-11060DC', spec: '110 mm flange 600W,2 NM,3000RPM', basePricePKR: 52685.37, baseDealerPricePKR: 45935.37, brakePricePKR: 81563.95, brakeDealerPricePKR: 75063.95, absolutePricePKR: 68705.79, absoluteDealerPricePKR: 61955.79 },
+  { modelNumber: 'SZGH-11080DC', spec: '110mm flange 800W,4NM,2000RPM', basePricePKR: 59558.55, baseDealerPricePKR: 52758.55, brakePricePKR: 90287.13, brakeDealerPricePKR: 81887.13, absolutePricePKR: 75578.97, absoluteDealerPricePKR: 68778.97 },
+  { modelNumber: 'SZGH-11120BC', spec: '1200W,6NM,2000RPM', basePricePKR: 60706.05, baseDealerPricePKR: 53506.05, brakePricePKR: 91434.63, brakeDealerPricePKR: 82634.63, absolutePricePKR: 76726.47, absoluteDealerPricePKR: 69526.47 },
+  { modelNumber: 'SZGH-11120DC', spec: '1200W,4NM,3000RPM', basePricePKR: 56268.55, baseDealerPricePKR: 49768.55, brakePricePKR: 85697.13, brakeDealerPricePKR: 78897.13, absolutePricePKR: 72288.97, absoluteDealerPricePKR: 65788.97 },
+  { modelNumber: 'SZGH-11150DC', spec: '1.5KW,5NM,', basePricePKR: 62509.68, baseDealerPricePKR: 55709.68, brakePricePKR: 93238.26, brakeDealerPricePKR: 84838.26, absolutePricePKR: 78530.10, absoluteDealerPricePKR: 71730.10 },
+  { modelNumber: 'SZGH-11180DC', spec: '1800W,6NM,3000RPM', basePricePKR: 79292.40, baseDealerPricePKR: 71042.40, brakePricePKR: 109420.98, brakeDealerPricePKR: 100170.98, absolutePricePKR: 95312.82, absoluteDealerPricePKR: 87062.82 },
+  { modelNumber: 'SZGH-13100AC', spec: '1.0kw,10NM,1000rpm', basePricePKR: 80051.70, baseDealerPricePKR: 71251.70, brakePricePKR: 106880.28, brakeDealerPricePKR: 100380.28, absolutePricePKR: 96072.12, absoluteDealerPricePKR: 87272.12 },
+  { modelNumber: 'SZGH-13100CC', spec: '1kw,4NM, 2500rpm', basePricePKR: 68021.26, baseDealerPricePKR: 60021.26, brakePricePKR: 97149.84, brakeDealerPricePKR: 89149.84, absolutePricePKR: 84041.68, absoluteDealerPricePKR: 76041.68 },
+  { modelNumber: 'SZGH-13130CC', spec: '1.3kw,5Nm,2500rpm', basePricePKR: 73114.88, baseDealerPricePKR: 66114.88, brakePricePKR: 102443.46, brakeDealerPricePKR: 95243.46, absolutePricePKR: 89135.30, absoluteDealerPricePKR: 82135.30 },
+  { modelNumber: 'SZGH-13150AC', spec: '1.5kw,10NM, 1500rpm', basePricePKR: 80051.70, baseDealerPricePKR: 71251.70, brakePricePKR: 106880.28, brakeDealerPricePKR: 100380.28, absolutePricePKR: 96072.12, absoluteDealerPricePKR: 87272.12 },
+  { modelNumber: 'SZGH-13150CC', spec: '1.5kw,6NM, 2500rpm', basePricePKR: 65952.18, baseDealerPricePKR: 57952.18, brakePricePKR: 96680.76, brakeDealerPricePKR: 87080.76, absolutePricePKR: 81972.60, absoluteDealerPricePKR: 73972.60 },
+  { modelNumber: 'SZGH-13200BC', spec: '2KW,2000rpm,10NM', basePricePKR: 74766.70, baseDealerPricePKR: 66766.70, brakePricePKR: 103895.28, brakeDealerPricePKR: 95895.28, absolutePricePKR: 90787.12, absoluteDealerPricePKR: 82787.12 },
+  { modelNumber: 'SZGH-13200CC', spec: '2kw,7.7NM, 2500rpm', basePricePKR: 68442.85, baseDealerPricePKR: 60442.85, brakePricePKR: 97571.43, brakeDealerPricePKR: 89571.43, absolutePricePKR: 84463.27, absoluteDealerPricePKR: 76463.27 },
+  { modelNumber: 'SZGH-13230AC', spec: '2.3kw,15NM,1500rpm', basePricePKR: 87065.55, baseDealerPricePKR: 80565.55, brakePricePKR: 118037.31, brakeDealerPricePKR: 110537.31, absolutePricePKR: 103085.97, absoluteDealerPricePKR: 96585.97 },
+  { modelNumber: 'SZGH-13260CC', spec: '2.6kw, 10NM, 2500rpm', basePricePKR: 80051.70, baseDealerPricePKR: 71251.70, brakePricePKR: 106880.28, brakeDealerPricePKR: 100380.28, absolutePricePKR: 96072.12, absoluteDealerPricePKR: 87272.12 },
+  { modelNumber: 'SZGH-13300CC', spec: '3KW,15NM 2000rpm', basePricePKR: 86068.05, baseDealerPricePKR: 79818.05, brakePricePKR: 117039.81, brakeDealerPricePKR: 109789.81, absolutePricePKR: 102088.47, absoluteDealerPricePKR: 95838.47 },
+  { modelNumber: 'SZGH-13380CC', spec: '3.8kw,15NM,2500rpm', basePricePKR: 86068.05, baseDealerPricePKR: 79818.05, brakePricePKR: 117039.81, brakeDealerPricePKR: 109789.81, absolutePricePKR: 102088.47, absoluteDealerPricePKR: 95838.47 },
+  { modelNumber: 'SZGH-15300BC', spec: '150mm flange , 3KW,15nm,2000RPM', basePricePKR: 133380.03, baseDealerPricePKR: 122880.03, brakePricePKR: 190068.78, brakeDealerPricePKR: 178568.78, absolutePricePKR: 149400.45, absoluteDealerPricePKR: 138900.45 },
+  { modelNumber: 'SZGH-15360BC', spec: '3.6KW,18NM,2000RPM', basePricePKR: 142150.68, baseDealerPricePKR: 133150.68, brakePricePKR: 198839.43, brakeDealerPricePKR: 188839.43, absolutePricePKR: 158171.10, absoluteDealerPricePKR: 149171.10 },
+  { modelNumber: 'SZGH-15380CC', spec: '150mm flange 3.8KW15NM 2500RPM', basePricePKR: 131385.03, baseDealerPricePKR: 121385.03, brakePricePKR: 188073.78, brakeDealerPricePKR: 177073.78, absolutePricePKR: 147405.45, absoluteDealerPricePKR: 137405.45 },
+  { modelNumber: 'SZGH-15470BC', spec: '150mm flange,4.7KW,2000rpm,23NM', basePricePKR: 163199.97, baseDealerPricePKR: 152199.97, brakePricePKR: 219888.72, brakeDealerPricePKR: 207888.72, absolutePricePKR: 179220.39, absoluteDealerPricePKR: 168220.39 },
+  { modelNumber: 'SZGH-15550BC', spec: '150mm', basePricePKR: 197544.45, baseDealerPricePKR: 185544.45, brakePricePKR: 254233.20, brakeDealerPricePKR: 241233.20, absolutePricePKR: 213564.87, absoluteDealerPricePKR: 201564.87 },
+  { modelNumber: 'SZGH-18270BC', spec: '2.7kw,17.2NM,1500rpm', basePricePKR: 144187.05, baseDealerPricePKR: 133937.05, brakePricePKR: 196659.90, brakeDealerPricePKR: 185409.90, absolutePricePKR: 160207.47, absoluteDealerPricePKR: 149957.47 },
+  { modelNumber: 'SZGH-18290BC', spec: '2.9kw, 27NM, 1000rpm', basePricePKR: 197371.08, baseDealerPricePKR: 180871.08, brakePricePKR: 249843.93, brakeDealerPricePKR: 232343.93, absolutePricePKR: 213391.50, absoluteDealerPricePKR: 196891.50 },
+  { modelNumber: 'SZGH-18300CC', spec: '3.0kw, 19NM, 1500rpm', basePricePKR: 155189.76, baseDealerPricePKR: 144189.76, brakePricePKR: 207662.61, brakeDealerPricePKR: 195662.61, absolutePricePKR: 171210.18, absoluteDealerPricePKR: 160210.18 },
+  { modelNumber: 'SZGH-18370BC', spec: '3.7kw, 35NM, 1000rpm', basePricePKR: 238965.33, baseDealerPricePKR: 219965.33, brakePricePKR: 291438.18, brakeDealerPricePKR: 271438.18, absolutePricePKR: 254985.75, absoluteDealerPricePKR: 235985.75 },
+  { modelNumber: 'SZGH-18430AC', spec: '4.3kw, 27NM, 1500rpm', basePricePKR: 209341.08, baseDealerPricePKR: 189841.08, brakePricePKR: 261813.93, brakeDealerPricePKR: 241313.93, absolutePricePKR: 225361.50, absoluteDealerPricePKR: 205861.50 },
+  { modelNumber: 'SZGH-18450CC', spec: '4.5kw, 21.5NM,2000rpm', basePricePKR: 196764.96, baseDealerPricePKR: 178514.96, brakePricePKR: 249237.81, brakeDealerPricePKR: 229987.81, absolutePricePKR: 212785.38, absoluteDealerPricePKR: 194535.38 },
+  { modelNumber: 'SZGH-18550CC', spec: '5.5KW, 35NM, 1000rpm', basePricePKR: 240960.33, baseDealerPricePKR: 221460.33, brakePricePKR: 293433.18, brakeDealerPricePKR: 272933.18, absolutePricePKR: 256980.75, absoluteDealerPricePKR: 237480.75 },
+  { modelNumber: 'SZGH-18750CC', spec: '7.5kw, 48NM, 1500rpm', basePricePKR: 285866.88, baseDealerPricePKR: 259866.88, brakePricePKR: 338339.73, brakeDealerPricePKR: 311339.73, absolutePricePKR: 301887.30, absoluteDealerPricePKR: 275887.30 },
+  { modelNumber: 'SZGH-190105BC', spec: '10.5KW 1500RPM,67NM, 380V', basePricePKR: 379090.80, baseDealerPricePKR: 349590.80, brakePricePKR: 435779.55, brakeDealerPricePKR: 405279.55, absolutePricePKR: 395111.22, absoluteDealerPricePKR: 365611.22 },
+  { modelNumber: 'SZGH-190150BC', spec: '15KW 1500RPM,95.5NM, 380V', basePricePKR: 424705.26, baseDealerPricePKR: 393705.26, brakePricePKR: 506689.41, brakeDealerPricePKR: 474689.41, absolutePricePKR: 440725.68, absoluteDealerPricePKR: 409725.68 },
+  { modelNumber: 'SZGH-20011BC', spec: '11KW,70NM,380V', basePricePKR: 384736.95, baseDealerPricePKR: 352236.95, brakePricePKR: 466721.10, brakeDealerPricePKR: 433221.10, absolutePricePKR: 400757.37, absoluteDealerPricePKR: 368257.37 },
+  { modelNumber: 'SZGH-20015BC', spec: '15KW,96NM 380V', basePricePKR: 423523.23, baseDealerPricePKR: 391023.23, brakePricePKR: 505507.38, brakeDealerPricePKR: 472007.38, absolutePricePKR: 439543.65, absoluteDealerPricePKR: 407043.65 },
+  { modelNumber: 'SZGH-20018CC', spec: '18.6KW,118NM,380V', basePricePKR: 462309.51, baseDealerPricePKR: 429809.51, brakePricePKR: 544293.66, brakeDealerPricePKR: 510793.66, absolutePricePKR: 478329.93, absoluteDealerPricePKR: 445829.93 },
+  { modelNumber: 'SZGH-20022CC', spec: '22KW,140NM,380V', basePricePKR: 500674.20, baseDealerPricePKR: 468174.20, brakePricePKR: 582658.35, brakeDealerPricePKR: 549158.35, absolutePricePKR: 516694.62, absoluteDealerPricePKR: 484194.62 },
 ];
 
 /**
@@ -2659,7 +2703,7 @@ export function resolveOfficialRateListPricing(
         'Multi-turn Absolute servo encoder support for zero-return-free power-on positioning',
         'ATC Supported — Built-in open PLC ladder for Automatic Tool Changers (ATC) and multi-station electric/hydraulic turrets',
         'High-speed CNC bus architecture with MODBUS, Ethernet, Subpanel, Servo Spindle, Encoder, and Output/Input interfaces',
-        'Compatible with Without I/O and With I/O (+PKR 22,000) expansion board configurations',
+        'Compatible with Without I/O and With I/O (+PKR 28,000) expansion board configurations',
       ],
     };
   }
