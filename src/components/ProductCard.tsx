@@ -676,7 +676,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <div
                 role="tablist"
                 aria-label="Select controller panel type"
-                className="grid grid-cols-4 gap-1.5 pt-0.5"
+                className="grid grid-cols-2 gap-1.5 pt-0.5"
               >
                 {CONTROLLER_PANEL_OPTIONS.map((panelOpt) => {
                   const isActivePanel = selectedPanelId === panelOpt.id;
@@ -687,7 +687,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                       role="tab"
                       aria-selected={isActivePanel}
                       onClick={() => handleSelectPanel(panelOpt)}
-                      className={`py-2 px-2 rounded-[5px] text-xs font-medium transition-colors duration-150 cursor-pointer select-none truncate ${
+                      className={`py-2 px-2.5 rounded-[5px] text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer select-none ${
                         isActivePanel
                           ? 'bg-[#0068AD] text-white border border-[#0068AD]'
                           : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#0068AD] hover:text-[#0068AD] dark:hover:border-sky-400 dark:hover:text-sky-400'

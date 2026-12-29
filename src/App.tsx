@@ -2123,6 +2123,17 @@ export default function App() {
 
   const handleTopNavNavigate = (sectionId: NavSection) => {
     setActiveSection(sectionId);
+    if (sectionId === 'home') {
+      if (activeSubpageCategory !== null) {
+        setActiveSubpageCategory(null);
+        setActiveSubpageSubcategory(null);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 60);
+      return;
+    }
     if (sectionId === 'products') {
       // Open the full paginated catalog (6 products per page) when clicking Products in top bar
       setActiveSubpageCategory((prev) => (prev !== null ? prev : 'All'));
