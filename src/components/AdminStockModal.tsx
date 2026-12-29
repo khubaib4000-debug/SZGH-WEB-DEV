@@ -285,11 +285,16 @@ function normalizeCategoryValue(raw: string): ProductCategory | '' {
   ) {
     return 'Controllers';
   }
+  if (lower.includes('inverter') || lower.includes('invertor') || lower.includes('vfd')) {
+    return "Invertors/VFD's";
+  }
+  if (lower.includes('spindle')) {
+    return 'Spindle Motors';
+  }
   if (
     lower.includes('motor') ||
     lower.includes('servo') ||
-    lower.includes('drive') ||
-    lower.includes('spindle')
+    lower.includes('drive')
   ) {
     return 'Motors';
   }
@@ -977,6 +982,8 @@ export const AdminStockModal: React.FC<AdminStockModalProps> = ({
           const safeCategory: ProductCategory =
             d.category === 'Controllers' ||
             d.category === 'Motors' ||
+            d.category === 'Spindle Motors' ||
+            d.category === "Invertors/VFD's" ||
             d.category === 'Machines' ||
             d.category === 'Robots'
               ? d.category

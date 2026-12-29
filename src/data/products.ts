@@ -247,7 +247,13 @@ export {
   stripPanelInfoFromText,
 };
 
-export type ProductCategory = 'Controllers' | 'Motors' | 'Machines' | 'Robots';
+export type ProductCategory =
+  | 'Controllers'
+  | 'Motors'
+  | 'Spindle Motors'
+  | "Invertors/VFD's"
+  | 'Machines'
+  | 'Robots';
 
 export interface IOBoardOption {
   id: string;
@@ -430,6 +436,24 @@ export const HERO_CATEGORIES: CategoryMeta[] = [
       'Articulated 6-DOF industrial robots for MIG/TIG welding, CNC machine tending, pick-and-place, and spray coating.',
     image: HERO_SHOWCASE_PHOTOS.robots,
   },
+  {
+    id: 'Spindle Motors',
+    number: '05',
+    title: 'Spindle Motors',
+    shortSubtitle: 'Spindle Servo Motor & Driver Sets',
+    bannerDescription:
+      'Factory-matched SZGH asynchronous AC spindle servo motors, S4T/S2T spindle servo drivers, and braking resistors (B3, B5 & B35 mounting).',
+    image: '/products/spindle-motor-drive/spindle-motor-b5.jpg',
+  },
+  {
+    id: "Invertors/VFD's",
+    number: '06',
+    title: "Invertors/VFD's",
+    shortSubtitle: 'TETRANCA Vector VFDs & PG Cards',
+    bannerDescription:
+      'TETRANCA T600, T580, H690, T100, T200 & T210 high-performance vector frequency inverters and closed-loop PG encoder expansion cards.',
+    image: '/products/tetranca-t600/front.jpg',
+  },
 ];
 
 function createIndustrialProductGallery(
@@ -570,11 +594,20 @@ export const OFFICIAL_SUBCATEGORY_GROUPS: SubcategoryGroup[] = [
   },
   {
     id: 'spindle-servo-motors-and-drivers',
-    groupTitle: 'Spindle Servo Motors and Drivers',
-    category: 'Motors',
+    groupTitle: 'Spindle Motors',
+    category: 'Spindle Motors',
     subcategories: [
       'Spindle servo motor',
       'Spindle servo driver',
+    ],
+  },
+  {
+    id: 'invertors-vfds',
+    groupTitle: "Invertors/VFD's",
+    category: "Invertors/VFD's",
+    subcategories: [
+      'Frequency Inverter (VFD)',
+      'VFD PG Encoder Card',
     ],
   },
   {
@@ -681,6 +714,24 @@ export function resolveOfficialSubcategory(item: {
       return 'Lathe controller';
     }
     return 'Drilling and milling machine CNC controller';
+  }
+
+  if (cat === "Invertors/VFD's") {
+    if (combined.includes('pg card') || combined.includes('encoder')) {
+      return 'VFD PG Encoder Card';
+    }
+    return 'Frequency Inverter (VFD)';
+  }
+
+  if (cat === 'Spindle Motors') {
+    if (
+      (combined.includes('driver') || combined.includes('drive')) &&
+      !combined.includes('motor') &&
+      !combined.includes('set')
+    ) {
+      return 'Spindle servo driver';
+    }
+    return 'Spindle servo motor';
   }
 
   if (cat === 'Motors') {
@@ -2709,7 +2760,7 @@ const RAW_PRODUCTS_DATABASE: ProductItem[] = [
     id: 'prod-spindle-55kw',
     title: '5.5kW / 7.5kW Asynchronous Servo Spindle Motor',
     modelNumber: 'SZGH-08-2-5.5/7.5KW',
-    category: 'Motors',
+    category: 'Spindle Motors',
     subcategory: 'Spindle servo motor',
     description:
       'High-rigidity CNC spindle servo motor delivering constant high torque at low RPM and vibration-free 8,000 RPM finishing with ±0.01° spindle orientation.',
@@ -2726,14 +2777,10 @@ const RAW_PRODUCTS_DATABASE: ProductItem[] = [
     warranty: '1 Year Official Warranty',
     hasIOBoardOption: false,
     images: [
-      HERO_SHOWCASE_PHOTOS.motors,
-      ...createIndustrialProductGallery(
-        'SZGH-08-2-5.5/7.5KW',
-        'Motors',
-        '#d97706',
-        'Foot + Flange Dual Mount (B35)',
-        '5.5kW Cont. / 7.5kW S2 / 8000 RPM'
-      ).slice(1),
+      '/products/spindle-motor-drive/spindle-motor-b5.jpg',
+      '/products/spindle-motor-drive/spindle-motor-b3.jpg',
+      '/products/spindle-motor-drive/spindle-driver-front.jpg',
+      '/products/spindle-motor-drive/spindle-driver-angle.jpg',
     ] as [string, string, string, string],
     imageLabels: [
       'Spindle Servo Motor',
@@ -2755,7 +2802,7 @@ const RAW_PRODUCTS_DATABASE: ProductItem[] = [
     id: 'prod-spindle-driver-s4t2p',
     title: '380V Closed-Loop Vector Spindle Servo Driver (5.5kW / 7.5kW)',
     modelNumber: 'SZGH-S4T2P-5.5/7.5KW',
-    category: 'Motors',
+    category: 'Spindle Motors',
     subcategory: 'Spindle servo driver',
     description:
       'Industrial 3-phase 380VAC closed-loop spindle servo driver with built-in PG encoder feedback card for C-axis positioning, quasi-stop orientation, and rigid tapping.',
@@ -2772,14 +2819,10 @@ const RAW_PRODUCTS_DATABASE: ProductItem[] = [
     warranty: '1 Year Official Warranty',
     hasIOBoardOption: false,
     images: [
-      HERO_SHOWCASE_PHOTOS.motors,
-      ...createIndustrialProductGallery(
-        'SZGH-S4T2P-7.5KW',
-        'Motors',
-        '#ea580c',
-        '320 × 195 × 205 mm',
-        '3-Phase 380VAC / Closed-Loop Vector'
-      ).slice(1),
+      '/products/spindle-motor-drive/spindle-driver-front.jpg',
+      '/products/spindle-motor-drive/spindle-driver-angle.jpg',
+      '/products/spindle-motor-drive/spindle-motor-b5.jpg',
+      '/products/spindle-motor-drive/spindle-motor-b3.jpg',
     ] as [string, string, string, string],
     imageLabels: [
       'Spindle Servo Driver',

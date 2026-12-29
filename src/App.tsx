@@ -375,6 +375,8 @@ function parseInventoryDoc(
     category:
       data.category === 'Controllers' ||
       data.category === 'Motors' ||
+      data.category === 'Spindle Motors' ||
+      data.category === "Invertors/VFD's" ||
       data.category === 'Machines' ||
       data.category === 'Robots'
         ? data.category
@@ -534,6 +536,8 @@ export default function App() {
       if (
         catParam === 'Controllers' ||
         catParam === 'Motors' ||
+        catParam === 'Spindle Motors' ||
+        catParam === "Invertors/VFD's" ||
         catParam === 'Machines' ||
         catParam === 'Robots' ||
         catParam === 'All'

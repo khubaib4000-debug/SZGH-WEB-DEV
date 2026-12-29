@@ -79,7 +79,7 @@ service cloud.firestore {
         data.title.size() >= 0 &&
         data.title.size() <= 300 &&
         data.category is string &&
-        data.category in ['Controllers', 'Motors', 'Machines', 'Robots'] &&
+        data.category in ['Controllers', 'Motors', 'Spindle Motors', "Invertors/VFD's", 'Machines', 'Robots'] &&
         data.subcategory is string &&
         data.subcategory.size() >= 0 &&
         data.subcategory.size() <= 160 &&
