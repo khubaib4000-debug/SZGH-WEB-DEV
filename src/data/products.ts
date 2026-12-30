@@ -421,26 +421,8 @@ export const HERO_CATEGORIES: CategoryMeta[] = [
     image: HERO_SHOWCASE_PHOTOS.motors,
   },
   {
-    id: 'Machines',
-    number: '03',
-    title: 'CNC Machine Tools',
-    shortSubtitle: 'Turning Centers & VMC Mills',
-    bannerDescription:
-      'Turnkey slant-bed CNC turning machines, vertical machining centers (VMCs), and complete retrofitted machine tools.',
-    image: HERO_SHOWCASE_PHOTOS.machines,
-  },
-  {
-    id: 'Robots',
-    number: '04',
-    title: 'Industrial Robots',
-    shortSubtitle: '6-Axis Welding & Handling',
-    bannerDescription:
-      'Articulated 6-DOF industrial robots for MIG/TIG welding, CNC machine tending, pick-and-place, and spray coating.',
-    image: HERO_SHOWCASE_PHOTOS.robots,
-  },
-  {
     id: 'Spindle Motors',
-    number: '05',
+    number: '03',
     title: 'Spindle Motors',
     shortSubtitle: 'Spindle Servo Motor & Driver Sets',
     bannerDescription:
@@ -449,12 +431,30 @@ export const HERO_CATEGORIES: CategoryMeta[] = [
   },
   {
     id: "Invertors/VFD's",
-    number: '06',
+    number: '04',
     title: "Invertors/VFD's",
     shortSubtitle: 'TETRANCA Vector VFDs & PG Cards',
     bannerDescription:
       'TETRANCA T600, T580, H690, T100, T200 & T210 high-performance vector frequency inverters and closed-loop PG encoder expansion cards.',
     image: '/products/tetranca-t600/front.jpg',
+  },
+  {
+    id: 'Machines',
+    number: '05',
+    title: 'CNC Machine Tools',
+    shortSubtitle: 'Turning Centers & VMC Mills',
+    bannerDescription:
+      'Turnkey slant-bed CNC turning machines, vertical machining centers (VMCs), and complete retrofitted machine tools.',
+    image: HERO_SHOWCASE_PHOTOS.machines,
+  },
+  {
+    id: 'Robots',
+    number: '06',
+    title: 'Industrial Robots',
+    shortSubtitle: '6-Axis Welding & Handling',
+    bannerDescription:
+      'Articulated 6-DOF industrial robots for MIG/TIG welding, CNC machine tending, pick-and-place, and spray coating.',
+    image: HERO_SHOWCASE_PHOTOS.robots,
   },
 ];
 
