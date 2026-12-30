@@ -2228,7 +2228,7 @@ export default function App() {
 
 
               {/* Hero Main Stage */}
-              <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 lg:pt-7 pb-6 sm:pb-8">
+              <div className="relative z-10 w-full max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5 lg:pt-6 pb-6 sm:pb-7">
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -2236,21 +2236,21 @@ export default function App() {
                   className="max-w-3xl mx-auto text-center"
                 >
 
-                  <h1 className="font-display text-2xl sm:text-3xl lg:text-[42px] font-bold tracking-[-0.03em] text-[#0D1117] dark:text-white leading-[1.08] text-balance">
+                  <h1 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-[-0.03em] text-[#0D1117] dark:text-white leading-[1.08] text-balance">
                     Precision CNC Automation &amp;{' '}
                     <span className="text-[#0052A3] dark:text-[#3B8BFF]">
                       Industrial Robotics
                     </span>
                   </h1>
 
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed">
+                  <p className="mt-1.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 font-normal max-w-2xl mx-auto leading-snug">
                     Multi-axis CNC controllers, closed-loop AC servo &amp; spindle systems, TETRANCA VFDs, turnkey CNC machine tools, and 6-axis industrial robots — engineered for Pakistani manufacturing.
                   </p>
 
                 </motion.div>
 
-                {/* 6-Family Precision Hardware Showcase Grid — Balanced 3×2 Single-Viewport Fit */}
-                <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                {/* 6-Family Precision Hardware Showcase Grid — Edge-to-Edge 3:2 Cavities */}
+                <div className="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
                   {HERO_CATEGORIES.map((cat, idx) => (
                     <motion.button
                       key={cat.id}
@@ -2270,8 +2270,8 @@ export default function App() {
                       {/* Top hairline accent on hover */}
                       <span className="pointer-events-none absolute top-0 inset-x-0 z-10 h-[2px] bg-[#0052A3] dark:bg-[#3B8BFF] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
 
-                      {/* Hardware Stage */}
-                      <div className="relative w-full h-[165px] sm:h-[175px] lg:h-[180px] xl:h-[195px] 2xl:h-[215px] bg-white p-2 flex items-center justify-center overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
+                      {/* Hardware Stage — Full-Bleed 3:2 Cavity */}
+                      <div className="relative w-full aspect-3/2 bg-white flex items-center justify-center overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
                         <span className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-[#0D121B]/85 border border-white/15 font-mono-tabular text-[10px] font-bold tracking-wider text-slate-200 group-hover:bg-[#0052A3] group-hover:text-white transition-colors">
                           {cat.number}
                         </span>
@@ -2279,17 +2279,23 @@ export default function App() {
                           src={cat.image}
                           alt={cat.title}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          className={`w-full h-full transition-transform duration-300 group-hover:scale-105 ${
+                            cat.id === 'Spindle Motors'
+                              ? 'object-contain p-1'
+                              : cat.id === "Invertors/VFD's"
+                                ? 'object-cover object-top'
+                                : 'object-cover object-center'
+                          }`}
                         />
                       </div>
 
                       {/* Technical Label Bar */}
                       <div className="w-full px-3.5 py-2.5 bg-white dark:bg-[#11161F] flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-display text-sm sm:text-[15px] font-bold text-[#0D1117] dark:text-white group-hover:text-[#0052A3] dark:group-hover:text-[#3B8BFF] transition-colors truncate">
+                          <div className="font-display text-sm font-bold text-[#0D1117] dark:text-white group-hover:text-[#0052A3] dark:group-hover:text-[#3B8BFF] transition-colors truncate">
                             {cat.title}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                             {cat.shortSubtitle}
                           </div>
                         </div>
