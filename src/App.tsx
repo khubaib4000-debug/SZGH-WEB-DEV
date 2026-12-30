@@ -2279,12 +2279,10 @@ export default function App() {
                           src={cat.image}
                           alt={cat.title}
                           referrerPolicy="no-referrer"
-                          className={`w-full h-full transition-transform duration-300 group-hover:scale-105 ${
-                            cat.id === 'Spindle Motors'
-                              ? 'object-contain p-1'
-                              : cat.id === "Invertors/VFD's"
-                                ? 'object-cover object-top'
-                                : 'object-cover object-center'
+                          className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+                            cat.id === "Invertors/VFD's"
+                              ? 'object-top'
+                              : 'object-center'
                           }`}
                         />
                       </div>

@@ -427,7 +427,7 @@ export const HERO_CATEGORIES: CategoryMeta[] = [
     shortSubtitle: 'Spindle Servo Motor & Driver Sets',
     bannerDescription:
       'Factory-matched SZGH asynchronous AC spindle servo motors, S4T/S2T spindle servo drivers, and braking resistors (B3, B5 & B35 mounting).',
-    image: '/products/spindle-motor-drive/spindle-motor-b5.jpg',
+    image: '/assets/hero/hero-spindle-motors-hd.jpg',
   },
   {
     id: "Invertors/VFD's",
