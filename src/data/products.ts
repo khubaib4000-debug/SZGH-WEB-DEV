@@ -345,6 +345,21 @@ export interface SeriesModelVariant {
   mountingOption?: string;
 }
 
+export interface MatchedServoDriverOption {
+  id: string;
+  modelNumber: string;
+  label: string;
+  shortLabel: string;
+  controlType: 'Incremental (Pulse)' | 'Absolute' | 'EtherCAT Absolute';
+  voltage: string;
+  spec: string;
+  price: number;
+  baseDealerPricePKR?: number;
+  image: string;
+  inStock: boolean;
+  stockCount: number;
+}
+
 export interface ProductItem {
   id: string;
   title: string;
@@ -357,6 +372,7 @@ export interface ProductItem {
   rawPanelType?: 'AB' | 'CE' | 'NONE';
   panelPrices?: PanelPricingMap;
   servoConfigOptions?: ServoMotorConfigOption[];
+  matchedServoDrivers?: MatchedServoDriverOption[];
   baseDealerPricePKR?: number;
   brakePricePKR?: number;
   brakeDealerPricePKR?: number;
@@ -5468,8 +5484,24 @@ export function clubProductsBySeries(
   const standaloneItems: ProductItem[] = [];
 
   const standalone880VerticalItems: ProductItem[] = [];
+  const servoMotorItemsToClub: ProductItem[] = [];
+  const servoDriverItemsToClub: ProductItem[] = [];
 
   for (const item of modelMergedItems) {
+    if (item.category === 'Motors' && item.subcategory === 'Servo motor') {
+      const m = (item.baseModelNumber || item.modelNumber || '')
+        .trim()
+        .match(/^SZGH-(190|200|04|06|08|09|11|13|15|18)/i);
+      if (m) {
+        servoMotorItemsToClub.push(item);
+        continue;
+      }
+    }
+    if (item.category === 'Motors' && item.subcategory === 'Servo Driver') {
+      servoDriverItemsToClub.push(item);
+      continue;
+    }
+
     const club = detectControllerSeriesClub(item);
     if (!club) {
       standaloneItems.push(item);
@@ -5488,6 +5520,187 @@ export function clubProductsBySeries(
       });
     }
   }
+
+  // Build clubbed AC Servo Motor + Matched Driver Series cards (10 flange series: 04..200)
+  const SERVO_FLANGE_META: Record<
+    string,
+    { flangeMm: number; displayPrefix: string; sortOrder: number; driverPrefixes: string[] }
+  > = {
+    '04': {
+      flangeMm: 40,
+      displayPrefix: 'SZGH-04xxx',
+      sortOrder: 1,
+      driverPrefixes: ['E7D20L', 'E7i20L', 'E7A20LE'],
+    },
+    '06': {
+      flangeMm: 60,
+      displayPrefix: 'SZGH-06xxx',
+      sortOrder: 2,
+      driverPrefixes: ['E7D20L', 'E7i20L', 'E7A20LE', 'E7A30LE'],
+    },
+    '08': {
+      flangeMm: 80,
+      displayPrefix: 'SZGH-08xxx',
+      sortOrder: 3,
+      driverPrefixes: ['E7D30L', 'E7i30L', 'E7A30LE'],
+    },
+    '09': {
+      flangeMm: 90,
+      displayPrefix: 'SZGH-09xxx',
+      sortOrder: 4,
+      driverPrefixes: ['E7D30L', 'E7i30L', 'E7A30LE'],
+    },
+    '11': {
+      flangeMm: 110,
+      displayPrefix: 'SZGH-11xxx',
+      sortOrder: 5,
+      driverPrefixes: ['E7D30L', 'E7D35H', 'E7i30L', 'E7i35H', 'E7A50BE', 'E7A35HE'],
+    },
+    '13': {
+      flangeMm: 130,
+      displayPrefix: 'SZGH-13xxx',
+      sortOrder: 6,
+      driverPrefixes: ['E7D30L', 'E7D50B', 'E7D35H', 'E7i30L', 'E7i50B', 'E7i35H', 'E7A50BE', 'E7A35HE', 'E7A50HE'],
+    },
+    '15': {
+      flangeMm: 150,
+      displayPrefix: 'SZGH-15xxx',
+      sortOrder: 7,
+      driverPrefixes: ['E7D50B', 'E7D50L', 'E7D50H', 'E7i50B', 'E7i50L', 'E7i50H', 'E7A50LE', 'E7A50HE', 'E7A75HE'],
+    },
+    '18': {
+      flangeMm: 180,
+      displayPrefix: 'SZGH-18xxx',
+      sortOrder: 8,
+      driverPrefixes: ['E7D50B', 'E7D50L', 'E7D75L', 'E7D50H', 'ED75H', 'E7i50B', 'E7i50L', 'E7i50H', 'E7i75H', 'E7A50HE', 'E7A75HE', 'E7A160HE'],
+    },
+    '190': {
+      flangeMm: 190,
+      displayPrefix: 'SZGH-190xxx',
+      sortOrder: 9,
+      driverPrefixes: ['E7D160H', 'E7D200H', 'E7i160H', 'E7i200H'],
+    },
+    '200': {
+      flangeMm: 200,
+      displayPrefix: 'SZGH-200xxx',
+      sortOrder: 10,
+      driverPrefixes: ['E7D160H', 'E7D200H', 'E7i160H', 'E7i200H'],
+    },
+  };
+
+  const toDriverOption = (d: ProductItem): MatchedServoDriverOption => {
+    const cleanModel = d.modelNumber.replace(/\s+/g, '');
+    const isEtherCAT = /EtherCAT/i.test(d.description);
+    const isAbsolute = /Absolute/i.test(d.description);
+    const controlType: MatchedServoDriverOption['controlType'] = isEtherCAT
+      ? 'EtherCAT Absolute'
+      : isAbsolute
+      ? 'Absolute'
+      : 'Incremental (Pulse)';
+    const voltage = /380/i.test(d.description) ? '3-Ph 380V' : '3-Ph 220V';
+    const powerMatch = d.description.match(/below\s+([0-9.]+\s*(?:kw|w))/i);
+    const powerTag = powerMatch ? `≤${powerMatch[1].replace(/\s+/g, '').toUpperCase()}` : '';
+    const shortType = isEtherCAT ? 'EtherCAT' : isAbsolute ? 'Abs' : 'Pulse';
+    return {
+      id: d.id,
+      modelNumber: cleanModel,
+      label: `${cleanModel} (${voltage}${powerTag ? ` · ${powerTag}` : ''} · ${shortType})`,
+      shortLabel: `${cleanModel.replace(/^SZGH-/i, '')} (${voltage.replace('3-Ph ', '')} ${shortType})`,
+      controlType,
+      voltage,
+      spec: d.description,
+      price: d.price,
+      baseDealerPricePKR: d.baseDealerPricePKR,
+      image: '/DSC06940.jpg',
+      inStock: d.inStock,
+      stockCount: d.stockCount,
+    };
+  };
+
+  const driverByCode = new Map<string, MatchedServoDriverOption>();
+  for (const d of servoDriverItemsToClub) {
+    const code = d.modelNumber.replace(/^SZGH-\s*/i, '').replace(/\s+/g, '').toUpperCase();
+    driverByCode.set(code, toDriverOption(d));
+  }
+
+  const servoSeriesGroups = new Map<string, ProductItem[]>();
+  for (const m of servoMotorItemsToClub) {
+    const match = (m.baseModelNumber || m.modelNumber || '')
+      .trim()
+      .match(/^SZGH-(190|200|04|06|08|09|11|13|15|18)/i);
+    if (!match) continue;
+    const key = match[1];
+    const list = servoSeriesGroups.get(key) || [];
+    list.push(m);
+    servoSeriesGroups.set(key, list);
+  }
+
+  const CLUBBED_SERVO_IMAGES = [
+    '/products/servo-motor-drive/servo-set-front.jpg',
+    '/0X9A5553.jpg',
+    '/DSC06940.jpg',
+  ];
+  const CLUBBED_SERVO_IMAGE_LABELS = [
+    'AC Servo Motor + E7 Driver Set',
+    'SZGH AC Servo Motor',
+    'SZGH-E7 Digital Servo Driver',
+  ];
+
+  const clubbedServoSeries: ProductItem[] = Array.from(servoSeriesGroups.entries())
+    .sort((a, b) => (SERVO_FLANGE_META[a[0]]?.sortOrder || 99) - (SERVO_FLANGE_META[b[0]]?.sortOrder || 99))
+    .map(([prefix, motors]) => {
+      const meta = SERVO_FLANGE_META[prefix];
+      const sortedMotors = [...motors].sort((a, b) => a.price - b.price);
+      const matchedDrivers: MatchedServoDriverOption[] = meta.driverPrefixes
+        .map((code) => driverByCode.get(code.toUpperCase()))
+        .filter((d): d is MatchedServoDriverOption => Boolean(d));
+
+      const seriesVariants: SeriesModelVariant[] = sortedMotors.map((m) => {
+        const shortCode = m.modelNumber.replace(/^SZGH-/i, '');
+        const powerMatch = m.description.match(/([0-9.]+\s*(?:kW|W))/i);
+        const torqueMatch = m.description.match(/([0-9.]+\s*N[·.]?m)/i);
+        const specTag = [powerMatch?.[1]?.replace(/\s+/g, ''), torqueMatch?.[1]?.replace(/\s+/g, '')]
+          .filter(Boolean)
+          .join(' / ');
+        return {
+          id: m.id,
+          modelButtonLabel: specTag ? `${shortCode} (${specTag})` : shortCode,
+          modelNumber: m.modelNumber,
+          title: m.title,
+          description: m.description,
+          subcategory: m.subcategory,
+          features: m.features,
+          specs: m.specs,
+          compatibility: m.compatibility,
+          price: m.price,
+          servoConfigOptions: m.servoConfigOptions,
+          images: CLUBBED_SERVO_IMAGES,
+          imageLabels: CLUBBED_SERVO_IMAGE_LABELS,
+          defaultImageIndex: 0,
+          stockCount: m.stockCount,
+          inStock: m.inStock,
+        };
+      });
+
+      const primary = sortedMotors[0];
+      const totalStock = seriesVariants.reduce((sum, v) => sum + (v.stockCount || 0), 0);
+      return {
+        ...primary,
+        id: `series-servo-${prefix}`,
+        seriesClubName: `${meta.displayPrefix} Series`,
+        modelNumber: primary.modelNumber,
+        baseModelNumber: `${meta.displayPrefix} Series`,
+        title: `${meta.displayPrefix} Series (${meta.flangeMm}mm Flange) — AC Servo Motor & Driver`,
+        description: `Complete ${meta.flangeMm}mm flange SZGH AC Servo Motor & E7 Digital Servo Driver series (${sortedMotors.length} motor ratings, ${matchedDrivers.length} matched Pulse/Absolute/EtherCAT drivers). Order as a matched Motor + Drive Set, Motor Only, or Driver Only.`,
+        seriesVariants,
+        matchedServoDrivers: matchedDrivers,
+        images: CLUBBED_SERVO_IMAGES,
+        imageLabels: CLUBBED_SERVO_IMAGE_LABELS,
+        defaultImageIndex: 0,
+        stockCount: totalStock,
+        inStock: totalStock > 0,
+      };
+    });
 
   const getModelVariantRank = (shortLabel: string): number => {
     const upper = shortLabel.toUpperCase();
@@ -5616,6 +5829,7 @@ export function clubProductsBySeries(
   return [
     ...clubbedControllers,
     ...standalone880VerticalItems,
+    ...clubbedServoSeries,
     ...standaloneItems,
     ...clubbedRobots,
   ];

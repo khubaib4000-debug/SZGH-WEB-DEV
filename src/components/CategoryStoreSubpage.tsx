@@ -155,6 +155,9 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
             })
           )
         );
+        if (item.matchedServoDrivers && item.matchedServoDrivers.length > 0) {
+          distinctSubcats.add('Servo Driver');
+        }
         for (const sub of distinctSubcats) {
           counts[sub] = (counts[sub] || 0) + 1;
         }
@@ -194,6 +197,9 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                 })
               )
             : [itemSubcat];
+        if (item.matchedServoDrivers && item.matchedServoDrivers.length > 0) {
+          seriesSubcats.push('Servo Driver');
+        }
 
         // If a specific subcategory is selected, match it against the item or any of its seriesVariants
         if (activeSubcat) {
@@ -231,7 +237,14 @@ export const CategoryStoreSubpage: React.FC<CategoryStoreSubpageProps> = ({
                 av.axisLabel.toLowerCase().includes(q)
             )
         );
+        const driverMatches = item.matchedServoDrivers?.some(
+          (drv) =>
+            drv.modelNumber.toLowerCase().includes(q) ||
+            drv.label.toLowerCase().includes(q) ||
+            drv.spec.toLowerCase().includes(q)
+        );
         return (
+          Boolean(driverMatches) ||
           item.modelNumber.toLowerCase().includes(q) ||
           (item.baseModelNumber || '').toLowerCase().includes(q) ||
           (item.seriesClubName || '').toLowerCase().includes(q) ||

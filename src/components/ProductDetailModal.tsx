@@ -189,9 +189,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const [selectedIOBoardId, setSelectedIOBoardId] = useState<string>(
     CONTROLLER_IO_BOARD_OPTIONS[0].id
   );
+  const matchedServoDrivers = product?.matchedServoDrivers || [];
   const [selectedServoConfigId, setSelectedServoConfigId] = useState<
     'base' | 'brake' | 'absolute'
   >(effectiveProduct?.servoConfigOptions?.[0]?.id || 'base');
+  const [servoBundleMode, setServoBundleMode] = useState<
+    'set' | 'motor' | 'driver'
+  >('set');
+  const [selectedDriverId, setSelectedDriverId] = useState<string>(
+    matchedServoDrivers[0]?.id || ''
+  );
   const [addedFeedback, setAddedFeedback] = useState<boolean>(false);
   const [isZooming, setIsZooming] = useState<boolean>(false);
 
@@ -207,6 +214,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         (v) => v.modelNumber.toLowerCase() === product.modelNumber.toLowerCase()
       ) || sv[0];
     setSelectedSeriesVariantId(matchedSeries ? matchedSeries.id : product.id);
+    setServoBundleMode('set');
+    setSelectedDriverId(product.matchedServoDrivers?.[0]?.id || '');
   }, [product]);
 
   useEffect(() => {
@@ -294,6 +303,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         servoConfigOptions[0]
       : undefined;
 
+  const activeMatchedDriver =
+    matchedServoDrivers.length > 0
+      ? matchedServoDrivers.find((d) => d.id === selectedDriverId) ||
+        matchedServoDrivers[0]
+      : undefined;
+
+  const handleSelectServoBundleMode = (mode: 'set' | 'motor' | 'driver') => {
+    setServoBundleMode(mode);
+    if (matchedServoDrivers.length > 0 && effectiveImages.length >= 3) {
+      setActiveImageIdx(mode === 'set' ? 0 : mode === 'motor' ? 1 : 2);
+    }
+  };
+
   const effectiveModelNumber = stripPanelInfoFromText(
     effectiveProduct.baseModelNumber || effectiveProduct.modelNumber
   );
@@ -354,13 +376,24 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       ? panelSpecificPrice - defaultPanelDisplayPrice
       : 0;
 
-  const effectivePrice = activeServoConfig
+  const motorUnitPricePKR = activeServoConfig
     ? activeServoConfig.price
-    : panelSpecificPrice !== undefined
-    ? panelSpecificPrice
-    : activeAxisVariant
-    ? activeAxisVariant.price
     : effectiveProduct.price;
+
+  const effectivePrice =
+    matchedServoDrivers.length > 0 && activeMatchedDriver
+      ? servoBundleMode === 'set'
+        ? motorUnitPricePKR + activeMatchedDriver.price
+        : servoBundleMode === 'driver'
+        ? activeMatchedDriver.price
+        : motorUnitPricePKR
+      : activeServoConfig
+      ? activeServoConfig.price
+      : panelSpecificPrice !== undefined
+      ? panelSpecificPrice
+      : activeAxisVariant
+      ? activeAxisVariant.price
+      : effectiveProduct.price;
   const effectiveStockCount = activeAxisVariant
     ? activeAxisVariant.stockCount
     : effectiveProduct.stockCount;
@@ -392,7 +425,32 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       ? `-panel-${selectedPanelId || 'A'}`
       : '';
 
-    const resolvedProductForCart: ProductItem = activeServoConfig
+    const resolvedProductForCart: ProductItem =
+      matchedServoDrivers.length > 0 && activeMatchedDriver && servoBundleMode === 'driver'
+        ? {
+            ...effectiveProduct,
+            id: activeMatchedDriver.id,
+            modelNumber: activeMatchedDriver.modelNumber,
+            title: `SZGH Digital AC Servo Driver — ${activeMatchedDriver.modelNumber}`,
+            subcategory: 'Servo Driver',
+            description: activeMatchedDriver.spec,
+            price: activeMatchedDriver.price,
+            images: [activeMatchedDriver.image],
+            imageLabels: ['SZGH-E7 Digital Servo Driver'],
+            defaultImageIndex: 0,
+          }
+        : matchedServoDrivers.length > 0 && activeMatchedDriver && servoBundleMode === 'set'
+        ? {
+            ...effectiveProduct,
+            id: `${effectiveProduct.id}-${activeServoConfig?.id || 'base'}-set-${activeMatchedDriver.id}`,
+            modelNumber: `${effectiveModelNumber}${activeServoConfig ? ` (${activeServoConfig.shortLabel})` : ''} + ${activeMatchedDriver.modelNumber}`,
+            title: `${effectiveTitle || effectiveModelNumber}${activeServoConfig ? ` (${activeServoConfig.shortLabel})` : ''} + ${activeMatchedDriver.modelNumber} Driver Set`,
+            description: `${effectiveDescription} | Matched Driver: ${activeMatchedDriver.spec}`,
+            price: motorUnitPricePKR + activeMatchedDriver.price,
+            images: effectiveImages,
+            defaultImageIndex: 0,
+          }
+        : activeServoConfig
       ? {
           ...effectiveProduct,
           id: `${effectiveProduct.id}-${activeServoConfig.id}`,
@@ -771,8 +829,49 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </p>
               </div>
 
+              {/* Servo Purchase Mode — Motor + Drive Set / Motor Only / Drive Only */}
+              {matchedServoDrivers.length > 0 && (
+                <div className="p-4 rounded-xl bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200">
+                    <span>Order Option:</span>
+                    <span className="font-mono-tabular text-[#C86D1F] dark:text-[#D9822B] font-bold">
+                      {servoBundleMode === 'set'
+                        ? 'Motor + Drive Set'
+                        : servoBundleMode === 'motor'
+                        ? 'Motor Only'
+                        : 'Drive Only'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(
+                      [
+                        { id: 'set', label: 'Motor + Drive Set' },
+                        { id: 'motor', label: 'Motor Only' },
+                        { id: 'driver', label: 'Drive Only' },
+                      ] as const
+                    ).map((mode) => {
+                      const isActiveMode = servoBundleMode === mode.id;
+                      return (
+                        <button
+                          key={mode.id}
+                          type="button"
+                          onClick={() => handleSelectServoBundleMode(mode.id)}
+                          className={`py-2 px-2.5 rounded-md text-xs font-semibold transition-colors cursor-pointer select-none ${
+                            isActiveMode
+                              ? 'bg-[#0052A3] text-white border border-[#0052A3] shadow-2xs'
+                              : 'bg-white dark:bg-[#11161F] text-slate-700 dark:text-slate-200 border border-slate-300/90 dark:border-slate-700 hover:border-[#0052A3] hover:text-[#0052A3] dark:hover:border-[#3B8BFF] dark:hover:text-[#3B8BFF]'
+                          }`}
+                        >
+                          {mode.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {/* Series Model Selection — Voltage / Mounting Filters + Buttons or Dropdown */}
-              {seriesVariants.length > 1 && (() => {
+              {seriesVariants.length > 1 && !(matchedServoDrivers.length > 0 && servoBundleMode === 'driver') && (() => {
                 const voltageOptions = Array.from(
                   new Set(seriesVariants.map((v) => v.voltageOption).filter((x): x is string => Boolean(x)))
                 );
@@ -1064,7 +1163,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               )}
 
               {/* Servo Motor 3-Tab Configuration Selector (Base / With Brake / Absolute) */}
-              {servoConfigOptions.length > 0 && (
+              {servoConfigOptions.length > 0 && !(matchedServoDrivers.length > 0 && servoBundleMode === 'driver') && (
                 <div className="p-4 rounded-xl bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-3">
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200">
                     <span className="flex items-center gap-2">
@@ -1104,6 +1203,42 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       );
                     })}
                   </div>
+                </div>
+              )}
+
+              {/* Matched Servo Driver Selector (shown for Motor + Drive Set & Drive Only) */}
+              {matchedServoDrivers.length > 0 && servoBundleMode !== 'motor' && activeMatchedDriver && (
+                <div className="p-4 rounded-xl bg-[#F4F5F7] dark:bg-[#0B0F16] border border-slate-200/90 dark:border-slate-800/90 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                    <span>Select Matched Servo Driver:</span>
+                    <span className="font-mono-tabular text-[#0052A3] dark:text-[#3B8BFF] font-bold">
+                      {activeMatchedDriver.modelNumber} — PKR {Math.round(activeMatchedDriver.price).toLocaleString()}
+                    </span>
+                  </div>
+                  <select
+                    aria-label="Select Matched Servo Driver"
+                    value={activeMatchedDriver.id}
+                    onChange={(e) => setSelectedDriverId(e.target.value)}
+                    className="w-full py-2.5 px-3 rounded-md text-xs font-mono-tabular font-medium bg-white dark:bg-[#11161F] text-slate-800 dark:text-slate-100 border border-slate-300/90 dark:border-slate-700 focus:outline-none focus:border-[#0052A3] dark:focus:border-[#3B8BFF] cursor-pointer"
+                  >
+                    {matchedServoDrivers.map((drv) => (
+                      <option key={drv.id} value={drv.id}>
+                        {drv.label} — PKR {Math.round(drv.price).toLocaleString()}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="text-[11px] text-slate-600 dark:text-slate-400">
+                    {activeMatchedDriver.spec}
+                  </div>
+                  {servoBundleMode === 'set' && (
+                    <div className="flex items-center justify-between text-[11px] font-mono-tabular font-semibold text-slate-700 dark:text-slate-300 pt-1 border-t border-slate-200/80 dark:border-slate-800/80">
+                      <span>Motor: PKR {Math.round(motorUnitPricePKR).toLocaleString()}</span>
+                      <span>+ Driver: PKR {Math.round(activeMatchedDriver.price).toLocaleString()}</span>
+                      <span className="text-[#0052A3] dark:text-[#3B8BFF]">
+                        Set: PKR {Math.round(motorUnitPricePKR + activeMatchedDriver.price).toLocaleString()}
+                      </span>
+                    </div>
+                  )}
                 </div>
               )}
 
