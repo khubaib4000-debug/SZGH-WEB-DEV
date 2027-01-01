@@ -2503,7 +2503,10 @@ export default function App() {
                         <video
                           key={activeVideo.videoUrl}
                           src={activeVideo.videoUrl}
+                          poster={activeVideo.posterUrl}
+                          preload="metadata"
                           controls
+                          playsInline
                           className="w-full h-full object-contain"
                         />
                       </div>

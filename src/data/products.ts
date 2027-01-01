@@ -3479,6 +3479,7 @@ export interface VideoPresentation {
   keyTakeaways: string[];
   youtubeId?: string;
   videoUrl?: string;
+  posterUrl?: string;
   telemetryPreview: {
     cycleTimeReduction: string;
     positioningAccuracy: string;
@@ -3487,6 +3488,30 @@ export interface VideoPresentation {
 }
 
 export const VIDEOS_DATABASE: VideoPresentation[] = [
+  {
+    id: 'vid-retrofit-1080mc',
+    title:
+      'SZGH-1080MC Plus CNC Milling Machine Retrofit in Pakistan | 3D Toolpath Simulation & Helical Threading',
+    category: 'Retrofitting',
+    duration: '0:33',
+    machineModel: 'SZGH-1080MC Plus (CNC Milling Control System)',
+    location: 'Lahore, Pakistan — KH Enterprises (SZGH Pakistan)',
+    summary:
+      'Watch a completed CNC milling machine retrofit powered by the SZGH-1080MC Plus controller — featuring responsive multi-axis control, live 3D toolpath simulation, and precision helical thread milling with zero downtime, commissioned by KH Enterprises engineers in Lahore.',
+    keyTakeaways: [
+      'Controller Installed: SZGH-1080MC Plus Multi-Axis CNC Milling Control System',
+      'Live 3D helical toolpath simulation verified directly on-screen before cutting',
+      'Smooth, accurate internal helical thread milling with tight repeatability',
+      'Turnkey wiring, commissioning & local engineering support in Lahore (WhatsApp +92 321 4800265)',
+    ],
+    videoUrl: '/videos/szgh-1080mc-retrofit.mp4',
+    posterUrl: '/videos/szgh-1080mc-retrofit-poster.jpg',
+    telemetryPreview: {
+      cycleTimeReduction: 'Zero Downtime Upgrade',
+      positioningAccuracy: 'SZGH-1080MC Plus',
+      spindleLoad: '3D Sim + Helical Threading',
+    },
+  },
   {
     id: 'vid-01',
     title: 'Shenzhen Guanhong Technology SZGH 1080TC Product Introduction',
